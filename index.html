@@ -478,6 +478,10 @@ ol.case-list{list-style:decimal}
 .p-card:hover .p-icon{transform:rotate(-8deg) scale(1.08);background:var(--accent);color:#fff}
 .p-name{font-weight:700;font-size:var(--fs-sm)}
 .p-desc{font-size:var(--fs-xs);color:var(--text-muted);line-height:1.75;flex-grow:1}
+.p-links{display:flex;flex-wrap:wrap;gap:var(--s4);padding-top:var(--s2)}
+.p-link{font-family:var(--font-mono);font-size:.72rem;font-weight:600;color:var(--accent);
+  text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.p-link:hover{color:var(--accent-hover);border-color:currentColor}
 
 /* ── JURNAL ─────────────────────────────────── */
 .jrn-wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);
@@ -927,34 +931,43 @@ html.konami{animation:hue-spin 1.6s linear infinite}
       <button class="f-btn" data-filter="python" type="button">Python</button>
       <button class="f-btn" data-filter="data" type="button">Data</button>
       <button class="f-btn" data-filter="automation" type="button">Automation</button>
-      <button class="f-btn" data-filter="linux" type="button">Linux</button>
+      <button class="f-btn" data-filter="web" type="button">Web</button>
     </div>
     <div class="p-grid" id="pGrid">
-      <div class="p-card tilt rv" data-cat="automation python" style="--d:.05s" data-hot>
-        <div class="p-icon">WEB</div>
-        <div class="p-name">Web Scraper &amp; OSINT Tool</div>
-        <p class="p-desc" data-i18n="proj2_desc">Python scraper buat ngumpulin data publik dan ngulik pola. Pakai BeautifulSoup, Requests, dan teknik dasar OSINT.</p>
-        <div class="tagrow"><span class="ptag">Python</span><span class="ptag">BeautifulSoup</span><span class="ptag">OSINT</span></div>
+      <div class="p-card tilt rv" data-cat="automation data" style="--d:.05s" data-hot>
+        <div class="p-icon">LDG</div>
+        <div class="p-name">LedgerFlow</div>
+        <p class="p-desc" data-i18n="proj4_desc">Bot Telegram buat pembukuan multi-akun. Ketik transaksi pakai bahasa sehari-hari, Gemini AI yang nge-parse, datanya kesimpen di Google Sheets sendiri. Saldo dihitung dari riwayat mutasi, bukan angka yang ditimpa manual.</p>
+        <div class="tagrow"><span class="ptag">Apps Script</span><span class="ptag">Google Sheets</span><span class="ptag">Gemini AI</span></div>
+        <div class="p-links"><a class="p-link" href="https://github.com/bushidoways/ledgerflow" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </div>
-      <div class="p-card tilt rv" data-cat="linux automation" style="--d:.12s" data-hot>
-        <div class="p-icon">LNX</div>
-        <div class="p-name">Ubuntu Dev Setup &amp; Dotfiles</div>
-        <p class="p-desc" data-i18n="proj3_desc">Konfigurasi Ubuntu dari nol - dotfiles, shell aliases, auto-setup script. Mesin baru? Siap dipakai dalam hitungan menit.</p>
-        <div class="tagrow"><span class="ptag">Linux</span><span class="ptag">Bash</span><span class="ptag">Dotfiles</span></div>
+      <div class="p-card tilt rv" data-cat="web" style="--d:.12s" data-hot>
+        <div class="p-icon">QRN</div>
+        <div class="p-name">Daily Quran Verse</div>
+        <p class="p-desc" data-i18n="proj5_desc">Satu ayat per hari dari 6.236 ayat, gak berulang dalam 365 hari dan urutannya unik per pengunjung. Vanilla JS, data dari API alquran.cloud, tanpa backend.</p>
+        <div class="tagrow"><span class="ptag">JavaScript</span><span class="ptag">REST API</span><span class="ptag">No build</span></div>
+        <div class="p-links"><a class="p-link" href="https://github.com/bushidoways/daily-quran-verse" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="p-link" href="https://daily.ananglesmana.my.id" target="_blank" rel="noopener noreferrer">Live ↗</a></div>
       </div>
-      <div class="p-card tilt rv" data-cat="python data" style="--d:.19s" data-hot>
+      <div class="p-card tilt rv" data-cat="web" style="--d:.19s" data-hot>
+        <div class="p-icon">AI</div>
+        <div class="p-name">Anime Timecode Prompt Builder</div>
+        <p class="p-desc" data-i18n="proj6_desc">Generator prompt video anime pakai rumus timecode: satu peristiwa visual per shot (±1-1,8 detik) dan arc 8-beat, biar video AI gak drift. React + Vite, ekspor ke Google AI Studio.</p>
+        <div class="tagrow"><span class="ptag">TypeScript</span><span class="ptag">React</span><span class="ptag">Gemini API</span></div>
+        <div class="p-links"><a class="p-link" href="https://github.com/bushidoways/anime-timecode-prompt-builder" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="p-link" href="https://anime-timecode-prompt-builder.vercel.app" target="_blank" rel="noopener noreferrer">Live ↗</a></div>
+      </div>
+      <div class="p-card tilt rv" data-cat="python data" style="--d:.26s" data-hot>
         <div class="p-icon">SQL</div>
         <div class="p-name">Inventory Tracker CLI</div>
         <p class="p-desc">Aplikasi CLI buat tracking stok sederhana pakai Python dan SQLite. Bisa input, update, dan export laporan ke CSV.</p>
         <div class="tagrow"><span class="ptag">Python</span><span class="ptag">SQLite</span><span class="ptag">CLI</span></div>
       </div>
-      <div class="p-card tilt rv" data-cat="automation" style="--d:.26s" data-hot>
+      <div class="p-card tilt rv" data-cat="automation" style="--d:.33s" data-hot>
         <div class="p-icon">BOT</div>
         <div class="p-name">Auto Report Generator</div>
         <p class="p-desc">Script yang baca data penjualan dari Google Sheets, bikin summary harian, terus ngirim laporan otomatis via email.</p>
         <div class="tagrow"><span class="ptag">Python</span><span class="ptag">Google API</span><span class="ptag">SMTP</span></div>
       </div>
-      <div class="p-card tilt rv" data-cat="data" style="--d:.33s" data-hot>
+      <div class="p-card tilt rv" data-cat="data" style="--d:.40s" data-hot>
         <div class="p-icon">VIZ</div>
         <div class="p-name">EDA: Tren Harga Komoditas</div>
         <p class="p-desc">Exploratory Data Analysis tren harga komoditas pasar Indonesia pakai data BPS. Visualisasi dengan Matplotlib dan Seaborn.</p>
@@ -1464,8 +1477,9 @@ const T = {
     case_limits_title:'Keterbatasan &amp; pengembangan',
     case_source:'Telusuri kode &amp; laporan di GitHub ↗',
     others_title:'Proyek pendukung',
-    proj2_desc:'Python scraper buat ngumpulin data publik dan ngulik pola. Pakai BeautifulSoup, Requests, dan teknik dasar OSINT.',
-    proj3_desc:'Konfigurasi Ubuntu dari nol - dotfiles, shell aliases, auto-setup script. Mesin baru? Siap dipakai dalam hitungan menit.',
+    proj4_desc:'Bot Telegram buat pembukuan multi-akun. Ketik transaksi pakai bahasa sehari-hari, Gemini AI yang nge-parse, datanya kesimpen di Google Sheets sendiri. Saldo dihitung dari riwayat mutasi, bukan angka yang ditimpa manual.',
+    proj5_desc:'Satu ayat per hari dari 6.236 ayat, gak berulang dalam 365 hari dan urutannya unik per pengunjung. Vanilla JS, data dari API alquran.cloud, tanpa backend.',
+    proj6_desc:'Generator prompt video anime pakai rumus timecode: satu peristiwa visual per shot (±1-1,8 detik) dan arc 8-beat, biar video AI gak drift. React + Vite, ekspor ke Google AI Studio.',
     journal_label:'Jurnal', journal_title:'Catatan dari<br/>tengah malam.',
     journal_desc:'Tulisan lepas tentang teknologi, proses belajar, opini, dan hal-hal yang kebetulan kepikiran pas kopi masih panas.',
     journal_note:'Sebagian besar tulisan di sini lahir dari hal kecil: pekerjaan, rasa penasaran, dan kebiasaan nyatet sebelum idenya kabur.',
@@ -1522,8 +1536,9 @@ const T = {
     case_limits_title:'Limitations &amp; next steps',
     case_source:'Explore code &amp; reports on GitHub ↗',
     others_title:'Supporting projects',
-    proj2_desc:'Python scraper for collecting public data and spotting patterns. Built with BeautifulSoup, Requests, and basic OSINT techniques.',
-    proj3_desc:'Ubuntu setup from scratch - dotfiles, shell aliases, auto-setup scripts. New machine? Ready in minutes.',
+    proj4_desc:'Telegram bot for multi-account bookkeeping. Type transactions in everyday language, Gemini AI parses them, and the data lives in your own Google Sheets. Balances are derived from transaction history, not manually overwritten numbers.',
+    proj5_desc:'One verse a day from all 6,236 ayat, non-repeating over 365 days with a unique sequence per visitor. Vanilla JS, data from the alquran.cloud API, no backend.',
+    proj6_desc:'Anime video prompt generator built on a timecode formula: one visual event per shot (~1-1.8s) and an 8-beat arc, so AI video doesn\'t drift. React + Vite, exports to Google AI Studio.',
     journal_label:'Journal', journal_title:'Notes from<br/>midnight.',
     journal_desc:"Loose writing about technology, learning, opinions, and whatever crosses my mind while the coffee's still hot.",
     journal_note:'Most of these posts are born from small things: work, curiosity, and the habit of taking notes before an idea runs away.',
