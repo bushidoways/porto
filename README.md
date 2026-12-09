@@ -17,7 +17,7 @@
 [![Styling](https://img.shields.io/badge/Styling-Modern_CSS3_Tokens-1572B6?style=flat-square&logo=css3&logoColor=white)](index.html)
 [![Scripting](https://img.shields.io/badge/Scripting-Vanilla_JS_(ES6+)-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](index.html)
 [![Test Suite](https://img.shields.io/badge/Testing-Playwright_Cross--Browser-2EAD33?style=flat-square&logo=playwright&logoColor=white)](tools/test_journal_themes.py)
-[![Build Free](https://img.shields.io/badge/Build_Step-Zero_NPM_Dependencies-brightgreen?style=flat-square)](package.json)
+[![Build Free](https://img.shields.io/badge/Build_Step-Zero_NPM_Dependencies-brightgreen?style=flat-square)](#8-panduan-menjalankan-lokal-quick-start)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
 <br />
@@ -27,7 +27,7 @@
   Ruang pamer digital yang dibangun dari nol tanpa <i>bloatware</i>, menonjolkan esensi web murni, performa 60 FPS, serta kejujuran dalam analisis data.
 </p>
 
-[🌐 Kunjungi Website](https://ananglesmana.my.id) &nbsp;•&nbsp; [📊 Studi Kasus Utama](https://github.com/bushidoways/sales-reporting-2024-nang) &nbsp;•&nbsp; [📓 Baca Jurnal](https://ananglesmana.my.id#journal) &nbsp;•&nbsp; [🛠️ Buka Tools](tools/)
+[🌐 Kunjungi Website](https://ananglesmana.my.id) &nbsp;•&nbsp; [📊 Studi Kasus Utama](https://github.com/bushidoways/sales-reporting-2024-nang) &nbsp;•&nbsp; [📓 Baca Jurnal](https://ananglesmana.my.id#journal) &nbsp;•&nbsp; [🛠️ Buka Tools](#36-suite-alat-bantu-web-interaktif-tools)
 
 </div>
 
@@ -93,7 +93,7 @@ flowchart TD
 - **Tema Sore (Light/Warm Nostalgia):** Terinspirasi dari kertas buku tua, terakota hangat (`#c75f3a`), dan tipografi editorial klasik. Nyaman dibaca saat siang dan sore hari.
 - **Tema Malem (Dark/Midnight Ink):** Kontras rendah yang elegan (`#131009`) dengan aksen tembaga menyala (`#e2885a`), meminimalkan kelelahan mata saat ngoding larut malam.
 - **Transisi Radial Wipe (`clip-path`):** Menggunakan efek lingkaran dinamis yang membesar dari koordinat kursor pengguna saat tombol tema diklik, memberikan kepuasan mikro-interaksi tanpa library animasi pihak ketiga.
-- **Shared Theme Across Pages:** Seluruh artikel di direktori `journal/` dan laman utama diselaraskan melalui [`assets/site-theme.css`](assets/site-theme.css) dan [`assets/site-theme.js`](assets/site-theme.js).
+- **Tema Sinkron Antar-Laman:** Laman utama dan setiap artikel di `journal/` punya toggle tema sendiri yang membaca & menulis kunci `localStorage` yang sama (`nang-theme`), jadi pilihan Sore/Malem ikut terbawa saat pindah halaman.
 
 ### 3.2. Kanvas Partikel Interaktif & Fisika Kursor Magnetik
 - **Kanvas Partikel (*Starfield/Dust*):** Render partikel debu prosedural di latar belakang yang saling terhubung dengan garis konstelasi saat berdekatan. Partikel memiliki gaya tolak halus saat didekati kursor pengguna.
@@ -200,11 +200,12 @@ porto/
 ├── favicon.svg                  # Identitas grafis vektor portofolio
 ├── science-facts.json           # Basis data kurasi fakta sains mandiri
 ├── README.md                    # Dokumentasi komprehensif proyek
+├── LICENSE                      # Lisensi MIT
 │
 ├── assets/                      # Aset global & modul tema bersama
 │   ├── og-cover.png             # Gambar Open Graph untuk pratinjau media sosial
-│   ├── site-theme.css           # Token CSS & styling komponen tema bersama
-│   └── site-theme.js            # Injeksi kontrol & persistensi tema lintas laman
+│   ├── site-theme.css           # (Legacy) token tema bersama, tidak lagi dimuat laman mana pun
+│   └── site-theme.js            # (Legacy) toggle tema bersama, tidak lagi dimuat laman mana pun
 │
 ├── js/                          # Modul skrip pembantu
 │   └── i18n.js                  # Modul sistem alih-bahasa (ID / EN)
@@ -218,7 +219,7 @@ porto/
 │   └── osint-untuk-pemula.html  # Panduan investigasi sumber terbuka
 │
 └── tools/                       # Mini apps & skrip otomasi pengujian
-    ├── prepare_theme.py         # Skrip Python penyelarasan tag tema ke seluruh berkas HTML
+    ├── prepare_theme.py         # (Legacy) injektor tema bersama, JANGAN dijalankan: bikin toggle dobel
     ├── test_journal_themes.py   # Test suite Playwright otomasi lintas peramban
     ├── gold/                    # Mini App: Gold Investment Calculator
     │   └── index.html
@@ -257,7 +258,7 @@ Karena proyek ini tidak membutuhkan kompilasi atau bundler, Anda dapat langsung 
 
 ## 9. Otomasi Pengujian & Verifikasi Mutu
 
-Kualitas tata letak dan fungsionalitas tema diverifikasi secara otomatis menggunakan test suite berbasis **Python Playwright** di [`tools/test_journal_themes.py`](tools/test_journal_themes.py).
+Kualitas tata letak dan fungsionalitas tema diverifikasi menggunakan test suite berbasis **Python Playwright** di [`tools/test_journal_themes.py`](tools/test_journal_themes.py). Saat ini suite dijalankan manual (belum ada workflow CI).
 
 ### Matriks Pengujian Lintas Lingkungan
 Pengujian menguji seluruh berkas HTML (`index.html` dan seluruh berkas di `journal/`) dengan matriks skenario berikut:
