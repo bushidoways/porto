@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caesar Cipher: sandi geser yang cuma punya 25 kunci | Lab Sandi</title>
+<meta name="description" content="Cara kerja sandi Caesar, bukti sejarahnya dari Suetonius, kenapa ia bisa dibongkar dalam hitungan detik, dan apa hubungannya dengan ROT13.">
+<meta name="theme-color" content="#f4f6f1">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Caesar Cipher: sandi geser yang cuma punya 25 kunci">
+<meta property="og:description" content="Cara kerja sandi Caesar, bukti sejarahnya dari Suetonius, kenapa ia bisa dibongkar dalam hitungan detik, dan apa hubungannya dengan ROT13.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f6f1'/%3E%3Crect x='3' y='3' width='12' height='12' fill='%23ffe873' stroke='%231a1f24' stroke-width='1.5'/%3E%3Crect x='17' y='3' width='12' height='12' fill='%23fcfdfb' stroke='%231b3fa0' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lompat ke artikel</a>
+<header class="site-header">
+  <a class="wordmark" href="../../index.html">Lab Sandi</a>
+  <nav aria-label="Navigasi halaman">
+    <a href="../../index.html#lab">Lab</a>
+    <a href="../../index.html#wawasan">Wawasan</a>
+  </nav>
+</header>
+<main id="isi">
+<article class="article">
+  <p class="crumbs"><a href="../../index.html#wawasan">Wawasan</a></p>
+  <h1>Caesar Cipher: sandi geser yang cuma punya 25 kunci</h1>
+  <p class="dek">Geser tiap huruf beberapa posisi, dan pesanmu jadi tak terbaca. Idenya sederhana, dan justru itu yang bikin ia jadi titik mulai semua pelajaran kriptografi.</p>
+
+<h2>Cara kerjanya</h2>
+<p>Pilih angka antara 1 dan 25 sebagai kunci. Geser setiap huruf sebanyak angka itu di alfabet. Kalau sampai di ujung (Z), putar balik ke A. Dengan kunci 3, A menjadi D, B menjadi E, dan X menjadi A.</p>
+<pre class="example">SERANGAN SAAT FAJAR
+<b>VHUDQJDQ VDDW IDMDU</b></pre>
+<p>Untuk membaca pesan, penerima menggeser mundur dengan jumlah yang sama. Aturan "putar balik di ujung alfabet" itu dalam matematika disebut <em>modulo 26</em>: hitungannya berhenti di 25 lalu kembali ke 0, seperti jarum jam.</p>
+
+<h2>Dari mana namanya</h2>
+<p>Sejarawan Romawi Suetonius, yang menulis lebih dari seabad setelah Julius Caesar wafat, mencatat bahwa Caesar menulis surat rahasia dengan mengganti tiap huruf dengan huruf tiga posisi setelahnya: D untuk A, E untuk B, dan seterusnya. Suetonius juga mencatat bahwa Augustus memakai versi geser satu, dengan "AA" sebagai pengganti huruf terakhir. Jadi catatan tertulis tentang sandi geser ini memang ada, meski ditulis jauh setelah masa hidup para tokohnya.</p>
+
+<h2>Kenapa gampang dibongkar</h2>
+<p>Cuma ada 25 kunci yang mungkin. Penyerang tidak perlu pintar, cukup mencoba semuanya. Misalnya kamu menemukan pesan <code>KHOOR</code> dan mencoba menggeser mundur:</p>
+<pre class="example">kunci 1  JGNNQ
+kunci 2  IFMMP
+kunci 3  <b>HELLO</b>
+kunci 4  GDKKN
+kunci 5  FCJJM</pre>
+<p>Hanya satu dari 25 hasil yang berupa kata yang masuk akal, jadi kuncinya langsung ketahuan. Komputer menyelesaikan semua percobaan itu secara instan. Bahkan tanpa komputer, 25 percobaan bisa dikerjakan dengan tangan dalam beberapa menit.</p>
+
+<h2>ROT13: Caesar yang dipakai sampai sekarang</h2>
+<p>Alfabet punya 26 huruf, jadi geser 13 membalik dirinya sendiri: menggeser 13 dua kali mengembalikan huruf semula. Itu sebabnya <code>ROT13</code> dipakai di forum internet untuk menyembunyikan jawaban teka-teki atau bocoran cerita: <code>Spoiler</code> menjadi <code>Fcbvyre</code>. Tujuannya cuma supaya tidak terbaca sekilas, bukan untuk mengamankan apa pun.</p>
+
+<h2>Kenapa masih layak dipelajari</h2>
+<p>Caesar memperkenalkan tiga konsep yang dipakai di semua sandi berikutnya: ada <em>algoritma</em> (geser), ada <em>kunci</em> (berapa jauh), dan keamanan bergantung pada seberapa banyak kunci yang bisa dicoba penyerang. Sandi Vigenère, yang dibahas di artikel berikutnya, pada dasarnya adalah Caesar yang gesernya berganti-ganti.</p>
+
+  <div class="try">
+    <p>Sudah baca, sekarang coba sendiri: ketik pesan dan lihat peta cara kerja Caesar huruf per huruf.</p>
+    <a href="../../index.html?sandi=caesar#lab">Buka Caesar di lab</a>
+  </div>
+  <nav class="related" aria-label="Artikel lain">
+    <h2>Baca juga</h2>
+    <ul><li><a href="../sandi-vigenere/">Vigenère: sandi yang berabad-abad dianggap tak terpecahkan</a></li><li><a href="../analisis-frekuensi/">Analisis frekuensi: trik statistik yang membongkar ribuan sandi</a></li></ul>
+  </nav>
+</article>
+</main>
+<footer>
+  <p>Lab Sandi, proyek belajar kriptografi. Bukan alat keamanan.</p>
+</footer>
+</body>
+</html>

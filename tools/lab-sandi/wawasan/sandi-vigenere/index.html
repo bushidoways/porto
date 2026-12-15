@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigenère: sandi yang berabad-abad dianggap tak terpecahkan | Lab Sandi</title>
+<meta name="description" content="Cara kerja sandi Vigenère dengan contoh langkah demi langkah, asal-usul namanya yang keliru, dan cara Babbage dan Kasiski membongkarnya.">
+<meta name="theme-color" content="#f4f6f1">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vigenère: sandi yang berabad-abad dianggap tak terpecahkan">
+<meta property="og:description" content="Cara kerja sandi Vigenère dengan contoh langkah demi langkah, asal-usul namanya yang keliru, dan cara Babbage dan Kasiski membongkarnya.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f6f1'/%3E%3Crect x='3' y='3' width='12' height='12' fill='%23ffe873' stroke='%231a1f24' stroke-width='1.5'/%3E%3Crect x='17' y='3' width='12' height='12' fill='%23fcfdfb' stroke='%231b3fa0' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lompat ke artikel</a>
+<header class="site-header">
+  <a class="wordmark" href="../../index.html">Lab Sandi</a>
+  <nav aria-label="Navigasi halaman">
+    <a href="../../index.html#lab">Lab</a>
+    <a href="../../index.html#wawasan">Wawasan</a>
+  </nav>
+</header>
+<main id="isi">
+<article class="article">
+  <p class="crumbs"><a href="../../index.html#wawasan">Wawasan</a></p>
+  <h1>Vigenère: sandi yang berabad-abad dianggap tak terpecahkan</h1>
+  <p class="dek">Caesar dengan geseran yang berganti-ganti mengikuti kata kunci. Cukup licin untuk mengecoh para pemecah sandi selama sekitar tiga abad.</p>
+
+<h2>Cara kerjanya</h2>
+<p>Pilih sebuah kata sebagai kunci, misalnya <code>LEMON</code>, lalu ulangi sepanjang pesan. Setiap huruf kunci menentukan geseran untuk huruf pesan di bawahnya: A berarti geser 0, B geser 1, L geser 11, dan seterusnya.</p>
+<pre class="example">pesan   A  T  T  A  C  K  A  T  D  A  W  N
+kunci   L  E  M  O  N  L  E  M  O  N  L  E
+geser   11 4  12 14 13 11 4  12 14 13 11 4
+hasil   <b>L  X  F  O  P  V  E  F  R  N  H  R</b></pre>
+<p>Perhatikan dua huruf T yang bersebelahan di pesan. Mereka menjadi X dan F, dua huruf yang berbeda. Di Caesar, huruf yang sama selalu menjadi huruf yang sama. Di sini tidak, dan itu inti kekuatan Vigenère.</p>
+
+<h2>Nama yang keliru</h2>
+<p>Sandi ini pertama kali dijelaskan oleh Giovan Battista Bellaso pada 1553. Blaise de Vigenère, diplomat Prancis, menerbitkan tulisannya tentang sandi pada 1586 dan membahas varian yang lebih kuat, tetapi belakangan sandi Bellaso keliru dinamai dengan namanya. Julukan Prancisnya, <em>le chiffre indéchiffrable</em> ("sandi yang tak terbaca"), mencerminkan reputasinya. Pihak Konfederasi juga memakainya pada Perang Saudara Amerika.</p>
+
+<h2>Kenapa analisis frekuensi mentok</h2>
+<p>Pemecah sandi sudah punya senjata kuat untuk sandi substitusi biasa: menghitung huruf yang paling sering muncul (dibahas di <a href="../analisis-frekuensi/">artikel analisis frekuensi</a>). Pada Vigenère senjata itu tumpul, karena satu huruf asli bisa menjadi beberapa huruf berbeda, jadi distribusi huruf di teks tersandi jadi hampir rata.</p>
+
+<h2>Cara membongkarnya</h2>
+<p>Charles Babbage disebut berhasil memecahkannya sekitar tahun 1854, tetapi tidak menerbitkannya. Friedrich Kasiski menerbitkan metode serupa pada 1863, sehingga metodenya dikenal dengan namanya. Idenya begini:</p>
+<ul>
+<li>Kalau satu potongan kata muncul dua kali di pesan asli, dan kebetulan sejajar dengan bagian kunci yang sama, potongan itu akan tersandi menjadi huruf yang sama persis di dua tempat.</li>
+<li>Jarak antara dua kemunculan itu pasti kelipatan panjang kunci. Dengan beberapa pasangan ulangan, panjang kunci bisa ditebak.</li>
+<li>Setelah panjang kunci diketahui, teks dibagi menjadi beberapa kolom. Tiap kolom hanyalah sandi Caesar biasa, jadi analisis frekuensi bisa bekerja lagi.</li>
+</ul>
+
+<h2>Kelemahan intinya</h2>
+<p>Kuncinya pendek dan diulang-ulang. Semakin pendek kuncinya, semakin cepat polanya ketahuan. Kalau kunci sepanjang pesan, benar-benar acak, dan hanya dipakai sekali, hasilnya disebut <em>one-time pad</em>, yang secara teori tidak bisa dipecahkan. Masalahnya pindah ke tempat lain: bagaimana mengirim kunci sepanjang itu dengan aman kepada penerima?</p>
+
+  <div class="try">
+    <p>Sudah baca, sekarang coba sendiri: ketik pesan dan lihat peta cara kerja Vigenère huruf per huruf.</p>
+    <a href="../../index.html?sandi=vigenere#lab">Buka Vigenère di lab</a>
+  </div>
+  <nav class="related" aria-label="Artikel lain">
+    <h2>Baca juga</h2>
+    <ul><li><a href="../apa-itu-caesar-cipher/">Caesar Cipher: sandi geser yang cuma punya 25 kunci</a></li><li><a href="../analisis-frekuensi/">Analisis frekuensi: trik statistik yang membongkar ribuan sandi</a></li></ul>
+  </nav>
+</article>
+</main>
+<footer>
+  <p>Lab Sandi, proyek belajar kriptografi. Bukan alat keamanan.</p>
+</footer>
+</body>
+</html>

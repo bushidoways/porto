@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisis frekuensi: trik statistik yang membongkar ribuan sandi | Lab Sandi</title>
+<meta name="description" content="Bagaimana Al-Kindi menemukan analisis frekuensi, kenapa ia menjebol sandi substitusi, dan penghitung frekuensi huruf interaktif untuk teks buatanmu sendiri.">
+<meta name="theme-color" content="#f4f6f1">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Analisis frekuensi: trik statistik yang membongkar ribuan sandi">
+<meta property="og:description" content="Bagaimana Al-Kindi menemukan analisis frekuensi, kenapa ia menjebol sandi substitusi, dan penghitung frekuensi huruf interaktif untuk teks buatanmu sendiri.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f6f1'/%3E%3Crect x='3' y='3' width='12' height='12' fill='%23ffe873' stroke='%231a1f24' stroke-width='1.5'/%3E%3Crect x='17' y='3' width='12' height='12' fill='%23fcfdfb' stroke='%231b3fa0' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lompat ke artikel</a>
+<header class="site-header">
+  <a class="wordmark" href="../../index.html">Lab Sandi</a>
+  <nav aria-label="Navigasi halaman">
+    <a href="../../index.html#lab">Lab</a>
+    <a href="../../index.html#wawasan">Wawasan</a>
+  </nav>
+</header>
+<main id="isi">
+<article class="article">
+  <p class="crumbs"><a href="../../index.html#wawasan">Wawasan</a></p>
+  <h1>Analisis frekuensi: trik statistik yang membongkar ribuan sandi</h1>
+  <p class="dek">Di Baghdad pada abad ke-9, seorang ilmuwan menyadari bahwa huruf tidak muncul dengan jumlah yang sama. Dari situ lahir kriptanalisis.</p>
+
+<h2>Idenya</h2>
+<p>Dalam bahasa apa pun, sebagian huruf jauh lebih sering dipakai daripada yang lain. Pada sandi substitusi, tiap huruf diganti huruf lain secara tetap, jadi pola itu ikut terbawa: huruf yang paling sering muncul di teks tersandi kemungkinan besar mewakili huruf yang paling sering muncul di bahasa aslinya.</p>
+<p>Penemuan ini dikaitkan dengan Al-Kindi, ilmuwan dari Baghdad, dalam risalahnya tentang cara menguraikan pesan sandi pada abad ke-9. Itu adalah uraian tertulis paling awal yang diketahui tentang analisis frekuensi, dan sering disebut sebagai awal kriptanalisis, yaitu ilmu membongkar sandi.</p>
+
+<h2>Coba hitung sendiri</h2>
+<p>Ketik atau tempel teks apa pun. Grafik di bawah menghitung persentase tiap huruf, dan tiga yang tertinggi ditandai kuning.</p>
+<div class="freq">
+  <label for="freqIn" class="sr-only">Teks yang dihitung</label>
+  <textarea id="freqIn" spellcheck="false">Sejarah sandi adalah sejarah perlombaan antara pembuat pesan rahasia dan orang yang ingin membacanya. Setiap kali satu pihak menemukan cara baru, pihak lain segera mencari celahnya. Di Baghdad pada abad kesembilan, seorang ilmuwan menyadari bahwa huruf dalam bahasa mana pun tidak muncul dengan jumlah yang sama.</textarea>
+  <div class="freq-bars" id="freqBars" aria-hidden="true"></div>
+  <div class="freq-labels" id="freqLabels" aria-hidden="true"></div>
+  <p class="freq-sum" id="freqSum" aria-live="polite"></p>
+</div>
+<p style="margin-top:18px">Coba juga tempel teks bahasa Inggris dan bandingkan. Pada bahasa Inggris, <code>E</code> biasanya paling sering (kira-kira 12,7%), lalu <code>T</code> (sekitar 9,1%) dan <code>A</code> (sekitar 8,2%). Angka persisnya bergantung pada korpus teks yang dihitung. Untuk bahasa Indonesia, jangan percaya angka hafalan siapa pun, termasuk tulisan ini: hitung dari teksmu sendiri. Teks pendek juga berantakan, jadi hasilnya makin stabil kalau teksnya makin panjang.</p>
+
+<h2>Cara memakainya untuk membongkar sandi</h2>
+<ul>
+<li>Hitung frekuensi tiap huruf di teks tersandi.</li>
+<li>Cocokkan huruf yang paling sering dengan huruf yang paling sering di bahasa aslinya, sebagai tebakan awal.</li>
+<li>Cari kata pendek yang polanya jelas, misalnya kata satu huruf atau kata dengan huruf berulang, lalu perbaiki tebakan.</li>
+<li>Ulangi sampai teksnya masuk akal.</li>
+</ul>
+<p>Karena itu sandi substitusi, termasuk yang kuncinya terlihat sangat banyak (26! kemungkinan), tetap jebol. Banyaknya kunci tidak menolong kalau pola bahasanya bocor.</p>
+
+<h2>Kapan analisis frekuensi gagal</h2>
+<ul>
+<li><strong>Teks terlalu pendek.</strong> Sepuluh huruf tidak cukup untuk membentuk pola.</li>
+<li><strong>Vigenère.</strong> Satu huruf asli menjadi beberapa huruf berbeda, jadi distribusinya rata. Baru setelah panjang kunci ditebak, teks bisa dipecah dan dianalisis per kolom.</li>
+<li><strong>Transposisi.</strong> Hurufnya tidak diganti, hanya dipindah, jadi frekuensinya sama persis dengan teks asli. Itu justru ciri yang memberi tahu analis bahwa ini sandi transposisi.</li>
+</ul>
+
+<h2>Cara berpikir yang masih dipakai</h2>
+<p>Intinya: cari pola di distribusi data, lalu uji tebakan terhadap pola itu. Cara berpikir yang sama dipakai di analisis data modern, hanya objeknya yang berbeda.</p>
+
+  <div class="try">
+    <p>Sudah baca, sekarang coba sendiri: ketik pesan dan lihat peta cara kerja Substitusi huruf per huruf.</p>
+    <a href="../../index.html?sandi=substitution#lab">Buka Substitusi di lab</a>
+  </div>
+  <nav class="related" aria-label="Artikel lain">
+    <h2>Baca juga</h2>
+    <ul><li><a href="../sandi-vigenere/">Vigenère: sandi yang berabad-abad dianggap tak terpecahkan</a></li><li><a href="../sandi-transposisi/">Sandi transposisi: mengacak posisi tanpa mengganti huruf</a></li></ul>
+  </nav>
+</article>
+</main>
+<footer>
+  <p>Lab Sandi, proyek belajar kriptografi. Bukan alat keamanan.</p>
+</footer>
+<script src="../../assets/js/frequency.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandi transposisi: mengacak posisi tanpa mengganti huruf | Lab Sandi</title>
+<meta name="description" content="Cara kerja sandi transposisi dengan contoh Rail Fence, sejarah tongkat scytale, kenapa transposisi mudah dikenali, dan kenapa sandi modern menggabungkan substitusi dengan permutasi.">
+<meta name="theme-color" content="#f4f6f1">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sandi transposisi: mengacak posisi tanpa mengganti huruf">
+<meta property="og:description" content="Cara kerja sandi transposisi dengan contoh Rail Fence, sejarah tongkat scytale, kenapa transposisi mudah dikenali, dan kenapa sandi modern menggabungkan substitusi dengan permutasi.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f6f1'/%3E%3Crect x='3' y='3' width='12' height='12' fill='%23ffe873' stroke='%231a1f24' stroke-width='1.5'/%3E%3Crect x='17' y='3' width='12' height='12' fill='%23fcfdfb' stroke='%231b3fa0' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lompat ke artikel</a>
+<header class="site-header">
+  <a class="wordmark" href="../../index.html">Lab Sandi</a>
+  <nav aria-label="Navigasi halaman">
+    <a href="../../index.html#lab">Lab</a>
+    <a href="../../index.html#wawasan">Wawasan</a>
+  </nav>
+</header>
+<main id="isi">
+<article class="article">
+  <p class="crumbs"><a href="../../index.html#wawasan">Wawasan</a></p>
+  <h1>Sandi transposisi: mengacak posisi tanpa mengganti huruf</h1>
+  <p class="dek">Kalau substitusi mengganti hurufnya, transposisi memindahkannya. Hurufnya tetap sama, urutannya yang rahasia.</p>
+
+<h2>Dua cara mengacak pesan</h2>
+<p>Hampir semua sandi klasik masuk ke salah satu dari dua kelompok. <strong>Substitusi</strong> mengganti huruf dengan huruf lain, seperti Caesar dan Vigenère. <strong>Transposisi</strong> mempertahankan semua huruf aslinya dan hanya mengacak urutannya.</p>
+
+<h2>Contoh: Rail Fence</h2>
+<p>Tulis pesan zig-zag di beberapa "rel", lalu baca baris demi baris. Dengan pesan <code>HALODUNIA</code> dan 3 rel:</p>
+<pre class="example">H . . . D . . . A
+. A . O . U . I .
+. . L . . . N . .</pre>
+<p>Baca baris pertama (HDA), lalu kedua (AOUI), lalu ketiga (LN):</p>
+<pre class="example"><b>HDAAOUILN</b></pre>
+<p>Penerima yang tahu jumlah relnya bisa menghitung pola zig-zag yang sama, lalu menaruh huruf-huruf itu kembali ke posisinya.</p>
+
+<h2>Scytale: tongkat dari Sparta</h2>
+<p>Penulis klasik seperti Plutarkhos menggambarkan <em>scytale</em>: sehelai pita dililitkan pada tongkat dengan ukuran tertentu, pesan ditulis sepanjang tongkat, lalu pita dilepas sehingga hurufnya tampak berantakan. Hanya orang yang memegang tongkat dengan diameter sama yang bisa membacanya. Perlu dicatat, sejarawan masih memperdebatkan apakah scytale benar-benar dipakai sebagai alat sandi atau untuk keperluan lain, jadi anggap ini sebagai cerita yang menarik, bukan fakta yang sudah pasti.</p>
+
+<h2>Versi yang lebih serius</h2>
+<p>Pada transposisi kolom, pesan ditulis berbaris dalam tabel selebar panjang kunci, lalu dibaca per kolom dalam urutan yang ditentukan kunci. Pada 1918, Jerman memakai sandi ADFGX yang menggabungkan substitusi dengan transposisi kolom. Sandi itu dipecahkan oleh Georges Painvin, pemecah sandi Prancis, pada tahun yang sama.</p>
+
+<h2>Kelemahannya</h2>
+<ul>
+<li><strong>Frekuensi huruf tidak berubah.</strong> Distribusi hurufnya sama dengan bahasa asli, jadi analis langsung tahu ini transposisi, bukan substitusi (lihat <a href="../analisis-frekuensi/">artikel analisis frekuensi</a>).</li>
+<li><strong>Kuncinya sedikit.</strong> Rail Fence di lab ini hanya menerima 2 sampai 10 rel. Semua kemungkinan bisa dicoba.</li>
+<li><strong>Pesan pendek bisa diatur ulang seperti teka-teki anagram</strong>, apalagi kalau penyerang menebak kata yang mungkin ada di dalamnya.</li>
+</ul>
+
+<h2>Kenapa keduanya digabung</h2>
+<p>Substitusi menyembunyikan hubungan antara huruf asli dan huruf hasil. Transposisi menyebarkan pengaruh satu huruf ke banyak posisi. Claude Shannon pada 1949 menyebut kedua efek ini <em>confusion</em> dan <em>diffusion</em>, dan sandi modern seperti AES menggabungkan keduanya dalam putaran yang berulang: substitusi, lalu permutasi, lalu ulangi.</p>
+
+  <div class="try">
+    <p>Sudah baca, sekarang coba sendiri: ketik pesan dan lihat peta cara kerja Rail Fence huruf per huruf.</p>
+    <a href="../../index.html?sandi=rail#lab">Buka Rail Fence di lab</a>
+  </div>
+  <nav class="related" aria-label="Artikel lain">
+    <h2>Baca juga</h2>
+    <ul><li><a href="../apa-itu-caesar-cipher/">Caesar Cipher: sandi geser yang cuma punya 25 kunci</a></li><li><a href="../analisis-frekuensi/">Analisis frekuensi: trik statistik yang membongkar ribuan sandi</a></li></ul>
+  </nav>
+</article>
+</main>
+<footer>
+  <p>Lab Sandi, proyek belajar kriptografi. Bukan alat keamanan.</p>
+</footer>
+</body>
+</html>

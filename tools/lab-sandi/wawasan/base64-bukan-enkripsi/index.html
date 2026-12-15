@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenapa Base64 bukan enkripsi | Lab Sandi</title>
+<meta name="description" content="Cara kerja Base64 langkah demi langkah dengan contoh byte, kenapa ia bukan enkripsi, dan dua tempat di dunia web di mana kesalahpahaman ini berbahaya.">
+<meta name="theme-color" content="#f4f6f1">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kenapa Base64 bukan enkripsi">
+<meta property="og:description" content="Cara kerja Base64 langkah demi langkah dengan contoh byte, kenapa ia bukan enkripsi, dan dua tempat di dunia web di mana kesalahpahaman ini berbahaya.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f6f1'/%3E%3Crect x='3' y='3' width='12' height='12' fill='%23ffe873' stroke='%231a1f24' stroke-width='1.5'/%3E%3Crect x='17' y='3' width='12' height='12' fill='%23fcfdfb' stroke='%231b3fa0' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lompat ke artikel</a>
+<header class="site-header">
+  <a class="wordmark" href="../../index.html">Lab Sandi</a>
+  <nav aria-label="Navigasi halaman">
+    <a href="../../index.html#lab">Lab</a>
+    <a href="../../index.html#wawasan">Wawasan</a>
+  </nav>
+</header>
+<main id="isi">
+<article class="article">
+  <p class="crumbs"><a href="../../index.html#wawasan">Wawasan</a></p>
+  <h1>Kenapa Base64 bukan enkripsi</h1>
+  <p class="dek">Teks yang terlihat acak belum tentu terlindungi. Base64 mengubah bentuk data, bukan menyembunyikannya, dan siapa pun bisa membaliknya tanpa kunci.</p>
+
+<h2>Lihat sendiri</h2>
+<p>Kata <code>Sandi</code> di-encode ke Base64 menjadi:</p>
+<pre class="example"><b>U2FuZGk=</b></pre>
+<p>Terlihat seperti kode rahasia, tapi tidak ada kunci di sini. Salin teks itu ke decoder Base64 mana pun, atau ke lab di situs ini, dan kata aslinya langsung muncul. Itulah ciri <em>encoding</em>: aturannya publik dan bisa dibalik oleh siapa saja.</p>
+
+<h2>Cara kerjanya</h2>
+<p>Komputer menyimpan teks sebagai byte (angka 0 sampai 255), dan tidak semua saluran bisa membawa byte mentah. Email dan URL, misalnya, dirancang untuk teks. Base64 menyelesaikannya dengan memakai hanya 64 karakter yang aman: A-Z, a-z, 0-9, <code>+</code>, dan <code>/</code>. Langkahnya, dengan contoh <code>Man</code>:</p>
+<pre class="example">karakter   M        a        n
+byte       77       97       110
+biner      01001101 01100001 01101110
+6 bit      010011 010110 000101 101110
+nilai      19     22     5      46
+Base64     <b>T      W      F      u</b></pre>
+<p>Tiga byte (24 bit) dipecah ulang menjadi empat kelompok 6 bit, dan tiap kelompok dicari di tabel 64 karakter. Kalau jumlah byte bukan kelipatan tiga, ditambahkan tanda <code>=</code> di akhir: <code>Ma</code> menjadi <code>TWE=</code>, dan <code>M</code> menjadi <code>TQ==</code>.</p>
+<p>Konsekuensinya, hasil Base64 selalu lebih panjang sekitar sepertiga dari aslinya (empat karakter untuk setiap tiga byte).</p>
+
+<h2>Dua tempat di mana ini berbahaya</h2>
+<p><strong>Token JWT.</strong> Header dan payload JWT ditulis dalam varian Base64. Payload berikut tampak tak terbaca:</p>
+<pre class="example wrap">eyJ1c2VyIjoiYnVkaSIsInJvbGUiOiJhZG1pbiJ9</pre>
+<p>Padahal kalau di-decode isinya <code>{"user":"budi","role":"admin"}</code>. Siapa pun yang memegang token itu bisa membacanya. Yang melindungi token dari pemalsuan adalah tanda tangannya, bukan Base64. Jangan menaruh rahasia di payload.</p>
+<p><strong>Header Basic Auth.</strong> Pada autentikasi HTTP Basic, username dan password dikirim sebagai Base64 dari <code>username:password</code>. Contohnya <code>YnVkaTpyYWhhc2lhMTIz</code> adalah <code>budi:rahasia123</code>. Itu sebabnya Basic Auth hanya layak dipakai lewat HTTPS.</p>
+
+<h2>Cara cepat membedakannya</h2>
+<p>Kalau sebuah transformasi bisa dibalik tanpa kunci rahasia, itu encoding. Kalau butuh kunci, itu enkripsi. Kalau tidak bisa dibalik sama sekali, itu hash (dibahas di <a href="../sha-256-efek-longsor/">artikel SHA-256</a>).</p>
+
+  <div class="try">
+    <p>Sudah baca, sekarang coba sendiri: ketik pesan dan lihat peta cara kerja Base64 huruf per huruf.</p>
+    <a href="../../index.html?sandi=base64#lab">Buka Base64 di lab</a>
+  </div>
+  <nav class="related" aria-label="Artikel lain">
+    <h2>Baca juga</h2>
+    <ul><li><a href="../sha-256-efek-longsor/">SHA-256 dan efek longsor: satu titik mengubah segalanya</a></li><li><a href="../apa-itu-caesar-cipher/">Caesar Cipher: sandi geser yang cuma punya 25 kunci</a></li></ul>
+  </nav>
+</article>
+</main>
+<footer>
+  <p>Lab Sandi, proyek belajar kriptografi. Bukan alat keamanan.</p>
+</footer>
+</body>
+</html>

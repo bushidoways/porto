@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHA-256 dan efek longsor: satu titik mengubah segalanya | Lab Sandi</title>
+<meta name="description" content="Apa itu fungsi hash, demonstrasi efek longsor SHA-256 dengan angka bit yang dihitung nyata, di mana SHA-256 dipakai, dan kenapa ia tidak cukup untuk menyimpan password.">
+<meta name="theme-color" content="#f4f6f1">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SHA-256 dan efek longsor: satu titik mengubah segalanya">
+<meta property="og:description" content="Apa itu fungsi hash, demonstrasi efek longsor SHA-256 dengan angka bit yang dihitung nyata, di mana SHA-256 dipakai, dan kenapa ia tidak cukup untuk menyimpan password.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f6f1'/%3E%3Crect x='3' y='3' width='12' height='12' fill='%23ffe873' stroke='%231a1f24' stroke-width='1.5'/%3E%3Crect x='17' y='3' width='12' height='12' fill='%23fcfdfb' stroke='%231b3fa0' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lompat ke artikel</a>
+<header class="site-header">
+  <a class="wordmark" href="../../index.html">Lab Sandi</a>
+  <nav aria-label="Navigasi halaman">
+    <a href="../../index.html#lab">Lab</a>
+    <a href="../../index.html#wawasan">Wawasan</a>
+  </nav>
+</header>
+<main id="isi">
+<article class="article">
+  <p class="crumbs"><a href="../../index.html#wawasan">Wawasan</a></p>
+  <h1>SHA-256 dan efek longsor: satu titik mengubah segalanya</h1>
+  <p class="dek">Hash adalah sidik jari digital. Ubah satu karakter di input, dan sidik jarinya berubah hampir total.</p>
+
+<h2>Apa itu hash</h2>
+<p>Fungsi hash mengubah teks apa pun, pendek maupun sepanjang novel, menjadi deretan karakter dengan panjang tetap. SHA-256 selalu menghasilkan 256 bit, biasanya ditulis sebagai 64 karakter heksadesimal. Teks yang sama selalu menghasilkan hash yang sama, dan tidak ada cara membalik hash menjadi teks aslinya.</p>
+
+<h2>Efek longsor</h2>
+<p>Bandingkan hash dari dua teks yang hanya beda satu titik di akhir:</p>
+<pre class="example wrap">sandi    c741a75319e5724ca59a9fa2f69ae714cf13d39f6d7f6aaeba839bb599b4cf4d
+sandi.   dfc991048745434dec85ddf204247cc913b51650eb9831acf96cca707ed2acc6</pre>
+<p>Kedua hash itu tidak mirip sama sekali. Kalau dihitung bit per bit, <strong>127 dari 256 bit</strong> berbeda, hampir tepat separuh. Mengganti <code>s</code> menjadi huruf besar <code>S</code> memberi hasil serupa: 124 bit berbeda. Sifat ini disebut efek longsor: perubahan kecil di input memicu perubahan besar di seluruh output. Hash yang baik memang harus begitu, supaya tidak ada pola yang bisa dipakai penyerang untuk menebak input dari kemiripan hash.</p>
+<p>Kamu bisa melihat angka yang sama di lab, pada tab SHA-256.</p>
+
+<h2>Sifat-sifat yang diandalkan</h2>
+<ul>
+<li><strong>Satu arah.</strong> Dari hash, tidak ada cara praktis menemukan teks aslinya.</li>
+<li><strong>Tahan tabrakan.</strong> Tidak ada cara praktis menemukan dua teks berbeda dengan hash sama. Ruang kemungkinan hash adalah 2<sup>256</sup>, sekitar 1,16 × 10<sup>77</sup>.</li>
+<li><strong>Deterministik dan cepat.</strong> Kamu bisa membandingkan dua file besar hanya dengan membandingkan hash-nya.</li>
+</ul>
+
+<h2>Di mana dipakai</h2>
+<p>SHA-256 termasuk keluarga SHA-2 yang dirilis NIST pada 2001. Ia dipakai untuk memeriksa integritas unduhan, untuk tanda tangan digital pada sertifikat HTTPS, dan di Bitcoin, di mana penambangan blok berupa pencarian input yang hash-nya memenuhi syarat tertentu.</p>
+
+<h2>Jangan pakai untuk password</h2>
+<p>Cepat adalah keunggulan untuk memeriksa file, tapi kelemahan untuk password. Penyerang yang mencuri hash bisa mencoba miliaran tebakan per detik dengan SHA-256 polos. Untuk menyimpan password, pakai algoritma yang sengaja lambat dan memakai salt, seperti Argon2, bcrypt, atau scrypt.</p>
+
+  <div class="try">
+    <p>Sudah baca, sekarang coba sendiri: ketik pesan dan lihat peta cara kerja SHA-256 huruf per huruf.</p>
+    <a href="../../index.html?sandi=sha256#lab">Buka SHA-256 di lab</a>
+  </div>
+  <nav class="related" aria-label="Artikel lain">
+    <h2>Baca juga</h2>
+    <ul><li><a href="../base64-bukan-enkripsi/">Kenapa Base64 bukan enkripsi</a></li><li><a href="../analisis-frekuensi/">Analisis frekuensi: trik statistik yang membongkar ribuan sandi</a></li></ul>
+  </nav>
+</article>
+</main>
+<footer>
+  <p>Lab Sandi, proyek belajar kriptografi. Bukan alat keamanan.</p>
+</footer>
+</body>
+</html>

@@ -122,6 +122,7 @@ flowchart TD
 Repositori ini tidak hanya memuat portofolio, tetapi juga menyajikan utilitas web mini fungsional:
 1. **[Kalkulator Modal Usaha (`tools/kalkulator-modal/`)](tools/kalkulator-modal/index.html):** Aplikasi kalkulasi modal bisnis sinkron untuk perencanaan kas, laba kotor/bersih, dan estimasi perputaran modal.
 2. **[Gold Calculator (`tools/gold/`)](tools/gold/index.html):** Aplikasi pemantau & kalkulator investasi emas: perhitungan keuntungan/kerugian riil, simulasi DCA (*Dollar Cost Averaging*), dan proyeksi harga.
+3. **[Lab Sandi (`tools/lab-sandi/`)](tools/lab-sandi/index.html):** Lab interaktif untuk belajar kriptografi dalam bahasa Indonesia: tujuh sandi (Atbash, Caesar, Vigenère, Substitusi, Rail Fence, Base64, SHA-256) dengan peta cara kerja huruf per huruf, enam artikel pendek, dan tes otomatis untuk logikanya. [Dokumentasi lengkap](tools/lab-sandi/README.md).
 
 ### 3.7. Easter Eggs & Mikro-Interaksi
 - **Konami Code (`↑ ↑ ↓ ↓ ← → ← → B A`):** Memicu pesan interaktif tersembunyi bagi penjelajah web yang teliti.
@@ -156,6 +157,7 @@ Analisis menyeluruh terhadap performa transaksi penjualan bisnis ritel untuk men
 | **Auto Report Generator** | Automation | Python, Google Sheets API, SMTP | Skrip penjadwalan otomatis yang mengolah rekap penjualan harian dan mengirim ringkasan via email. |
 | **EDA: Tren Komoditas Pasar** | Data Science | Python, Pandas, Seaborn, Matplotlib | Analisis data eksploratif tren fluktuasi harga komoditas pangan pokok menggunakan dataset resmi BPS. |
 | **Null Iris** | Mobile / Graphics | Kotlin, AGSL, WebGL2 | Live wallpaper Android berisi satu bola mata 3D yang digambar dengan karakter ASCII oleh satu shader, plus versi web desktop dan ekstensi GNOME. [Repo](https://github.com/bushidoways/null-iris) |
+| **Lab Sandi** | Education / Web | HTML, CSS, JavaScript (vanilla), Web Crypto API | Playground kriptografi berbahasa Indonesia: ketik pesan, pilih sandi, dan lihat tiap huruf berpindah lewat visualisasi yang dihitung dari input. Logika sandi diuji dengan vektor uji standar. [Kode](tools/lab-sandi/) |
 
 ---
 
@@ -224,8 +226,12 @@ porto/
     ├── test_journal_themes.py   # Test suite Playwright otomasi lintas peramban
     ├── gold/                    # Mini App: Gold Investment Calculator
     │   └── index.html
-    └── kalkulator-modal/        # Mini App: Kalkulator Modal Usaha & Margin
-        └── index.html
+    ├── kalkulator-modal/        # Mini App: Kalkulator Modal Usaha & Margin
+    │   └── index.html
+    └── lab-sandi/               # Mini App: Lab Sandi (kriptografi interaktif + artikel + tes)
+        ├── index.html
+        ├── assets/ wawasan/ tests/ docs/
+        └── README.md
 ```
 
 ---

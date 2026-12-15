@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Sandi: coba tujuh sandi langsung di browser</title>
+<meta name="description" content="Lab interaktif untuk belajar kriptografi dalam bahasa Indonesia. Coba Atbash, Caesar, Vigenère, Substitusi, Rail Fence, Base64, dan SHA-256, lengkap dengan peta cara kerja tiap huruf. Semua dihitung di browser.">
+<meta name="theme-color" content="#f4f6f1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab Sandi: coba tujuh sandi langsung di browser">
+<meta property="og:description" content="Ketik pesan, pilih sandi, lihat tiap huruf berpindah. Dari Atbash sampai SHA-256, semua jalan di browser.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f6f1'/%3E%3Crect x='3' y='3' width='12' height='12' fill='%23ffe873' stroke='%231a1f24' stroke-width='1.5'/%3E%3Crect x='17' y='3' width='12' height='12' fill='%23fcfdfb' stroke='%231b3fa0' stroke-width='1.5'/%3E%3Ctext x='9' y='13' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%231a1f24'%3EA%3C/text%3E%3Ctext x='23' y='13' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%231b3fa0'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#lab">Lompat ke lab</a>
+
+<header class="site-header">
+  <a class="wordmark" href="#top">Lab Sandi</a>
+  <nav aria-label="Navigasi halaman">
+    <a href="#lab">Lab</a>
+    <a href="#garis-waktu">Garis waktu</a>
+    <a href="#wawasan">Wawasan</a>
+    <a href="#catatan">Catatan</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">Ketik satu kata, lihat tiap hurufnya berpindah.</h1>
+    <p class="lede">Lab Sandi mengajak kamu mencoba tujuh sandi, dari alfabet cermin Ibrani kuno sampai hash yang dipakai Bitcoin. Hasilnya muncul langsung, lengkap dengan peta cara kerja huruf per huruf.</p>
+
+    <div class="paper">
+      <label for="heroIn">Kata atau nama, digeser 3 huruf (sandi Caesar)</label>
+      <input id="heroIn" type="text" value="Nusantara" maxlength="24" spellcheck="false" autocomplete="off">
+      <div class="pairs" id="heroPairs" aria-hidden="true"></div>
+      <p class="hero-out"><span class="sr-only">Hasil sandi: </span><span id="heroOut"></span></p>
+      <p class="paper-note">Tiap huruf maju 3 posisi di alfabet: N menjadi Q, u menjadi x. Julius Caesar memakai geseran yang sama untuk surat militer. <a href="#lab">Coba enam sandi lainnya di lab.</a></p>
+    </div>
+  </section>
+
+  <section id="lab" aria-labelledby="lab-title">
+    <h2 id="lab-title">Lab</h2>
+    <p class="sub">Pilih sandi, ketik pesan, lalu baca peta di sebelah kanan untuk tahu kenapa hasilnya begitu.</p>
+
+    <div class="lab">
+      <div class="methods" id="methods" role="group" aria-label="Pilih sandi"></div>
+
+      <div class="lab-grid">
+        <div class="lab-col">
+          <div class="mode" id="mode" role="group" aria-label="Arah proses">
+            <button type="button" data-mode="encrypt" aria-pressed="true">Enkripsi</button>
+            <button type="button" data-mode="decrypt" aria-pressed="false">Dekripsi</button>
+          </div>
+
+          <div class="field">
+            <label for="input" id="inLab">Pesan asli</label>
+            <textarea id="input" spellcheck="false" rows="4"></textarea>
+          </div>
+
+          <div class="field" id="keyWrap">
+            <label for="keyField" id="keyLabel">Kunci</label>
+            <input id="keyField" type="text" spellcheck="false" autocomplete="off">
+          </div>
+
+          <div class="out-head">
+            <span id="outLab">Hasil sandi</span>
+            <button type="button" class="copy" id="copyBtn">Salin hasil</button>
+          </div>
+          <output id="output" for="input keyField"></output>
+        </div>
+
+        <div class="lab-col">
+          <h3 id="vizTitle">Peta cara kerja</h3>
+          <p class="note" id="keyNote"></p>
+          <div id="viz"></div>
+          <p class="limits" id="about"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="garis-waktu" aria-labelledby="timeline-title">
+    <h2 id="timeline-title">Tujuh sandi, urut dari yang tertua</h2>
+    <p class="sub">Tiap entri bisa dibuka langsung di lab.</p>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section id="wawasan" aria-labelledby="reads-title">
+    <h2 id="reads-title">Wawasan</h2>
+    <p class="sub">Enam tulisan pendek tentang cara kerja dan sejarah di balik sandi-sandi di atas.</p>
+    <ul class="reads">
+      <li><a href="wawasan/apa-itu-caesar-cipher/"><strong>Caesar Cipher: sandi geser yang cuma punya 25 kunci</strong><span>Geser tiap huruf beberapa posisi, dan pesanmu jadi tak terbaca. Idenya sederhana, dan justru itu yang bikin ia jadi titik mulai semua pelajaran kriptografi.</span></a></li>
+      <li><a href="wawasan/sandi-vigenere/"><strong>Vigenère: sandi yang berabad-abad dianggap tak terpecahkan</strong><span>Caesar dengan geseran yang berganti-ganti mengikuti kata kunci. Cukup licin untuk mengecoh para pemecah sandi selama sekitar tiga abad.</span></a></li>
+      <li><a href="wawasan/base64-bukan-enkripsi/"><strong>Kenapa Base64 bukan enkripsi</strong><span>Teks yang terlihat acak belum tentu terlindungi. Base64 mengubah bentuk data, bukan menyembunyikannya, dan siapa pun bisa membaliknya tanpa kunci.</span></a></li>
+      <li><a href="wawasan/sha-256-efek-longsor/"><strong>SHA-256 dan efek longsor: satu titik mengubah segalanya</strong><span>Hash adalah sidik jari digital. Ubah satu karakter di input, dan sidik jarinya berubah hampir total.</span></a></li>
+      <li><a href="wawasan/analisis-frekuensi/"><strong>Analisis frekuensi: trik statistik yang membongkar ribuan sandi</strong><span>Di Baghdad pada abad ke-9, seorang ilmuwan menyadari bahwa huruf tidak muncul dengan jumlah yang sama. Dari situ lahir kriptanalisis.</span></a></li>
+      <li><a href="wawasan/sandi-transposisi/"><strong>Sandi transposisi: mengacak posisi tanpa mengganti huruf</strong><span>Kalau substitusi mengganti hurufnya, transposisi memindahkannya. Hurufnya tetap sama, urutannya yang rahasia.</span></a></li>
+    </ul>
+  </section>
+
+  <section id="catatan" aria-labelledby="notes-title">
+    <h2 id="notes-title">Catatan sebelum dipakai</h2>
+    <dl class="notes">
+      <div>
+        <dt>Diproses di browser</dt>
+        <dd>Semua hitungan memakai JavaScript di halaman ini. Teks yang kamu ketik tidak dikirim ke server mana pun, dan kamu bisa memeriksanya sendiri di tab Network pada DevTools.</dd>
+      </div>
+      <div>
+        <dt>Untuk belajar, bukan untuk rahasia sungguhan</dt>
+        <dd>Lima sandi klasik di atas bisa dibongkar komputer dalam hitungan detik. Base64 sama sekali bukan enkripsi. SHA-256 aman sebagai hash, tapi tidak bisa menyembunyikan lalu membuka pesan. Untuk data yang benar-benar perlu dilindungi, pakai library enkripsi modern, misalnya AES-GCM lewat Web Crypto API.</dd>
+      </div>
+      <div>
+        <dt>Dibuat tanpa framework</dt>
+        <dd>HTML, CSS, dan JavaScript biasa. Logika sandi ada di satu file terpisah dan diuji dengan vektor uji yang dikenal, seperti SHA-256 untuk teks "abc".</dd>
+      </div>
+    </dl>
+  </section>
+
+</main>
+
+<footer>
+  <p>Lab Sandi, proyek belajar kriptografi. Bukan alat keamanan.</p>
+</footer>
+
+<script src="assets/js/ciphers.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
