@@ -155,6 +155,7 @@ Analisis menyeluruh terhadap performa transaksi penjualan bisnis ritel untuk men
 | **Inventory Tracker CLI** | Data / CLI | Python, SQLite, Tabulate | Utilitas terminal untuk manajemen pencatatan stok barang, transaksi masuk/keluar, dan ekspor CSV. |
 | **Auto Report Generator** | Automation | Python, Google Sheets API, SMTP | Skrip penjadwalan otomatis yang mengolah rekap penjualan harian dan mengirim ringkasan via email. |
 | **EDA: Tren Komoditas Pasar** | Data Science | Python, Pandas, Seaborn, Matplotlib | Analisis data eksploratif tren fluktuasi harga komoditas pangan pokok menggunakan dataset resmi BPS. |
+| **Null Iris** | Mobile / Graphics | Kotlin, AGSL, WebGL2 | Live wallpaper Android berisi satu bola mata 3D yang digambar dengan karakter ASCII oleh satu shader, plus versi web desktop dan ekstensi GNOME. [Repo](https://github.com/bushidoways/null-iris) |
 
 ---
 
