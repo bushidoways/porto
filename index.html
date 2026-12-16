@@ -171,41 +171,112 @@ main,nav,footer{position:relative;z-index:1}
 /* jangan komen ya, gen z juga butuh aksesibilitas */
 
 /* ── navigasi ───────────────────────────────── */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:66px;
-  display:flex;align-items:center;padding:0 clamp(1rem,4vw,2.5rem);
-  background:var(--nav-bg);backdrop-filter:blur(18px) saturate(1.3);
-  -webkit-backdrop-filter:blur(18px) saturate(1.3);
-  border-bottom:1px solid transparent;transition:box-shadow var(--dur),background var(--dur)}
-nav.stuck{border-bottom-color:var(--divider);box-shadow:var(--shadow-sm)}
-.nav-inner{width:100%;max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}
-.nav-logo{font-weight:700;font-size:1rem;letter-spacing:-.02em;position:relative}
-.nav-logo::after{content:"";position:absolute;left:100%;margin-left:6px;top:50%;width:8px;height:8px;
+/* ide: bukan bar penuh lagi. logo ngambang di kiri, semua menu
+   dikumpulin di satu panel gelap di kanan yang bisa "memanjang"
+   ke bawah buat laci jurnal. halaman di belakangnya di-blur. */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;pointer-events:none;
+  padding:clamp(.75rem,2vw,1.25rem) clamp(1rem,4vw,2.5rem)}
+.nav-inner{width:100%;max-width:1180px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4)}
+.nav-inner>*{pointer-events:auto}
+.nav-logo{font-weight:700;font-size:1.05rem;letter-spacing:-.02em;position:relative;
+  display:inline-flex;align-items:center;height:48px;padding:0 22px 0 4px;border-radius:var(--r-md);
+  transition:background var(--dur),padding var(--dur),box-shadow var(--dur)}
+nav.stuck .nav-logo{background:var(--nav-bg-stuck);padding:0 30px 0 14px;box-shadow:var(--shadow-sm);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav-logo::after{content:"";position:absolute;right:8px;top:50%;width:8px;height:8px;
   background:var(--accent);border-radius:2px;transform:translateY(-50%) rotate(0);
   animation:logo-spin 6s var(--ease) infinite}
+nav.stuck .nav-logo::after{right:14px}
 @keyframes logo-spin{0%,88%{transform:translateY(-50%) rotate(0)}100%{transform:translateY(-50%) rotate(360deg)}}
-.nav-links{display:flex;gap:clamp(1rem,3vw,2.2rem);align-items:center}
-.nav-links a{font-size:var(--fs-sm);font-weight:500;color:var(--text-muted);position:relative}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;
+
+/* panelnya: sore = espresso pekat, begadang = sedikit lebih terang dari bg */
+html[data-theme="sore"]{--np-bg:rgba(34,26,16,.92);--np-tx:#f3ead6;--np-mu:#b7a687;--np-ln:rgba(243,234,214,.16)}
+html[data-theme="malem"]{--np-bg:rgba(36,30,20,.86);--np-tx:#ede4cf;--np-mu:#a89a7f;--np-ln:rgba(237,228,207,.13)}
+.nav-panel{position:relative;background:var(--np-bg);color:var(--np-tx);
+  border:1px solid var(--np-ln);border-radius:12px;box-shadow:var(--shadow-lg);
+  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  overflow:hidden;transition:background var(--dur),border-color var(--dur)}
+.nav-links{display:flex;align-items:center;gap:clamp(.9rem,2.2vw,1.9rem);height:52px;padding:0 10px 0 26px}
+.nav-links>li{display:flex;align-items:center}
+.nav-links a{font-size:var(--fs-sm);font-weight:500;color:var(--np-mu);position:relative;transition:color .25s}
+.nav-links a:hover,.nav-links a.act{color:var(--np-tx)}
+.nav-links>li>a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:100%;
   background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
-.nav-links a:hover::after,.nav-links a.act::after{transform:scaleX(1);transform-origin:left}
-.nav-links a:hover,.nav-links a.act{color:var(--text)}
-.nav-ham{display:none;width:46px;height:46px;flex-direction:column;gap:5px;
-  align-items:center;justify-content:center}
-.nav-ham span{width:22px;height:2px;background:var(--text);border-radius:2px;
-  transition:transform .3s var(--ease),opacity .2s}
-.nav-ham.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.nav-ham.x span:nth-child(2){opacity:0}
-.nav-ham.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-links>li>a:not(.nav-cta):hover::after,.nav-links>li>a.act::after{transform:scaleX(1);transform-origin:left}
+
+/* tanda plus yang muter jadi silang */
+.nav-plus{position:relative;display:inline-block;width:9px;height:9px;transition:transform .35s var(--ease)}
+.nav-plus::before,.nav-plus::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1.5px;
+  margin-top:-.75px;background:currentColor;border-radius:1px}
+.nav-plus::after{transform:rotate(90deg)}
+[aria-expanded="true"] .nav-plus{transform:rotate(45deg)}
+.drop-tg{margin-left:6px;width:22px;height:22px;display:grid;place-items:center;color:var(--np-mu);border-radius:var(--r-sm)}
+.drop-tg:hover,.drop-tg[aria-expanded="true"]{color:var(--accent)}
+
+/* tombol kurung: ( Sapa ) - kurungnya renggang, pas hover merapat */
+.nav-cta{display:inline-flex;align-items:center;gap:14px;color:var(--np-tx)!important;font-weight:500}
+.nav-cta .br{font-weight:300;font-size:1.25em;line-height:1;color:var(--accent);transition:transform .35s var(--ease-spring)}
+.nav-cta:hover .br:first-child{transform:translateX(7px)}
+.nav-cta:hover .br:last-child{transform:translateX(-7px)}
+
+/* bahasa & tema: teks polos dipisah garis tipis, aktif = garis bawah */
+.tt-lang-wrap{display:flex;align-items:center;gap:var(--s2);padding-left:clamp(.9rem,2vw,1.4rem);
+  border-left:1px solid var(--np-ln);height:22px}
+.nav-panel .seg-toggle{background:none;border:0;padding:0;gap:2px}
+.nav-panel .seg-thumb{display:none}
+.nav-panel .seg-toggle button{position:relative;padding:4px 8px;border-radius:0;font-size:.72rem;letter-spacing:.06em;
+  font-weight:500;color:var(--np-mu)}
+.nav-panel .seg-toggle button+button::before{content:"";position:absolute;left:-1px;top:50%;height:10px;width:1px;
+  background:var(--np-ln);transform:translateY(-50%)}
+.nav-panel .seg-toggle button::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:1px;
+  background:currentColor;transform:scaleX(0);transition:transform .3s var(--ease)}
+.nav-panel .seg-toggle button.on{color:var(--np-tx)}
+.nav-panel .seg-toggle button.on::after{transform:scaleX(1)}
+.nav-panel .seg-toggle button:hover{color:var(--np-tx)}
+.theme-tg button svg{width:11px;height:11px}
+
+/* laci jurnal: panel tinggal "memanjang" pakai trik grid 0fr -> 1fr */
+.nav-drop{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.nav-drop-in{min-height:0;overflow:hidden;padding:0 26px;opacity:0;transition:opacity .25s,padding .45s var(--ease)}
+.nav-panel.drop-open .nav-drop{grid-template-rows:1fr}
+.nav-panel.drop-open .nav-drop-in{opacity:1;padding:6px 26px 22px;transition-delay:.08s}
+.nd-label{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--np-mu);
+  padding-top:14px;border-top:1px solid var(--np-ln);margin-bottom:6px}
+.nav-drop ul{list-style:none}
+.nav-drop li a{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:9px 0;
+  font-size:var(--fs-sm);color:var(--np-mu);transition:color .25s,padding .3s var(--ease)}
+.nav-drop li a span{max-width:34ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-drop li a i{font-style:normal;color:var(--accent);opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .3s var(--ease)}
+.nav-drop li a:hover{color:var(--np-tx);padding-left:6px}
+.nav-drop li a:hover i{opacity:1;transform:none}
+.nd-all{display:inline-block;margin-top:8px;font-size:.78rem;color:var(--accent)}
+
+/* tirai blur di belakang pas laci kebuka */
+.nav-veil{position:fixed;inset:0;z-index:99;pointer-events:none;opacity:0;
+  background:rgba(20,15,8,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s var(--ease)}
+.nav-veil.on{opacity:1;pointer-events:auto}
+
+.nav-ham{display:none;align-items:center;gap:10px;height:48px;padding:0 18px;
+  font-size:var(--fs-sm);font-weight:500;color:var(--np-tx)}
+@media(max-width:900px){
+  .nav-cta .br{display:none}
+  .nav-cta{gap:0}
+}
 @media(max-width:820px){
-  .nav-ham{display:flex}
-  .nav-links{position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;
-    background:var(--bg-soft);border-bottom:1px solid var(--divider);
-    max-height:0;overflow:hidden;transition:max-height .4s var(--ease);}
-  .nav-links.open{max-height:480px}
-  .nav-links li{width:100%}
-  .nav-links a{display:block;padding:var(--s4)}
-  .nav-links a::after{display:none}
-  .nav-links .tt-lang-wrap{margin:var(--s4)}
+  .nav-panel{min-width:0}
+  .nav-panel.menu-open{width:min(340px,calc(100vw - 2rem))}
+  .nav-ham{display:flex;margin-left:auto}
+  .nav-links{flex-direction:column;align-items:stretch;height:auto;gap:0;padding:0 18px;
+    max-height:0;overflow:hidden;transition:max-height .45s var(--ease),padding .45s var(--ease)}
+  .nav-links.open{max-height:520px;padding:4px 18px 18px;border-top:1px solid var(--np-ln)}
+  .nav-links>li{width:100%}
+  .nav-links a{display:block;padding:12px 0;font-size:1rem}
+  .nav-links>li>a:not(.nav-cta)::after{display:none}
+  .drop-tg,.nav-drop{display:none}
+  .nav-cta .br{display:inline}
+  .nav-links .nav-cta{gap:12px;display:inline-flex}
+  .tt-lang-wrap{border-left:0;border-top:1px solid var(--np-ln);padding:14px 0 0;margin-top:6px;height:auto;
+    justify-content:space-between}
 }
 
 /* toggle bahasa & tema: segmen dengan thumb geser */
@@ -220,8 +291,6 @@ nav.stuck{border-bottom-color:var(--divider);box-shadow:var(--shadow-sm)}
   transition:color .25s;display:flex;align-items:center;gap:5px}
 .seg-toggle button.on{color:var(--text)}
 .seg-toggle button:hover{color:var(--text)}
-.theme-tg button svg{width:11px;height:11px}
-.tt-lang-wrap{display:flex;gap:var(--s2)}
 
 /* ── titik navigasi di samping (desktop) ────── */
 .dots-nav{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:90;
@@ -648,41 +717,61 @@ html.konami{animation:hue-spin 1.6s linear infinite}
 <div class="cursor-dot" id="cdot"></div>
 <div class="cursor-ring" id="cring"></div>
 
-<!-- NAV -->
+<!-- NAV - logo ngambang di kiri, panel gelap ngambang di kanan -->
 <nav id="navbar">
   <div class="nav-inner">
     <a class="nav-logo" href="#hero" data-hot>Anang</a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about" data-i18n="nav_about" data-hot>Tentang</a></li>
-      <li><a href="#skills" data-i18n="nav_skills" data-hot>Kemampuan</a></li>
-      <li><a href="#projects" data-i18n="nav_projects" data-hot>Studi Kasus</a></li>
-      <li><a href="#journal" data-i18n="nav_journal" data-hot>Jurnal</a></li>
-      <li class="tt-lang-wrap">
-        <!-- pemilih bahasa -->
-        <div class="seg-toggle" id="langTg" data-active="0" role="group" aria-label="Bahasa">
-          <span class="seg-thumb"></span>
-          <button class="on" data-lang="id" type="button">ID</button>
-          <button data-lang="en" type="button">EN</button>
+    <div class="nav-panel" id="navPanel">
+      <button class="nav-ham" id="ham" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+        <span class="nh-txt">Menu</span><span class="nav-plus" aria-hidden="true"></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" data-i18n="nav_about" data-hot>Tentang</a></li>
+        <li><a href="#skills" data-i18n="nav_skills" data-hot>Kemampuan</a></li>
+        <li><a href="#projects" data-i18n="nav_projects" data-hot>Studi Kasus</a></li>
+        <li class="has-drop" id="jrnItem">
+          <a href="#journal" data-i18n="nav_journal" data-hot>Jurnal</a>
+          <button class="drop-tg" id="jrnTg" type="button" aria-expanded="false" aria-controls="jrnDrop" aria-label="Daftar tulisan"><span class="nav-plus" aria-hidden="true"></span></button>
+        </li>
+        <li class="nav-cta-li"><a class="nav-cta" href="#contact" data-hot><span class="br" aria-hidden="true">(</span><span data-i18n="nav_contact">Sapa</span><span class="br" aria-hidden="true">)</span></a></li>
+        <li class="tt-lang-wrap">
+          <!-- pemilih bahasa -->
+          <div class="seg-toggle" id="langTg" data-active="0" role="group" aria-label="Bahasa">
+            <span class="seg-thumb"></span>
+            <button class="on" data-lang="id" type="button">ID</button>
+            <button data-lang="en" type="button">EN</button>
+          </div>
+          <!-- pemilih tema: sore terang, begadang ya gelap -->
+          <div class="seg-toggle theme-tg" id="themeTg" data-active="0" role="group" aria-label="Tema tampilan">
+            <span class="seg-thumb"></span>
+            <button class="on" data-tset="sore" type="button" aria-label="Mode sore (terang)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+              sore
+            </button>
+            <button data-tset="malem" type="button" aria-label="Mode begadang (gelap)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+              begadang
+            </button>
+          </div>
+        </li>
+      </ul>
+      <!-- laci tulisan: panel memanjang ke bawah pas "Jurnal +" dibuka -->
+      <div class="nav-drop" id="jrnDrop">
+        <div class="nav-drop-in">
+          <p class="nd-label" data-i18n="nav_drop_label">Tulisan terbaru</p>
+          <ul>
+            <li><a href="https://ananglesmana.my.id/journal/antara-kerja-dan-batas-usia" data-hot><span data-i18n="j8_title">Antara Kerja dan Batas Usia</span><i aria-hidden="true">→</i></a></li>
+            <li><a href="https://ananglesmana.my.id/journal/fenomena-wisuda" data-hot><span data-i18n="j7_title">Fenomena Wisuda Anak Sekolah: Perayaan atau Pelarian?</span><i aria-hidden="true">→</i></a></li>
+            <li><a href="https://ananglesmana.my.id/journal/dari-gudang-ke-pandas" data-hot><span data-i18n="j2_title">Saat data mulai mengubah cara kerja</span><i aria-hidden="true">→</i></a></li>
+            <li><a href="https://ananglesmana.my.id/journal/kenapa-linux" data-hot><span data-i18n="j1_title">Kenapa Berakhir di Linux</span><i aria-hidden="true">→</i></a></li>
+          </ul>
+          <a class="nd-all" href="#journal" data-hot data-i18n="nav_drop_all">Semua tulisan ↓</a>
         </div>
-        <!-- pemilih tema: sore terang, begadang ya gelap -->
-        <div class="seg-toggle theme-tg" id="themeTg" data-active="0" role="group" aria-label="Tema tampilan">
-          <span class="seg-thumb"></span>
-          <button class="on" data-tset="sore" type="button" aria-label="Mode sore (terang)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
-            sore
-          </button>
-          <button data-tset="malem" type="button" aria-label="Mode begadang (gelap)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-            begadang
-          </button>
-        </div>
-      </li>
-    </ul>
-    <button class="nav-ham" id="ham" type="button" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+      </div>
+    </div>
   </div>
 </nav>
+<div class="nav-veil" id="navVeil" aria-hidden="true"></div>
 
 <!-- titik-titik kecil di samping, GPS scroll -->
 <aside class="dots-nav" aria-label="Navigasi cepat">
@@ -1341,18 +1430,34 @@ addEventListener('scroll', ()=>{
   const h = document.documentElement;
   sprog.style.width = (scrollY / (h.scrollHeight - innerHeight) * 100) + '%';
 },{passive:true});
-ham.addEventListener('click', ()=>{
-  const open = navLinks.classList.toggle('open');
-  ham.classList.toggle('x', open);
+const navPanel = $('#navPanel'), navVeil = $('#navVeil'), jrnTg = $('#jrnTg'), jrnItem = $('#jrnItem');
+function setMenu(open){
+  navLinks.classList.toggle('open', open);
+  navPanel.classList.toggle('menu-open', open);
   ham.setAttribute('aria-expanded', String(open));
-});
-$$('#navLinks a').forEach(a=> a.addEventListener('click', ()=>{
-  navLinks.classList.remove('open'); ham.classList.remove('x');
-}));
+}
+// laci jurnal: panel memanjang + halaman di belakang di-blur
+let dropTimer = 0;
+function setDrop(open){
+  clearTimeout(dropTimer);
+  navPanel.classList.toggle('drop-open', open);
+  navVeil.classList.toggle('on', open);
+  jrnTg.setAttribute('aria-expanded', String(open));
+}
+ham.addEventListener('click', ()=> setMenu(!navLinks.classList.contains('open')));
+jrnTg.addEventListener('click', ()=> setDrop(!navPanel.classList.contains('drop-open')));
+if(FINE){
+  // hover di "Jurnal" buka laci, keluar dari panel baru ditutup (pakai jeda biar gak kedip)
+  jrnItem.addEventListener('mouseenter', ()=>{ if(innerWidth > 820) setDrop(true); });
+  navPanel.addEventListener('mouseenter', ()=> clearTimeout(dropTimer));
+  navPanel.addEventListener('mouseleave', ()=>{ dropTimer = setTimeout(()=> setDrop(false), 180); });
+}
+navVeil.addEventListener('click', ()=> setDrop(false));
+$$('#navPanel a').forEach(a=> a.addEventListener('click', ()=>{ setMenu(false); setDrop(false); }));
 addEventListener('keydown', e=>{
-  if(e.key==='Escape' && navLinks.classList.contains('open')){
-    navLinks.classList.remove('open'); ham.classList.remove('x'); ham.focus();
-  }
+  if(e.key !== 'Escape') return;
+  if(navPanel.classList.contains('drop-open')){ setDrop(false); jrnTg.focus(); }
+  if(navLinks.classList.contains('open')){ setMenu(false); ham.focus(); }
 });
 const secs = ['about','skills','projects','journal','contact'].map(id=> $('#'+id));
 const spy = new IntersectionObserver(entries=>{
@@ -1478,7 +1583,7 @@ tickClock(); setInterval(tickClock, 10000);
 /* ═══ 11. BAHASA ═══ */
 const T = {
   id: {
-    nav_about:'Tentang', nav_skills:'Kemampuan', nav_projects:'Studi Kasus', nav_journal:'Jurnal',
+    nav_about:'Tentang', nav_skills:'Kemampuan', nav_projects:'Studi Kasus', nav_journal:'Jurnal', nav_contact:'Sapa', nav_drop_label:'Tulisan terbaru', nav_drop_all:'Semua tulisan ↓',
     hero_badge:'open for opportunities - serius ini',
     hero_desc:'Berbekal pengalaman administrasi penjualan dan pengelolaan stok, gue mulai salto dari dunia operasional ke dunia data. Suka ngulik Python, ngoprek Linux, dan dengerin apa yang data bilang sebelum orang lain sadar ada yang perlu didengar.',
     hero_cta1:'Lihat Studi Kasus', hero_cta2:'Sapa Gue Dong',
@@ -1545,7 +1650,7 @@ const T = {
     footer_text:'dirakit di Bekasi, bahan bakar: kopi &amp; polusi'
   },
   en: {
-    nav_about:'About', nav_skills:'Skills', nav_projects:'Case Studies', nav_journal:'Journal',
+    nav_about:'About', nav_skills:'Skills', nav_projects:'Case Studies', nav_journal:'Journal', nav_contact:'Say hi', nav_drop_label:'Latest writing', nav_drop_all:'All writing ↓',
     hero_badge:'open for opportunities - no, really',
     hero_desc:"Backed by sales administration and stock management experience, I'm making the leap from operations into data. I tinker with Python, mess with Linux, and listen to what the data says before anyone realizes it's speaking.",
     hero_cta1:'View Case Studies', hero_cta2:'Say Hi',
