@@ -1,0 +1,151 @@
+/* ================================================
+   jurnal.css - lapisan redesign buat semua halaman jurnal.
+   dipasang SETELAH <style> bawaan tiap tulisan, jadi cukup
+   nimpa token & beberapa komponen. isi tulisan gak diubah.
+   arahnya sama kayak halaman utama: langit sore / malam,
+   satu font (Plus Jakarta Sans), garis tipis, penutup gelap.
+   ================================================ */
+
+:root{
+  --font-sans:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --font-serif:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  /* versi lama lupa spasi di sekitar + jadi clamp()-nya gak kebaca browser */
+  --fs-xs:.8rem;
+  --fs-sm:clamp(.86rem,.82rem + .2vw,.95rem);
+  --fs-base:clamp(1rem,.96rem + .25vw,1.12rem);
+  --fs-lg:clamp(1.12rem,1.02rem + .5vw,1.35rem);
+  --fs-xl:clamp(1.45rem,1.15rem + 1.2vw,2.1rem);
+  --fs-2xl:clamp(2.3rem,1.4rem + 3.6vw,4.6rem);
+  --wrap:1240px;
+  --gut:clamp(1.25rem,4vw,3rem);
+}
+html[data-theme="sore"]{
+  --bg:#f1e9dc; --bg-soft:#f8f2e8; --surface:#ebe1d0; --surface-2:#e2d5bf;
+  --border:#d8cab2; --border-strong:#bba98a; --divider:#e2d6c2;
+  --text:#22170f; --text-muted:#5f5040; --text-faint:#8f7f68;
+  --nav-bg:rgba(241,233,220,.9);
+  --sky:linear-gradient(180deg,#8f86a8 0%,#b79fae 34%,#dcae98 66%,#efc6a2 86%,#f1e9dc 100%);
+  --sky-ink:#24170f; --sky-mute:rgba(36,23,15,.66);
+  --orb-core:#fff7ea; --orb-mid:#ffd9a6; --orb-glow:rgba(255,190,120,.55); --orb-halo:rgba(255,214,170,.35); --orb-edge:rgba(255,217,166,0);
+  --deep:#1c130d; --deep-ink:#f3e9d8; --deep-mute:rgba(243,233,216,.5); --deep-line:rgba(243,233,216,.12);
+  --np-bg:rgba(28,19,13,.9); --np-tx:#f3e9d8; --np-mu:#b5a48a; --np-ln:rgba(243,233,216,.15);
+}
+html[data-theme="malem"]{
+  --bg:#0c0f1b; --bg-soft:#121628; --surface:#151a2e; --surface-2:#1c2240;
+  --border:#252c47; --border-strong:#38416a; --divider:#1d2340;
+  --text:#e9ecf5; --text-muted:#a3abc4; --text-faint:#6f7896;
+  --accent:#e8935f; --accent-hover:#f1ab7f; --accent-active:#cf7842;
+  --accent-soft:#2c2120; --accent-border:#5d3d2b;
+  --nav-bg:rgba(12,15,27,.88);
+  --code-bg:#070912;
+  --sky:linear-gradient(180deg,#070914 0%,#111733 42%,#24305c 82%,#0c0f1b 100%);
+  --sky-ink:#eef1f9; --sky-mute:rgba(238,241,249,.64);
+  --orb-core:#f4f6fb; --orb-mid:#cfd7ea; --orb-glow:rgba(170,190,250,.42); --orb-halo:rgba(140,165,240,.22); --orb-edge:rgba(207,215,234,0);
+  --deep:#05060c; --deep-ink:#e9ecf5; --deep-mute:rgba(233,236,245,.46); --deep-line:rgba(233,236,245,.1);
+  --np-bg:rgba(10,12,24,.82); --np-tx:#e9ecf5; --np-mu:#8d95b2; --np-ln:rgba(233,236,245,.12);
+}
+body{-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.035em}
+:focus-visible{outline:2px solid var(--accent);border-radius:4px}
+
+/* latar lama (blob, debu, kursor) dipensiunkan, langitnya yang ganti cerita */
+.bg-art,.cursor-dot,.cursor-ring{display:none!important}
+.scroll-progress{height:2px;background:var(--accent);border-radius:0}
+
+/* ── nav: logo ngambang kiri, panel gelap kanan (sama kayak halaman utama) ── */
+nav{height:auto;padding:clamp(.75rem,2vw,1.25rem) var(--gut);background:none;border:0;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+nav.stuck{background:none;box-shadow:none;border:0}
+.nav-inner{max-width:var(--wrap);align-items:flex-start}
+.nav-inner>*{pointer-events:auto}
+.nav-logo{font-weight:600;font-size:1.15rem;letter-spacing:-.03em;height:52px;display:inline-flex;align-items:center;
+  padding:0 14px;border-radius:.65rem;color:var(--sky-ink);transition:background .22s,color .4s,box-shadow .22s}
+nav.stuck .nav-logo{background:var(--nav-bg);color:var(--text);box-shadow:var(--shadow-sm);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav-logo span{color:var(--accent)}
+.nav-right{background:var(--np-bg);color:var(--np-tx);border:1px solid var(--np-ln);border-radius:12px;height:54px;
+  padding:0 14px 0 22px;gap:clamp(.8rem,2vw,1.4rem);box-shadow:var(--shadow-lg);
+  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+.nav-back{color:var(--np-mu)}
+.nav-back:hover{color:var(--np-tx)}
+.nav-right .seg-toggle{background:none;border:0;padding:0;gap:2px}
+.nav-right .seg-toggle+.seg-toggle{padding-left:clamp(.6rem,1.6vw,1.1rem);border-left:1px solid var(--np-ln)}
+.nav-right .seg-thumb{display:none}
+.nav-right .seg-toggle button{padding:4px 8px;border-radius:0;font-size:.74rem;letter-spacing:.02em;font-weight:500;color:var(--np-mu)}
+.nav-right .seg-toggle button::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:1px;background:currentColor;
+  transform:scaleX(0);transition:transform .3s var(--ease)}
+.nav-right .seg-toggle button.on{color:var(--np-tx)}
+.nav-right .seg-toggle button.on::after{transform:scaleX(1)}
+.nav-right .seg-toggle button:hover{color:var(--np-tx)}
+@media(max-width:560px){.nav-right{padding:0 10px 0 14px;gap:.6rem}.nav-right .seg-toggle button{padding:4px 6px}}
+
+/* ── kepala tulisan: pita langit selebar layar + matahari/bulan kecil ── */
+.art-head{position:relative;isolation:isolate;color:var(--sky-ink);
+  padding-top:clamp(140px,18vw,200px);padding-bottom:clamp(3.5rem,7vw,5.5rem);margin-bottom:clamp(2.5rem,5vw,4rem)}
+.art-head::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
+  background:var(--sky);z-index:-2}
+.art-head::after{content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:clamp(90px,14vw,170px);aspect-ratio:1;border-radius:50%;right:max(-14vw,-160px);top:clamp(90px,12vw,130px);
+  background:radial-gradient(circle,var(--orb-core) 0 52%,var(--orb-mid) 84%,var(--orb-glow) 100%);
+  box-shadow:0 0 70px 30px var(--orb-halo)}
+@media(max-width:900px){.art-head::after{right:var(--s4);top:92px;width:70px;opacity:.9}}
+@media(max-width:600px){.art-head::after{display:none}}
+.meta-row{gap:var(--s3)}
+.meta-date,.meta-read{font-family:var(--font-sans);letter-spacing:0;color:var(--sky-mute)}
+.meta-sep{color:var(--sky-mute);opacity:.6}
+.meta-tag,.meta-tag.linux{font-family:var(--font-sans);letter-spacing:0;background:none;border:0;padding:0;
+  color:var(--sky-ink);font-weight:500}
+.meta-tag:hover{transform:none}
+.art-title{font-weight:400;font-size:var(--fs-2xl);letter-spacing:-.05em;line-height:1;color:var(--sky-ink)}
+.art-lead{font-style:normal;border-left:0;padding-left:0;color:var(--sky-mute);font-size:var(--fs-lg);line-height:1.6;letter-spacing:-.01em}
+.art-lead::before{display:none}
+.art-head .hand-note{color:var(--sky-mute);transform:none}
+
+/* ── daftar isi: tanpa label kapital, garis tipis ── */
+.toc-label{font-family:var(--font-sans);font-size:var(--fs-xs);letter-spacing:0;text-transform:none;color:var(--text-faint)}
+.toc a{border-radius:0;border-left:1px solid var(--border);padding:6px 0 6px 12px}
+.toc a::before{font-family:var(--font-sans);font-style:normal;font-size:.72rem;font-variant-numeric:tabular-nums}
+.toc a:hover{background:none}
+.toc a.act{background:none;color:var(--text);border-left:2px solid var(--accent);padding-left:14px}
+.toc-pct{font-family:var(--font-sans);letter-spacing:0}
+
+/* ── isi ── */
+.article-body{color:var(--text-muted);line-height:1.85}
+.sect-h{font-weight:400;font-size:var(--fs-xl);letter-spacing:-.04em;border-bottom-color:var(--border)}
+.sect-h .h-num{font-style:normal;font-size:.5em;font-variant-numeric:tabular-nums;color:var(--text-faint)}
+.sect-h:hover .h-num{transform:none}
+.art-fig{border-radius:14px;box-shadow:none}
+.art-fig figcaption{font-family:var(--font-sans)}
+.pull{font-style:normal;font-weight:400;letter-spacing:-.03em;font-size:clamp(1.35rem,1rem + 1.4vw,2rem);line-height:1.3;
+  border-left:0;padding-left:0}
+.pull::before{display:none}
+.term{transform:none;border-radius:14px}
+.term:hover{transform:none}
+.marquee{transform:none;background:none}
+.marquee-track span{font-style:normal}
+
+/* tombol jadi gaya kurung: ( Bagikan ) */
+.share-btn,.back-pill{background:none;border:0;padding:6px 0;border-radius:0;box-shadow:none!important;gap:12px;color:var(--text)}
+.share-btn::before,.back-pill::before{content:"(";color:var(--accent);font-weight:300;font-size:1.3em;line-height:1;transition:transform .35s var(--ease-spring)}
+.share-btn::after,.back-pill::after{content:")";color:var(--accent);font-weight:300;font-size:1.3em;line-height:1;transition:transform .35s var(--ease-spring)}
+.share-btn:hover,.back-pill:hover{transform:none;color:var(--text)}
+.share-btn:hover::before,.back-pill:hover::before{transform:translateX(6px)}
+.share-btn:hover::after,.back-pill:hover::after{transform:translateX(-6px)}
+.share-btn.ok{background:none;color:var(--accent)}
+.share-row{gap:var(--s3) var(--s8)}
+.article-footer{border-top:1px solid var(--border)}
+.art-author{font-style:normal;font-size:var(--fs-sm)}
+.topfab{border-radius:12px;background:var(--np-bg);color:var(--np-tx);border:1px solid var(--np-ln)}
+
+/* ── footer: layar gelap + nama raksasa ── */
+footer{background:var(--deep);color:var(--deep-ink);border-top:0;overflow:hidden;
+  padding:clamp(3.5rem,8vw,6rem) var(--gut) 0;margin-top:var(--s12)}
+.f-inner{max-width:var(--wrap)}
+.f-copy,.f-clock{font-family:var(--font-sans);font-size:var(--fs-sm);color:var(--deep-mute)}
+.f-copy strong,.f-clock b{color:var(--deep-ink)}
+footer .hand-note,.f-hand{color:var(--deep-mute)}
+footer::after{content:"Anang";display:block;text-align:center;font-weight:300;letter-spacing:-.07em;line-height:.74;
+  font-size:clamp(6rem,27vw,27rem);color:var(--deep-ink);margin-top:clamp(2rem,5vw,3.5rem);transform:translateY(12%);
+  white-space:nowrap;pointer-events:none}
+
+.konami-note{border:0;border-radius:14px}
