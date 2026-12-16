@@ -39,7 +39,7 @@
 - [2. Arsitektur Teknis & Alur Sistem](#2-arsitektur-teknis--alur-sistem)
 - [3. Fitur Utama Berdasarkan Modul](#3-fitur-utama-berdasarkan-modul)
   - [3.1. Mesin Tema Ganda ("Sore & Malem") & Radial Wipe](#31-mesin-tema-ganda-sore--malem--radial-wipe)
-  - [3.2. Kanvas Partikel Interaktif & Fisika Kursor Magnetik](#32-kanvas-partikel-interaktif--fisika-kursor-magnetik)
+  - [3.2. Liquid Glass & Langit Begadang](#32-liquid-glass--langit-begadang)
   - [3.3. Terminal Interaktif Autentik (`whoami`)](#33-terminal-interaktif-autentik-whoami)
   - [3.4. Widget Edukasi & Refleksi Mandiri](#34-widget-edukasi--refleksi-mandiri)
   - [3.5. Mesin Dwi-Bahasa (ID / EN) Tanpa Reload](#35-mesin-dwi-bahasa-id--en-tanpa-reload)
@@ -79,7 +79,7 @@ flowchart TD
     B --> C["🎨 CSS Token Engine<br/>Inisialisasi Variabel Tema: 'Sore' vs 'Malem'"]
     C --> D["🖥️ DOM Content Loaded"]
     
-    D --> E["✨ Runtime Animasi Fisika<br/>- Kanvas Partikel Starfield (60 FPS)<br/>- Kursor Magnetik & 3D Card Tilt<br/>(Dinonaktifkan jika Reduced Motion)"]
+    D --> E["✨ Runtime Animasi Fisika<br/>- Kanvas Bintang (hanya tema Malem)<br/>- Liquid Glass di lapisan kontrol<br/>(Dinonaktifkan jika Reduced Motion)"]
     D --> F["👁️ IntersectionObserver Manager<br/>- Scroll Reveal Sections<br/>- Trigger Terminal Simulation<br/>- Active Nav Spy Indicator"]
     D --> G["🌐 I18n Engine (js/i18n.js)<br/>Inject Data Dwi-Bahasa (ID/EN)<br/>Sinkronisasi State LocalStorage"]
     D --> H["📦 Async Widget Loaders<br/>- Fakta Sains (science-facts.json)<br/>- Ayat Hari Ini (Al-Quran Cloud API)"]
@@ -90,15 +90,16 @@ flowchart TD
 ## 3. Fitur Utama Berdasarkan Modul
 
 ### 3.1. Mesin Tema Ganda ("Sore & Malem") & Radial Wipe
-- **Tema Sore (Light/Warm Nostalgia):** Terinspirasi dari kertas buku tua, terakota hangat (`#c75f3a`), dan tipografi editorial klasik. Nyaman dibaca saat siang dan sore hari.
-- **Tema Malem (Dark/Midnight Ink):** Kontras rendah yang elegan (`#131009`) dengan aksen tembaga menyala (`#e2885a`), meminimalkan kelelahan mata saat ngoding larut malam.
-- **Transisi Radial Wipe (`clip-path`):** Menggunakan efek lingkaran dinamis yang membesar dari koordinat kursor pengguna saat tombol tema diklik, memberikan kepuasan mikro-interaksi tanpa library animasi pihak ketiga.
-- **Tema Sinkron Antar-Laman:** Laman utama dan setiap artikel di `journal/` punya toggle tema sendiri yang membaca & menulis kunci `localStorage` yang sama (`nang-theme`), jadi pilihan Sore/Malem ikut terbawa saat pindah halaman.
+- **Tema Sore (terang):** Hero berupa langit jam lima (peach → merah muda → lavender) dengan matahari tenggelam yang berpendar di pojok. Konten di bawahnya pakai kartu putih di atas abu-abu sistem (`#f5f5f7`).
+- **Tema Malem (gelap, mode begadang):** Latar hitam pekat dengan kartu `#1c1c1e`, langit navy di hero, bulan, dan bintang kelap-kelip.
+- **Ikut sistem dulu:** Kalau pengunjung belum pernah memilih, tema mengikuti `prefers-color-scheme`. Pilihan manual tetap disimpan di `localStorage` (`nang-theme`).
+- **Transisi Radial Wipe (`clip-path`):** Lingkaran membesar dari titik tombol yang diklik; otomatis dimatikan saat *reduced motion* aktif.
+- **Tema Sinkron Antar-Laman:** Laman utama dan setiap artikel di `journal/` membaca & menulis kunci `localStorage` yang sama, jadi pilihan Sore/Malem ikut terbawa saat pindah halaman.
 
-### 3.2. Kanvas Partikel Interaktif & Fisika Kursor Magnetik
-- **Kanvas Partikel (*Starfield/Dust*):** Render partikel debu prosedural di latar belakang yang saling terhubung dengan garis konstelasi saat berdekatan. Partikel memiliki gaya tolak halus saat didekati kursor pengguna.
-- **Mikro-Interaksi Kursor (Desktop):** Dot kursor kustom dengan *trailing ring* berbasis interpolasi pegas (*linear interpolation damping*).
-- **Tombol Magnet & 3D Tilt Card:** Elemen interaktif bergeser secara halus mengikuti vektor arah kursor, dan kartu proyek memiliki perspektif 3D dinamis saat di-*hover*.
+### 3.2. Liquid Glass & Langit Begadang
+- **Kaca hanya untuk lapisan kontrol:** Mengikuti Human Interface Guidelines Apple, efek Liquid Glass (`backdrop-filter: blur + saturate`, isian tembus, pinggiran yang menangkap cahaya) cuma dipakai di navigasi kapsul yang mengambang, panel widget, dan tombol kapsul widget. Kartu konten tetap padat supaya teks gampang dibaca.
+- **Fallback aksesibilitas:** `prefers-reduced-transparency` mengganti kaca dengan permukaan padat, `prefers-contrast: more` menebalkan teks sekunder & garis, `prefers-reduced-motion` mematikan animasi.
+- **Kanvas bintang:** Bintang kelap-kelip di latar, hanya dirender di tema Malem dan berhenti saat tab tidak terlihat.
 
 ### 3.3. Terminal Interaktif Autentik (`whoami`)
 - Mesin emulator terminal di seksi *About* yang mengetik perintah secara asinkron dengan jeda waktu natural (*human-like typing speed*).
@@ -175,23 +176,27 @@ Laman ini memuat artikel opini, panduan teknis, dan refleksi filosofis yang ditu
 
 ## 6. Spesifikasi Tipografi & Desain Token
 
-### Tipografi Editorial Terkurasi
-- **Display Serif:** `Instrument Serif` (Google Fonts) — Digunakan pada judul utama untuk memberikan karakter editorial dan sastra klasik.
-- **Body Sans:** `Space Grotesk` (Google Fonts) — Sans-serif proporsional modern untuk keterbacaan tinggi di berbagai resolusi layar.
-- **Monospace Code:** `JetBrains Mono` — Digunakan pada terminal, tag keahlian, dan representasi data tabular.
-- **Handwritten Accent:** `Caveat` — Sentuhan catatan pinggir personal (*marginalia*).
-- **Arabic Script:** `Amiri` — Render teks ayat Arab dengan kaligrafi Naskh yang presisi pada widget Al-Quran.
+### Tipografi
+- **UI & Body:** *system font stack* (`-apple-system`, SF Pro di perangkat Apple, Segoe UI di Windows, Roboto di Android). Body 17px, footnote 13px, paling kecil 12px.
+- **Aksen Display:** `Instrument Serif` italic, cuma untuk kata "gue" di hero, "Ngobrol yuk." di kontak, dan catatan pinggir.
+- **Monospace:** `JetBrains Mono` untuk terminal, rumus metrik, dan ikon proyek.
+- **Arabic Script:** `Amiri` untuk teks ayat di widget Al-Quran.
 
 ### Matriks Desain Token (CSS Custom Properties)
 
-| Token CSS | Tema Sore (`html[data-theme="sore"]`) | Tema Malem (`html[data-theme="malem"]`) | Peran / Kegunaan |
+| Token CSS | Tema Sore | Tema Malem | Peran / Kegunaan |
 | :--- | :--- | :--- | :--- |
-| `--bg` | `#f2ecdf` (Kertas Krem Hangat) | `#131009` (Tinta Gelap Pekat) | Latar belakang halaman |
-| `--surface` | `#efe8d8` | `#211b12` | Latar kartu & wadah konten |
-| `--text` | `#221a10` (Arang Tua) | `#ede4cf` (Krem Terang) | Warna teks primer |
-| `--text-muted`| `#6d5f4b` | `#a89a7f` | Teks pendukung & keterangan |
-| `--accent` | `#c75f3a` (Terakota Bata) | `#e2885a` (Tembaga Hangat) | Tombol aksi, fokus, & link |
-| `--border` | `#d9cdb6` | `#3a3122` | Garis pembatas kartu |
+| `--bg` | `#f5f5f7` | `#000000` | Latar halaman |
+| `--card` | `#ffffff` | `#1c1c1e` | Kartu konten (padat, tanpa kaca) |
+| `--label` | `#1d1d1f` | `#f5f5f7` | Teks primer |
+| `--label-2` | `#515154` | `#c7c7cc` | Teks pendukung |
+| `--label-3` | `#6e6e73` | `#98989d` | Keterangan, tanggal |
+| `--accent-text` | `#0066cc` | `#55b0ff` | Link & aksi (satu warna = interaktif) |
+| `--accent-fill` | `#0071e3` | `#0071e3` | Tombol utama, teks putih di atasnya |
+| `--brand` | `#b4460f` | `#ffa560` | Label section & kategori (warna "sore") |
+| `--glass` | `rgba(255,255,255,.6)` | `rgba(30,30,32,.55)` | Kapsul navigasi Liquid Glass |
+
+Semua pasangan teks di atas lolos kontras minimal 4,5:1 di kedua tema.
 
 ---
 
