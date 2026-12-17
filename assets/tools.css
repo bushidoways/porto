@@ -99,11 +99,103 @@ body{font-family:var(--k-font)!important;background:var(--k-bg)!important;color:
 /* ── kepala: pita langit selebar layar + matahari / bulan ── */
 .k-sky{position:relative;isolation:isolate;overflow:hidden;background:var(--k-sky);color:var(--k-sky-ink);
   padding:clamp(140px,18vw,200px) var(--k-gut) clamp(3.5rem,7vw,5.5rem)}
-.k-sky::after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
-  width:clamp(90px,13vw,170px);aspect-ratio:1;right:clamp(6%,12vw,16%);top:clamp(96px,12vw,140px);
-  background:radial-gradient(circle,var(--k-orb-core) 0 52%,var(--k-orb-mid) 84%,var(--k-orb-glow) 100%);
-  box-shadow:0 0 70px 30px var(--k-orb-halo)}
-@media(max-width:700px){.k-sky::after{width:64px;right:var(--k-gut);top:92px;opacity:.9}}
+/* ── matahari & bulan sinematik ──
+   semuanya gradient + blur, gak ada gambar. pas ganti tema,
+   matahari tenggelam ke cakrawala, bulan naik dari bawah.
+   pas di-scroll, dua-duanya ikut turun pelan (parallax). */
+.k-cel{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.k-orbit{position:absolute;right:clamp(6%,12vw,16%);top:clamp(92px,11vw,130px);width:clamp(120px,15vw,200px);aspect-ratio:1;
+  transform:translateY(calc(var(--k-scroll,0) * .35px))}
+.k-sun,.k-moon{position:absolute;inset:0}
+
+/* matahari: inti terang, bloom berlapis, sinar berputar pelan, flare anamorfik */
+.k-sun-disc{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 46% 44%,#fffdf7 0,#fff4dc 38%,#ffd9a0 66%,#ffb877 88%,#f59a60 100%);
+  box-shadow:0 0 0 1px rgba(255,236,200,.35),0 0 40px 10px rgba(255,205,140,.55);
+  animation:k-breathe 7s ease-in-out infinite}
+.k-sun-rays{position:absolute;inset:-150%;border-radius:50%;opacity:.8;mix-blend-mode:screen;
+  background:repeating-conic-gradient(from 0deg,rgba(255,226,180,0) 0deg 7deg,rgba(255,232,195,.34) 9deg,rgba(255,226,180,0) 12deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 16%,rgba(0,0,0,.45) 34%,transparent 62%);mask:radial-gradient(circle,#000 16%,rgba(0,0,0,.45) 34%,transparent 62%);
+  filter:blur(5px);animation:k-spin 140s linear infinite}
+.k-sun-flare{position:absolute;left:50%;top:50%;width:900%;height:2px;transform:translate(-50%,-50%);border-radius:50%;mix-blend-mode:screen;
+  background:linear-gradient(90deg,transparent 0,rgba(255,214,170,.0) 18%,rgba(255,226,190,.55) 46%,#fff6e6 50%,rgba(255,226,190,.55) 54%,rgba(255,214,170,0) 82%,transparent 100%);
+  filter:blur(.6px);animation:k-flare 7s ease-in-out infinite}
+.k-sun-flare::after{content:"";position:absolute;inset:-10px 30%;background:radial-gradient(ellipse at center,rgba(255,220,180,.35),transparent 70%);filter:blur(6px)}
+/* "hantu" lensa: lingkaran samar sepanjang diagonal kayak lensa kamera */
+.k-ghost{position:absolute;border-radius:50%;mix-blend-mode:screen;pointer-events:none}
+.k-ghost.g1{width:26%;aspect-ratio:1;left:-140%;top:190%;background:radial-gradient(circle,rgba(255,200,150,.0) 40%,rgba(255,200,150,.28) 70%,rgba(255,200,150,0) 72%)}
+.k-ghost.g2{width:12%;aspect-ratio:1;left:-260%;top:320%;background:radial-gradient(circle,rgba(190,170,255,.32),rgba(190,170,255,0) 70%)}
+.k-ghost.g3{width:44%;aspect-ratio:1;left:-60%;top:110%;background:radial-gradient(circle,rgba(255,230,200,.14),rgba(255,230,200,0) 70%)}
+
+/* bloom besar pakai gradient, bukan box-shadow raksasa (biar gak muncul kotak) */
+.k-sun::before,.k-moon::before{content:"";position:absolute;inset:-160%;border-radius:50%;pointer-events:none}
+.k-sun::before{background:radial-gradient(circle,rgba(255,190,130,.5) 0,rgba(255,170,115,.26) 16%,rgba(255,150,110,.1) 32%,rgba(255,150,110,0) 50%)}
+.k-moon::before{background:radial-gradient(circle,rgba(190,205,255,.34) 0,rgba(140,165,240,.16) 16%,rgba(90,115,210,.06) 32%,rgba(90,115,210,0) 50%)}
+
+/* bulan: tekstur maria + kawah, bayangan lembut, halo es tipis */
+.k-moon-disc{position:absolute;inset:6%;border-radius:50%;overflow:hidden;
+  background:
+    radial-gradient(ellipse 26% 20% at 34% 38%,rgba(120,132,170,.42),transparent 72%),
+    radial-gradient(ellipse 20% 24% at 58% 30%,rgba(120,132,170,.3),transparent 72%),
+    radial-gradient(ellipse 30% 18% at 55% 64%,rgba(120,132,170,.34),transparent 72%),
+    radial-gradient(ellipse 5% 5% at 70% 48%,rgba(255,255,255,.7),rgba(130,140,175,.35) 60%,transparent 75%),
+    radial-gradient(ellipse 3.5% 3.5% at 30% 70%,rgba(255,255,255,.6),rgba(130,140,175,.35) 60%,transparent 75%),
+    radial-gradient(ellipse 2.5% 2.5% at 44% 22%,rgba(255,255,255,.6),rgba(130,140,175,.3) 60%,transparent 75%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .54  0 0 0 0 .66  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E") center/cover,
+    radial-gradient(circle at 40% 38%,#fbfcff 0,#e6ebf7 45%,#c3cce3 80%,#a9b3cf 100%);
+  box-shadow:inset -18px -14px 36px rgba(40,50,90,.45),inset 6px 6px 18px rgba(255,255,255,.5),
+    0 0 36px 8px rgba(190,205,255,.38)}
+.k-moon-halo{position:absolute;inset:-85%;border-radius:50%;
+  background:radial-gradient(circle,transparent 52%,rgba(190,205,255,.06) 58%,rgba(190,205,255,.015) 66%,transparent 70%);
+  animation:k-breathe 9s ease-in-out infinite}
+
+/* awan tipis yang lewat di depan matahari/bulan */
+.k-cloud{position:absolute;border-radius:50%;filter:blur(18px);background:var(--k-cloud);opacity:.9;
+  animation:k-drift linear infinite;will-change:transform}
+.k-cloud.c1{width:34vw;height:42px;top:clamp(150px,16vw,210px);right:-40vw;animation-duration:70s}
+.k-cloud.c2{width:22vw;height:28px;top:clamp(210px,21vw,280px);right:-30vw;animation-duration:95s;animation-delay:-40s;opacity:.7}
+.k-cloud.c3{width:46vw;height:60px;top:clamp(300px,30vw,400px);right:-50vw;animation-duration:120s;animation-delay:-80s;opacity:.55}
+html[data-theme="sore"]{--k-cloud:radial-gradient(ellipse at center,rgba(255,214,200,.55),rgba(255,214,200,0) 70%)}
+html[data-theme="malem"]{--k-cloud:radial-gradient(ellipse at center,rgba(140,155,210,.16),rgba(140,155,210,0) 70%)}
+
+/* bintang (diisi tools.js) + bintang jatuh */
+.k-stars{position:absolute;inset:0;opacity:0;transition:opacity 1.6s var(--k-ease)}
+.k-star{position:absolute;width:var(--sz,2px);height:var(--sz,2px);border-radius:50%;background:#eef2ff;
+  box-shadow:0 0 6px rgba(200,215,255,.8);opacity:var(--o,.7);animation:k-twinkle var(--d,4s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.k-shoot{position:absolute;top:18%;left:12%;width:140px;height:1px;opacity:0;transform:rotate(-18deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(235,240,255,.9));border-radius:1px;
+  animation:k-shoot 11s ease-in 3s infinite}
+.k-shoot::after{content:"";position:absolute;right:-1px;top:-1.5px;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(210,225,255,.9)}
+
+/* panggung: sore = matahari di atas, bulan di bawah cakrawala; malem kebalikannya */
+/* yang pergi tenggelam duluan, yang datang nyusul naik. transisi diambil dari state tujuan. */
+html[data-theme="sore"] .k-sun{transition:transform 1.9s var(--k-ease) .7s,opacity 1.2s ease .7s,visibility 0s 0s}
+html[data-theme="sore"] .k-moon{transform:translateY(190%) scale(.92);opacity:0;visibility:hidden;
+  transition:transform 1.3s cubic-bezier(.55,0,.8,.3),opacity .6s ease .8s,visibility 0s 1.5s}
+html[data-theme="malem"] .k-moon{transition:transform 1.9s var(--k-ease) .7s,opacity 1.2s ease .7s,visibility 0s 0s}
+html[data-theme="malem"] .k-sun{transform:translateY(190%) scale(1.12);opacity:0;visibility:hidden;
+  transition:transform 1.3s cubic-bezier(.55,0,.8,.3),opacity .6s ease .8s,visibility 0s 1.5s}
+html[data-theme="malem"] .k-stars{opacity:1}
+html[data-theme="sore"] .k-shoot{display:none}
+
+@keyframes k-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes k-spin{to{transform:rotate(360deg)}}
+@keyframes k-flare{0%,100%{opacity:.55;transform:translate(-50%,-50%) scaleX(1)}50%{opacity:.85;transform:translate(-50%,-50%) scaleX(1.12)}}
+@keyframes k-drift{to{transform:translateX(-190vw)}}
+@keyframes k-twinkle{0%,100%{opacity:var(--o,.7)}50%{opacity:calc(var(--o,.7) * .25)}}
+@keyframes k-shoot{0%{opacity:0;transform:rotate(-18deg) translateX(0)}2%{opacity:1}9%{opacity:0;transform:rotate(-18deg) translateX(420px)}100%{opacity:0;transform:rotate(-18deg) translateX(420px)}}
+
+@media(max-width:700px){
+  .k-orbit{width:60px;right:var(--k-gut);top:80px}
+  .k-sun-flare{width:600%}
+  .k-ghost{display:none}
+  .k-cloud.c1{top:120px}.k-cloud.c2{top:170px}
+}
+@media(prefers-reduced-motion:reduce){
+  .k-sun-disc,.k-sun-rays,.k-sun-flare,.k-moon-halo,.k-cloud,.k-star,.k-shoot{animation:none!important}
+  .k-shoot{display:none}
+  .k-orbit{transform:none}
+}
 .k-sky-in{max-width:var(--k-wrap);margin:0 auto;position:relative}
 .k-eyebrow{font-size:.82rem;font-weight:500;color:var(--k-sky-mute);margin-bottom:1.1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 .k-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--k-accent)}
