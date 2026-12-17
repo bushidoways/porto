@@ -1,37 +1,91 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="sore">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab Sandi: coba tujuh sandi langsung di browser</title>
 <meta name="description" content="Lab interaktif untuk belajar kriptografi dalam bahasa Indonesia. Coba Atbash, Caesar, Vigenère, Substitusi, Rail Fence, Base64, dan SHA-256, lengkap dengan peta cara kerja tiap huruf. Semua dihitung di browser.">
-<meta name="theme-color" content="#f4f6f1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lab Sandi: coba tujuh sandi langsung di browser">
 <meta property="og:description" content="Ketik pesan, pilih sandi, lihat tiap huruf berpindah. Dari Atbash sampai SHA-256, semua jalan di browser.">
 <meta property="og:locale" content="id_ID">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f6f1'/%3E%3Crect x='3' y='3' width='12' height='12' fill='%23ffe873' stroke='%231a1f24' stroke-width='1.5'/%3E%3Crect x='17' y='3' width='12' height='12' fill='%23fcfdfb' stroke='%231b3fa0' stroke-width='1.5'/%3E%3Ctext x='9' y='13' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%231a1f24'%3EA%3C/text%3E%3Ctext x='23' y='13' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%231b3fa0'%3ED%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('nang-theme');document.documentElement.dataset.theme=(t==='malem')?'malem':'sore'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tools.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-<a class="skip" href="#lab">Lompat ke lab</a>
+<body class="t-body t-onhero">
+<a class="t-skip" href="#main">Langsung ke isi</a>
+<div class="grain" aria-hidden="true"></div>
 
-<header class="site-header">
-  <a class="wordmark" href="#top">Lab Sandi</a>
-  <nav aria-label="Navigasi halaman">
-    <a href="#lab">Lab</a>
-    <a href="#garis-waktu">Garis waktu</a>
-    <a href="#wawasan">Wawasan</a>
-    <a href="#catatan">Catatan</a>
-  </nav>
+<nav class="t-nav" id="tNav" aria-label="Navigasi utama">
+  <div class="t-nav-inner">
+    <a class="t-logo" href="../../index.html">Anang</a>
+    <div class="t-panel" id="tPanel">
+      <button class="t-ham" id="tHam" type="button" aria-label="Menu" aria-expanded="false" aria-controls="tLinks">
+        <span class="t-ham-txt">Menu</span><span class="t-plus" aria-hidden="true"></span>
+      </button>
+      <ul class="t-links" id="tLinks">
+        <li><a href="../../index.html#about">Tentang</a></li>
+        <li><a href="../../index.html#projects">Studi Kasus</a></li>
+        <li id="tToolItem"><button class="t-toolbtn" id="tToolTg" type="button" aria-expanded="false" aria-controls="tDrop">Tools<span class="t-plus" aria-hidden="true"></span></button></li>
+      <li class="t-only-m"><a href="../gold/">Kalkulator Emas</a></li>
+      <li class="t-only-m"><a href="../kalkulator-modal/">Kalkulator Wabang</a></li>
+      <li class="t-only-m"><a href="../lab-sandi/" aria-current="page">Lab Sandi</a></li>
+      <li><a class="t-cta" href="../../index.html#contact"><span class="br" aria-hidden="true">(</span><span>Sapa</span><span class="br" aria-hidden="true">)</span></a></li>
+        <li class="t-theme-wrap">
+          <div class="t-seg t-theme-tg" id="tTheme" role="group" aria-label="Tema tampilan">
+            <button class="on" data-tset="sore" type="button" aria-pressed="true" aria-label="Mode sore (terang)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+              sore
+            </button>
+            <button data-tset="malem" type="button" aria-pressed="false" aria-label="Mode begadang (gelap)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+              begadang
+            </button>
+          </div>
+        </li>
+      </ul>
+      <div class="t-drop" id="tDrop">
+        <div class="t-drop-in">
+          <p class="t-dlabel">Tools buatan gue</p>
+          <ul>
+            <li><a href="../gold/"><span>Kalkulator Emas</span><i aria-hidden="true">→</i></a></li>
+            <li><a href="../kalkulator-modal/"><span>Kalkulator Wabang</span><i aria-hidden="true">→</i></a></li>
+            <li><a href="../lab-sandi/" aria-current="page"><span>Lab Sandi</span><i aria-hidden="true">di sini</i></a></li>
+            </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="t-veil" id="tVeil" aria-hidden="true"></div>
+
+<header class="t-hero t-hero--wide">
+  <div class="t-stars" aria-hidden="true"></div>
+  <div class="t-orb" aria-hidden="true"></div>
+  <div class="t-horizon" aria-hidden="true"></div>
+  <div class="t-wordmark" aria-hidden="true">Sandi</div>
+  <div class="t-wrap">
+    <div class="t-hero-copy">
+      <p class="t-status"><span class="dot"></span>tujuh sandi, semua jalan di browser</p>
+      <h1 class="t-h1 t-h1--long" id="hero-title">Ketik satu kata, lihat tiap hurufnya berpindah.</h1>
+      <p class="t-sub">Lab Sandi mengajak kamu mencoba tujuh sandi, dari alfabet cermin Ibrani kuno sampai hash yang dipakai Bitcoin. Hasilnya muncul langsung, lengkap dengan peta cara kerja huruf per huruf.</p>
+      <div class="t-ctas">
+        <a class="brk" href="#lab">Buka lab</a>
+        <a class="brk" href="#garis-waktu">Garis waktu</a>
+        <a class="brk" href="#wawasan">Wawasan</a>
+      </div>
+    </div>
+  </div>
 </header>
 
-<main id="top">
+<main id="main" class="t-mist">
 
-  <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title">Ketik satu kata, lihat tiap hurufnya berpindah.</h1>
-    <p class="lede">Lab Sandi mengajak kamu mencoba tujuh sandi, dari alfabet cermin Ibrani kuno sampai hash yang dipakai Bitcoin. Hasilnya muncul langsung, lengkap dengan peta cara kerja huruf per huruf.</p>
-
+  <section class="hero" aria-label="Contoh sandi Caesar">
     <div class="paper">
       <label for="heroIn">Kata atau nama, digeser 3 huruf (sandi Caesar)</label>
       <input id="heroIn" type="text" value="Nusantara" maxlength="24" spellcheck="false" autocomplete="off">
@@ -121,10 +175,47 @@
 
 </main>
 
-<footer>
-  <p>Lab Sandi, proyek belajar kriptografi. Bukan alat keamanan.</p>
+<footer class="t-closing" id="contact">
+  <div class="t-wrap">
+    <p class="t-kicker" style="color:var(--deep-mute)">Kontak</p>
+    <h2 class="t-ctitle">Ada yang mau disampaikan?<br><em>Ngobrol yuk.</em></h2>
+    <div class="t-crow">
+      <p class="t-cdesc">Nemu sandi yang salah hitung, atau ada yang pengen dijelasin lebih dalam? Kirim aja, gue baca.</p>
+      <a class="brk" href="mailto:hello@ananglesmana.my.id">Kirim email</a>
+    </div>
+    <div class="t-fcols">
+      <div><p class="t-fabout">dirakit di Bekasi, bahan bakar: kopi &amp; polusi, 2024–2026.</p></div>
+      <div>
+        <h3>Halaman</h3>
+        <ul>
+          <li><a href="../../index.html">Beranda</a></li>
+          <li><a href="../../index.html#projects">Studi Kasus</a></li>
+          <li><a href="../../index.html#journal">Jurnal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../gold/">Kalkulator Emas</a></li>
+          <li><a href="../kalkulator-modal/">Kalkulator Wabang</a></li>
+          <li><a href="../lab-sandi/">Lab Sandi</a></li>
+          </ul>
+      </div>
+      <div>
+        <h3>Jam di Bekasi</h3>
+        <p class="t-fclock"><span id="tClock">--:--</span><small>WIB</small></p>
+      </div>
+    </div>
+    <div class="t-fnote">
+      <span>© nang</span>
+      <p>Lab Sandi adalah proyek belajar kriptografi, bukan alat keamanan. Semua hitungan jalan di browser kamu dan teks yang diketik tidak dikirim ke mana-mana.</p>
+    </div>
+  </div>
+  <span class="t-fword" aria-hidden="true">Anang</span>
 </footer>
 
+
+<script src="../../assets/tools.js"></script>
 <script src="assets/js/ciphers.js"></script>
 <script src="assets/js/app.js"></script>
 </body>

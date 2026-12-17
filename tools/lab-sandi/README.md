@@ -64,7 +64,7 @@ assets/css/style.css    gaya (tema kertas kotak-kotak)
 assets/js/ciphers.js    logika sandi murni, dipakai di browser dan Node
 assets/js/app.js        UI lab, peta cara kerja, data tiap sandi
 assets/js/frequency.js  penghitung frekuensi huruf (halaman artikel)
-assets/fonts/           Literata dan Courier Prime, self-hosted (lisensi SIL OFL)
+(font dan gaya dasar dipakai bareng dari ../../assets/tools.css)
 wawasan/                enam artikel, satu folder per artikel
 tests/                  tes logika sandi dan tes tautan
 docs/screenshots/       gambar untuk README
@@ -108,4 +108,4 @@ Proyek ini hidup di repo portofolio sebagai `tools/lab-sandi/` dan ikut ter-depl
 
 ## Lisensi
 
-Kode mengikuti lisensi MIT repositori induk ([`LICENSE`](../../LICENSE)). Font: SIL Open Font License 1.1 (lihat `assets/fonts/`).
+Kode mengikuti lisensi MIT repositori induk ([`LICENSE`](../../LICENSE)).
