@@ -314,6 +314,10 @@ html[data-theme="malem"] .term{background:#070912;color:#dfe4f2}
 .strip button:hover{color:var(--text-muted)}
 .strip button.on{color:var(--text)}
 .strip button.on::after{content:"";position:absolute;left:0;right:0;top:calc(-1 * var(--s6) - 1px);height:2px;background:var(--accent)}
+/* kalau tab-nya kepecah dua baris (layar sempit), garis di atas bakal nyoret teks baris pertama.
+   jadi pindah ke garis bawah di tiap tab, sama kayak link di nav */
+.strip.wrapped{gap:var(--s3) clamp(1.2rem,5vw,2rem)}
+.strip.wrapped button.on::after{top:auto;bottom:0;height:1.5px}
 .ev{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s8);text-align:left;margin-top:clamp(4rem,9vw,7rem)}
 .ev-title{grid-column:1/-1;font-size:var(--fs-sm);color:var(--text-faint)}
 .ev-item b{display:block;font-weight:600;font-size:var(--fs-sm);margin-bottom:6px}
@@ -1406,6 +1410,16 @@ onScrollScene();
   btns.forEach((b,i)=> b.addEventListener('click', ()=>{ show(i); loop(); }));
   new IntersectionObserver(e=>{ visible = e[0].isIntersecting; visible ? loop() : clearInterval(timer); },{threshold:.3}).observe($('#spot'));
   show(0);
+  /* cek tab kepecah jadi dua baris atau nggak, buat milih gaya garis aktifnya */
+  const strip = $('#strip');
+  function checkWrap(){
+    strip.classList.remove('wrapped');
+    const top = btns[0].offsetTop;
+    strip.classList.toggle('wrapped', btns.some(b=> b.offsetTop !== top));
+  }
+  checkWrap();
+  if('ResizeObserver' in window) new ResizeObserver(checkWrap).observe(strip); else addEventListener('resize', checkWrap);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(checkWrap);
 })();
 
 $$('button', langTg).forEach(b=> b.addEventListener('click', ()=> applyLang(b.dataset.lang)));
