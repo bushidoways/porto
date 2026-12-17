@@ -8,7 +8,7 @@
 
 
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="sore">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +17,14 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>
+/* tema dibaca duluan, biar nggak kedip */
+try{
+  var t = localStorage.getItem('nang-theme');
+  if(t === 'malem' || t === 'sore'){ document.documentElement.dataset.theme = t; }
+}catch(e){}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:5rem}
@@ -181,28 +188,29 @@ tr:hover td{background:var(--color-surface-offset)}
   .nav-breadcrumb{display:none}
 }
 </style>
+<link rel="stylesheet" href="../../assets/tools.css">
 </head>
-<body>
+<body class="t-gold">
 
-<nav class="nav">
-  <a href="/" class="nav-brand" target="_blank" rel="noopener">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-    bushidoways
-  </a>
-  <div class="nav-breadcrumb">
-    <a href="/" target="_blank" rel="noopener">Porto</a>
-    <span>/</span>
-    <strong>Gold Calculator</strong>
+<nav class="k-nav" id="navbar">
+  <div class="k-nav-inner">
+    <a class="k-logo" href="/">Anang</a>
+    <div class="k-panel">
+      <span class="k-crumb">Tools / <b>Gold Calculator</b></span>
+      <a class="k-back" href="/#projects"><span class="br" aria-hidden="true">(</span><span>Porto<span class="bt-long"> lainnya</span></span><span class="br" aria-hidden="true">)</span></a>
+      <div class="k-theme" id="themeTg" role="group" aria-label="Tema tampilan">
+        <button data-tset="sore" type="button" aria-label="Mode sore (terang)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>sore</button>
+        <button data-tset="malem" type="button" aria-label="Mode begadang (gelap)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>begadang</button>
+      </div>
+    </div>
   </div>
 </nav>
 
-<section class="hero">
-  <div class="hero-eyebrow">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-    Live Price Tool
-  </div>
-  <h1 class="hero-title">Kalkulator <em>Investasi Emas</em></h1>
-  <p class="hero-subtitle">Hitung untung/rugi, simulasi DCA, proyeksi target analis global, dan konversi harga emas secara real-time.</p>
+<header class="k-sky">
+<section class="hero k-sky-in">
+  <p class="k-eyebrow"><span class="dot" aria-hidden="true"></span>Live price tool</p>
+  <h1 class="k-title">Kalkulator investasi emas</h1>
+  <p class="k-lead">Hitung untung/rugi, simulasi DCA, proyeksi target analis global, dan konversi harga emas secara real-time.</p>
 
   <div class="price-bar">
     <div class="price-item">
@@ -228,6 +236,7 @@ tr:hover td{background:var(--color-surface-offset)}
     </div>
   </div>
 </section>
+</header>
 
 <div class="tabs-wrap">
   <div class="tabs-nav" role="tablist">
@@ -378,10 +387,15 @@ tr:hover td{background:var(--color-surface-offset)}
   </div>
 </div>
 
-<footer class="footer">
-  <p>Harga bersumber dari <a href="https://www.goldapi.io" target="_blank" rel="noopener">Gold API</a> &amp; kurs USD/IDR publik. Data diperbarui tiap 5 menit.</p>
-  <p style="margin-top:var(--space-1)">⚠️ Harga adalah estimasi. Bukan saran investasi finansial. Selalu cek harga resmi sebelum transaksi.</p>
-  <p style="margin-top:var(--space-3)"><a href="/" target="_blank" rel="noopener">← Kembali ke Portfolio</a></p>
+<footer class="k-foot">
+  <div class="k-foot-in">
+    <div>
+      <p>Harga bersumber dari <a href="https://www.goldapi.io" target="_blank" rel="noopener">Gold API</a> &amp; kurs USD/IDR publik. Data diperbarui tiap 5 menit.</p>
+      <p>Harga adalah estimasi. Bukan saran investasi finansial. Selalu cek harga resmi sebelum transaksi.</p>
+    </div>
+    <a class="k-back" href="/#projects"><span class="br" aria-hidden="true">(</span><span>Kembali ke Porto</span><span class="br" aria-hidden="true">)</span></a>
+  </div>
+  <span class="k-foot-word" aria-hidden="true">Anang</span>
 </footer>
 
 <script>
@@ -586,5 +600,6 @@ function hitungKonversi(){
 fetchPrices();
 setInterval(fetchPrices, 5*60*1000);
 </script>
+<script src="../../assets/tools.js"></script>
 </body>
 </html>
