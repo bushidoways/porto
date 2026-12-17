@@ -224,36 +224,7 @@ html[data-theme="malem"]{--np-bg:rgba(10,12,24,.82);--np-tx:#e9ecf5;--np-mu:#8d9
 /* ═════════ HERO: langitnya ═════════ */
 #hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--sky);color:var(--sky-ink);
   display:flex;flex-direction:column;align-items:center;justify-content:flex-end;isolation:isolate}
-/* matahari / bulan - digambar pakai gradient, gak pakai gambar */
-.orb{position:absolute;left:50%;top:36%;width:clamp(200px,30vmin,380px);aspect-ratio:1;border-radius:50%;z-index:-1;
-  transform:translate(-50%,-50%) translateY(var(--orb-y,0px)) scale(var(--orb-s,1));
-  background:radial-gradient(circle at 50% 50%,var(--orb-core) 0 52%,var(--orb-mid) 84%,var(--orb-glow) 100%);
-  transition:background .6s}
-/* cahaya di sekitarnya, gradient biasa biar gak ada pinggiran kotak */
-.orb::before{content:"";position:absolute;inset:-110%;border-radius:50%;z-index:-1;pointer-events:none;
-  background:radial-gradient(circle,var(--orb-glow) 0,var(--orb-halo) 22%,var(--orb-edge) 62%);transition:background .6s}
-/* tekstur bulan: noise halus + beberapa "laut" yang samar, cuma nongol pas malem */
-.orb::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .6s;mix-blend-mode:multiply;
-  background:
-    radial-gradient(ellipse 30% 22% at 36% 40%,rgba(150,160,190,.38),transparent 70%),
-    radial-gradient(ellipse 22% 26% at 60% 34%,rgba(150,160,190,.26),transparent 70%),
-    radial-gradient(ellipse 34% 20% at 56% 66%,rgba(150,160,190,.3),transparent 70%),
-    radial-gradient(circle at 70% 70%,rgba(120,130,170,.28),transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .58  0 0 0 0 .68  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E") center/cover}
-html[data-theme="malem"] .orb::after{opacity:1}
-/* garis cakrawala tipis, cuma sore */
-.horizon{position:absolute;left:0;right:0;top:66%;height:1px;z-index:-1;background:linear-gradient(90deg,transparent,rgba(255,240,220,.6),transparent);
-  transition:opacity .6s}
-html[data-theme="malem"] .horizon{opacity:0}
-/* bintang tipis-tipis buat malem */
-.stars{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity .8s;
-  background-image:
-    radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 62%,#fff 50%,transparent 51%),
-    radial-gradient(1.4px 1.4px at 37% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 48% 80%,#fff 50%,transparent 51%),
-    radial-gradient(1px 1px at 66% 22%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 78% 58%,#fff 50%,transparent 51%),
-    radial-gradient(1px 1px at 88% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 93% 70%,#fff 50%,transparent 51%),
-    radial-gradient(1px 1px at 6% 82%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 58% 6%,#fff 50%,transparent 51%)}
-html[data-theme="malem"] .stars{opacity:.55}
+/* matahari/bulan lama diganti panggung langit: senja + bulan sabit (assets/langit.css) */
 /* nama raksasa, pudar di bawah */
 .wordmark{position:absolute;left:0;right:0;bottom:-.2em;z-index:-1;text-align:center;font-weight:300;letter-spacing:-.06em;
   font-size:clamp(7rem,30vw,30rem);line-height:.8;color:var(--wordmark);pointer-events:none;user-select:none;white-space:nowrap}
@@ -518,7 +489,6 @@ html.konami{animation:hue-spin 1.6s linear infinite}
   border-radius:14px;box-shadow:var(--shadow-lg);pointer-events:none;text-align:center;line-height:1.3;animation:w-pop .4s var(--ease-spring)}
 
 @media(max-width:480px){
-  .orb{top:30%}
   .hero-roles{font-size:var(--fs-base)}
   .dv,#dvPill{right:var(--s4);bottom:var(--s4)}
   .sf,#sfPill{left:var(--s4);bottom:var(--s4)}
@@ -534,6 +504,7 @@ html.konami{animation:hue-spin 1.6s linear infinite}
   .grain{display:none}
 }
 </style>
+<link rel="stylesheet" href="assets/langit.css"/>
 </head>
 <body class="on-hero">
 <a class="skip-link" href="#projects">Langsung ke studi kasus ↓</a>
@@ -598,10 +569,7 @@ html.konami{animation:hue-spin 1.6s linear infinite}
 
 <main>
 <!-- HERO: langit sore / malam, dengan matahari atau bulan -->
-<section id="hero" aria-labelledby="heroName">
-  <div class="stars" aria-hidden="true"></div>
-  <div class="orb" id="orb" aria-hidden="true"></div>
-  <div class="horizon" aria-hidden="true"></div>
+<section id="hero" aria-labelledby="heroName" data-langit>
   <div class="wordmark" aria-hidden="true">Anang</div>
   <div class="hero-copy">
     <p class="hero-status hero-fade"><span class="dot"></span><span data-i18n="hero_badge">open for opportunities - serius ini</span></p>
@@ -1414,14 +1382,10 @@ window.__onLang = function(){
   splitWords(cTitle);
 };
 
-/* ═══ R4. matahari/bulan turun pelan pas scroll, logo ikut warna langit ═══ */
-const orb = $('#orb'), heroEl = $('#hero');
+/* ═══ R4. logo ikut warna langit (parallax bulan diurus langit.js) ═══ */
+const heroEl = $('#hero');
 function onScrollScene(){
   const h = heroEl.offsetHeight, y = scrollY;
-  if(!REDUCED && y < h*1.2){
-    orb.style.setProperty('--orb-y', (y*.35).toFixed(1)+'px');
-    orb.style.setProperty('--orb-s', (1 + y/h*.25).toFixed(3));
-  }
   document.body.classList.toggle('on-hero', y < h - 80);
   paintStmt();
 }
@@ -1549,5 +1513,6 @@ console.log('%c eh, ngintip console ya? %c selamat datang sesama penasaran - nan
   'background:#221a10;color:#ede4cf;padding:4px 8px;border-radius:0 4px 4px 0');
 })();
 </script>
+<script src="assets/langit.js"></script>
 </body>
 </html>
