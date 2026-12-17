@@ -84,12 +84,7 @@ nav.stuck .nav-logo{background:var(--nav-bg);color:var(--text);box-shadow:var(--
   padding-top:clamp(140px,18vw,200px);padding-bottom:clamp(3.5rem,7vw,5.5rem);margin-bottom:clamp(2.5rem,5vw,4rem)}
 .art-head::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
   background:var(--sky);z-index:-2}
-.art-head::after{content:"";position:absolute;z-index:-1;pointer-events:none;
-  width:clamp(90px,14vw,170px);aspect-ratio:1;border-radius:50%;right:max(-14vw,-160px);top:clamp(90px,12vw,130px);
-  background:radial-gradient(circle,var(--orb-core) 0 52%,var(--orb-mid) 84%,var(--orb-glow) 100%);
-  box-shadow:0 0 70px 30px var(--orb-halo)}
-@media(max-width:900px){.art-head::after{right:var(--s4);top:92px;width:70px;opacity:.9}}
-@media(max-width:600px){.art-head::after{display:none}}
+/* matahari/bulan kecil lama diganti panggung langit (assets/langit.css) */
 .meta-row{gap:var(--s3)}
 .meta-date,.meta-read{font-family:var(--font-sans);letter-spacing:0;color:var(--sky-mute)}
 .meta-sep{color:var(--sky-mute);opacity:.6}

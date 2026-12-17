@@ -189,6 +189,7 @@ tr:hover td{background:var(--color-surface-offset)}
 }
 </style>
 <link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../../assets/langit.css">
 </head>
 <body class="t-gold">
 
@@ -206,7 +207,7 @@ tr:hover td{background:var(--color-surface-offset)}
   </div>
 </nav>
 
-<header class="k-sky">
+<header class="k-sky" data-langit>
 <section class="hero k-sky-in">
   <p class="k-eyebrow"><span class="dot" aria-hidden="true"></span>Live price tool</p>
   <h1 class="k-title">Kalkulator investasi emas</h1>
@@ -600,6 +601,7 @@ function hitungKonversi(){
 fetchPrices();
 setInterval(fetchPrices, 5*60*1000);
 </script>
+<script src="../../assets/langit.js"></script>
 <script src="../../assets/tools.js"></script>
 </body>
 </html>
