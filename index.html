@@ -1487,7 +1487,7 @@ applyLang('id');
       if(data.code!==200) throw 0;
       ar.textContent=data.data[0].text;
       idt.textContent='“'+data.data[1].text+'”';
-      meta.textContent=data.data[0].surah.name+' · '+data.data[0].surah.numberInSurah;
+      meta.textContent=data.data[0].surah.name+' · '+data.data[0].numberInSurah;
       load.hidden=true; cont.hidden=false;
     }catch(e){
       load.hidden=false;
