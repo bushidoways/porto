@@ -75,7 +75,6 @@ html[data-theme="sore"]{
   --sky:linear-gradient(180deg,#8f86a8 0%,#b79fae 30%,#dcae98 58%,#efc6a2 80%,#f1e9dc 100%);
   --sky-ink:#24170f; --sky-mute:rgba(36,23,15,.62);
   --orb-core:#fff7ea; --orb-mid:#ffd9a6; --orb-glow:rgba(255,190,120,.55); --orb-edge:rgba(255,217,166,0); --orb-halo:rgba(255,214,170,.35);
-  --wordmark:rgba(255,246,232,.28);
 
   --deep:#1c130d; --deep-ink:#f3e9d8; --deep-mute:rgba(243,233,216,.48); --deep-line:rgba(243,233,216,.12);
   --mist:radial-gradient(70% 60% at 50% 30%,#fbf6ee 0%,#f1e9dc 60%,#e9dfcf 100%);
@@ -95,7 +94,6 @@ html[data-theme="malem"]{
   --sky:linear-gradient(180deg,#070914 0%,#111733 40%,#24305c 78%,#0c0f1b 100%);
   --sky-ink:#eef1f9; --sky-mute:rgba(238,241,249,.6);
   --orb-core:#f4f6fb; --orb-mid:#cfd7ea; --orb-glow:rgba(170,190,250,.42); --orb-edge:rgba(207,215,234,0); --orb-halo:rgba(140,165,240,.22);
-  --wordmark:rgba(200,212,255,.07);
 
   --deep:#05060c; --deep-ink:#e9ecf5; --deep-mute:rgba(233,236,245,.45); --deep-line:rgba(233,236,245,.1);
   --mist:radial-gradient(70% 60% at 50% 30%,#161c36 0%,#0c0f1b 65%,#090b15 100%);
@@ -224,11 +222,8 @@ html[data-theme="malem"]{--np-bg:rgba(10,12,24,.82);--np-tx:#e9ecf5;--np-mu:#8d9
 /* ═════════ HERO: langitnya ═════════ */
 #hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--sky);color:var(--sky-ink);
   display:flex;flex-direction:column;align-items:center;justify-content:flex-end;isolation:isolate}
-/* matahari/bulan lama diganti panggung langit: senja + bulan sabit (assets/langit.css) */
-/* nama raksasa, pudar di bawah */
-.wordmark{position:absolute;left:0;right:0;bottom:-.2em;z-index:-1;text-align:center;font-weight:300;letter-spacing:-.06em;
-  font-size:clamp(7rem,30vw,30rem);line-height:.8;color:var(--wordmark);pointer-events:none;user-select:none;white-space:nowrap}
-.hero-copy{text-align:center;padding:0 var(--gut) clamp(5.5rem,14vh,9rem);max-width:1100px}
+/* langitnya (kota Bekasi + bulan sabit) dirakit assets/langit.css + langit.js */
+.hero-copy{text-align:center;padding:0 var(--gut) clamp(9rem,30vh,15rem);max-width:1100px}
 .hero-status{display:inline-flex;align-items:center;gap:10px;font-size:var(--fs-sm);color:var(--sky-mute);margin-bottom:var(--s5)}
 .hero-status .dot{width:7px;height:7px;border-radius:50%;background:#5fbf7a;box-shadow:0 0 0 0 rgba(95,191,122,.6);animation:ping 2.4s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(95,191,122,.55)}80%,100%{box-shadow:0 0 0 10px rgba(95,191,122,0)}}
@@ -237,9 +232,6 @@ html[data-theme="malem"]{--np-bg:rgba(10,12,24,.82);--np-tx:#e9ecf5;--np-mu:#8d9
 .hero-roles span{white-space:nowrap}
 .hero-roles span:not(:last-child)::after{content:"/";margin:0 .7em;opacity:.45}
 .hero-ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--s4) var(--s10);margin-top:var(--s8)}
-.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:1px;height:46px;overflow:hidden;background:rgba(127,127,127,.25)}
-.scroll-cue::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--sky-ink);animation:cue 2.2s var(--ease) infinite}
-@keyframes cue{to{top:110%}}
 /* masuk pertama: kata-kata muncul dari kabut */
 .hero-name .w{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.2em);
   animation:fog-in 1.2s var(--ease) forwards;animation-delay:calc(.25s + var(--i)*.14s)}
@@ -575,7 +567,6 @@ html.konami{animation:hue-spin 1.6s linear infinite}
 <main>
 <!-- HERO: langit sore / malam, dengan matahari atau bulan -->
 <section id="hero" aria-labelledby="heroName" data-langit>
-  <div class="wordmark" aria-hidden="true">Anang</div>
   <div class="hero-copy">
     <p class="hero-status hero-fade"><span class="dot"></span><span data-i18n="hero_badge">open for opportunities - serius ini</span></p>
     <h1 class="hero-name" id="heroName">
@@ -590,7 +581,6 @@ html.konami{animation:hue-spin 1.6s linear infinite}
       <a class="brk" href="/cv/#id" data-cv data-i18n="hero_cta3">Lihat CV</a>
     </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true"></div>
 </section>
 
 <!-- PERNYATAAN: kalimat yang kebentuk kata demi kata pas di-scroll -->
