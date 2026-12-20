@@ -344,6 +344,8 @@ html[data-theme="malem"] .term{background:#070912;color:#dfe4f2}
 .case-2col{display:grid;grid-template-columns:1fr 1fr;gap:var(--s10)}
 .case-2col h4{margin-top:0}
 @media(max-width:860px){.case-2col{grid-template-columns:1fr}}
+.case-dash{display:flex;align-items:center;justify-content:space-between;gap:var(--s6) var(--s10);flex-wrap:wrap;margin-top:var(--s10);padding:var(--s8) 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.case-dash>div{flex:1 1 30rem}.case-dash h4{margin-top:0}.case-dash code{font-size:.9em}
 .case-list{list-style:none;display:grid;gap:8px}
 ol.case-list{counter-reset:q}
 ol.case-list li{counter-increment:q;padding-left:2em;position:relative}
@@ -679,17 +681,18 @@ html.konami{animation:hue-spin 1.6s linear infinite}
           <p class="feat-desc" data-i18n="feat_desc">Mengolah data transaksi menjadi laporan pendapatan, pesanan, AOV, kontribusi channel, diskon efektif, dan distribusi penjualan produk.</p>
           <div class="feat-actions">
             <a class="brk" href="#sales-case" data-i18n="feat_read">Baca Studi Kasus ↓</a>
+            <a class="brk" href="/studi-kasus/sales-2024/" target="_blank" rel="noopener" data-i18n="feat_dash">Buka Dasbor Interaktif ↗</a>
             <a class="brk" href="https://github.com/bushidoways/sales-reporting-2024-nang" target="_blank" rel="noopener noreferrer" data-i18n="feat_cta">Lihat GitHub ↗</a>
           </div>
         </div>
       </div>
       <div class="kpis">
-        <div class="kpi"><b>Rp1,48 M</b><span>Net revenue</span></div>
-        <div class="kpi"><b>4.097</b><span data-i18n="k_orders">Pesanan unik</span></div>
-        <div class="kpi"><b>6.272</b><span data-i18n="k_units">Unit terjual</span></div>
-        <div class="kpi"><b>±361 rb</b><span>AOV (Rp)</span></div>
+        <div class="kpi"><b>Rp367 jt</b><span>Net revenue</span></div>
+        <div class="kpi"><b>1.306</b><span data-i18n="k_orders">Pesanan unik</span></div>
+        <div class="kpi"><b>26,1%</b><span data-i18n="k_disc">Diskon efektif</span></div>
+        <div class="kpi"><b>±281 rb</b><span>AOV (Rp)</span></div>
       </div>
-      <p class="kpi-note" data-i18n="kpi_note">Angka dari ringkasan repository untuk dataset contoh; belum dihitung ulang di halaman ini. Bukan pencapaian bisnis pribadi.</p>
+      <p class="kpi-note" data-i18n="kpi_note">Dihitung dari 1.500 baris data simulasi (dummy) di repository; angka yang sama dipakai dasbor interaktif. Rupiah-nya ilustratif, bukan pencapaian bisnis pribadi.</p>
     </article>
 
     <details class="case" id="sales-case">
@@ -699,48 +702,52 @@ html.konami{animation:hue-spin 1.6s linear infinite}
           <section>
             <h4 data-i18n="case_q_title">Pertanyaan analisis</h4>
             <ol class="case-list" data-i18n="case_q">
-              <li>Bagaimana pendapatan, pesanan, dan unit terjual berubah tiap bulan?</li>
-              <li>Apakah puncak pesanan sama dengan puncak pendapatan?</li>
-              <li>Bagaimana kontribusi channel penjualan?</li>
-              <li>Seberapa besar diskon dan voucher dibandingkan nilai retail?</li>
-              <li>Bagaimana pola penjualan berdasarkan tanggal dalam bulan?</li>
-              <li>Seberapa terkonsentrasi pendapatan antarproduk?</li>
+              <li>Kapan diskon paling dalam, dan apa yang didapat dari situ?</li>
+              <li>Channel mana yang tetap untung setelah diskon dihitung?</li>
+              <li>Apakah lonjakan "gajian" akhir bulan itu nyata, dan apa pendorongnya?</li>
+              <li>Apakah segelintir produk andalan menopang bisnis, atau pendapatan menyebar tipis?</li>
             </ol>
           </section>
           <section>
             <h4 data-i18n="case_method_title">Data &amp; metode</h4>
-            <p data-i18n="case_method">Input CSV/Excel diperiksa kolom wajibnya, dikonversi tanggal dan angka, lalu diagregasi menjadi KPI dan grafik statis. Output berupa CSV dan gambar, bukan dashboard interaktif.</p>
-            <p class="case-warn" data-i18n="case_data">Status: dataset contoh. README menyebut dummy dan sampel anonim; asal data perlu diperjelas sebelum diklaim sebagai studi kasus pekerjaan nyata.</p>
+            <p data-i18n="case_method">Python (pandas) memeriksa aritmetika harga di tiap baris (Total, Sub Total, Grand Total), lalu menghitung KPI per bulan dan per channel, membandingkan bulan diskon dalam (≥30%) dengan diskon ringan (&lt;15%), membagi bulan jadi jendela awal, tengah, dan gajian (25-31), dan membuat kurva Pareto produk.</p>
+            <p class="case-warn" data-i18n="case_data">Status: data simulasi (dummy) Jan-Des 2024, 1.500 baris pesanan, 1.306 pesanan, 636 produk, 4 channel. Tidak menggambarkan perusahaan nyata.</p>
           </section>
         </div>
         <h4 data-i18n="case_metrics_title">Definisi metrik</h4>
         <div class="t-scroll">
           <table class="case-table">
-            <caption data-i18n="case_caption">Rumus berdasarkan src/metrics.py</caption>
+            <caption data-i18n="case_caption">Rumus berdasarkan README repository</caption>
             <thead><tr><th scope="col" data-i18n="metric">Metrik</th><th scope="col" data-i18n="definition">Definisi</th></tr></thead>
             <tbody>
               <tr><th scope="row">Net revenue</th><td>SUM(Grand Total)</td></tr>
               <tr><th scope="row">Orders</th><td data-i18n="formula_orders">Jumlah Order# unik</td></tr>
-              <tr><th scope="row">Units</th><td>SUM(QTY)</td></tr>
-              <tr><th scope="row">AOV</th><td>Net revenue / Orders</td></tr>
-              <tr><th scope="row">Effective discount rate</th><td>(SUM(Discount) + SUM(Voucher)) / SUM(Retail)</td></tr>
+                            <tr><th scope="row">AOV</th><td>Net revenue / Orders</td></tr>
+              <tr><th scope="row">Effective discount rate</th><td>1 − Net revenue / SUM(Total)</td></tr>
               <tr><th scope="row">Channel share</th><td data-i18n="formula_share">Pendapatan channel / total pendapatan</td></tr>
             </tbody>
           </table>
         </div>
+        <div class="case-dash">
+          <div>
+            <h4 data-i18n="case_dash_title">Dasbor interaktif</h4>
+            <p data-i18n="case_dash">10 grafik SVG dengan filter channel dan bulan: bauran channel, heatmap diskon, efek gajian, scatter regresi OLS, Pareto produk, dan ekspor CSV. Dibangun dengan Vite + TypeScript; semua angka dihitung ulang dari CSV yang sama, dan <code>npm test</code> gagal kalau angka di halaman beda dari datanya.</p>
+          </div>
+          <a class="btn btn-line mag" href="/studi-kasus/sales-2024/" target="_blank" rel="noopener" data-hot data-i18n="case_dash_cta">Buka dasbor ↗</a>
+        </div>
         <h4 data-i18n="case_findings_title">Temuan yang dilaporkan</h4>
         <ul class="case-list" data-i18n="case_findings">
-          <li>Februari: pesanan tertinggi, 510. Juli: pendapatan tertinggi, sekitar Rp159,3 juta. Volume dan nilai transaksi perlu dibaca bersama.</li>
-          <li>Oktober: AOV tertinggi, sekitar Rp536 ribu. Komposisi produk dan jumlah barang per pesanan jadi pertanyaan lanjutan, bukan penyebab yang sudah terbukti.</li>
-          <li>Desember: diskon efektif tertinggi, sekitar 50,4%. Tanpa data biaya, hasil ini belum menjelaskan profitabilitas.</li>
-          <li>Sepuluh produk teratas menyumbang sekitar 7,8% pendapatan. Belum cukup untuk menetapkan strategi stok.</li>
+          <li>Diskon dalam membeli volume, bukan nilai. Bulan diskon dalam (Jan, Feb, Des) dapat 58% lebih banyak pesanan tapi pendapatan cuma naik 17%, dan AOV turun 26%. Desember: Rp63,1 jt harga daftar terjual Rp33,8 jt.</li>
+          <li>Event paling sibuk sekaligus paling mahal: pendapatan per hari jualan Rp1,67 jt (2x website), tapi diskonnya 43% dan keranjangnya paling kecil. Lebih mirip mesin cuci gudang.</li>
+          <li>"Efek gajian" ternyata kebanyakan jadwal event. Website, toko, dan marketplace cuma dapat 18% pendapatannya di tanggal 25-31; event dapat 48%.</li>
+          <li>Gak ada produk andalan: 10 produk teratas cuma 8,9% pendapatan, dan butuh 49% katalog (312 dari 636) buat sampai 80%.</li>
         </ul>
         <h4 data-i18n="case_limits_title">Keterbatasan &amp; pengembangan</h4>
         <ul class="case-list" data-i18n="case_limits">
-          <li>Ringkasan berasal dari README dan reports/summary_2024.csv, belum diverifikasi ulang terhadap dataset contoh.</li>
-          <li>Pola tanggal bukan bukti sebab-akibat gajian. YoY butuh data pembanding; kode yang ditinjau belum menghitung MoM/YoY.</li>
-          <li>Konversi angka yang gagal menjadi nol perlu dilengkapi pencatatan error; arti Grand Total serta perlakuan retur dan pembatalan perlu dikonfirmasi.</li>
-          <li>Output skrip dan summary tersimpan perlu diselaraskan untuk reproduksibilitas. Belum ada pengukuran dampak bisnis atau penghematan waktu.</li>
+          <li>Gak ada data HPP, jadi yang diukur pendapatan bersih dan porsi harga daftar yang tersisa, bukan margin.</li>
+          <li>Pembagian jendela tanggal itu pola, bukan bukti sebab-akibat. Promo gajian di website perlu diuji dulu sebelum dianggap jalan.</li>
+          <li>Dua celah data perlu dikonfirmasi: 36 baris lunas penuh pakai voucher (Rp13,0 jt harga daftar), dan toko + marketplace kosong di Nov-Des.</li>
+          <li>Berikutnya: tambah HPP buat margin per channel, ukur elastisitas harga per kategori, dan ID pelanggan buat pisahin pembeli baru vs lama.</li>
         </ul>
         <p style="margin-top:1.2rem">
           <a class="btn btn-line mag" href="https://github.com/bushidoways/sales-reporting-2024-nang" target="_blank" rel="noopener noreferrer" data-hot data-i18n="case_source">Telusuri kode &amp; laporan di GitHub ↗</a>
@@ -1205,14 +1212,19 @@ const T = {
     feat_sub:'Membaca performa penjualan lewat KPI, tren bulanan, dan pola transaksi.',
     feat_desc:'Mengolah data transaksi menjadi laporan pendapatan, pesanan, AOV, kontribusi channel, diskon efektif, dan distribusi penjualan produk.',
     feat_read:'Baca Studi Kasus ↓', feat_cta:'Lihat GitHub ↗',
-    k_orders:'Pesanan unik', k_units:'Unit terjual',
-    kpi_note:'Angka dari ringkasan repository untuk dataset contoh; belum dihitung ulang di halaman ini. Bukan pencapaian bisnis pribadi.',
+    k_orders:'Pesanan unik', k_units:'Unit terjual', k_disc:'Diskon efektif',
+    feat_dash:'Buka Dasbor Interaktif ↗', case_dash_title:'Dasbor interaktif', case_dash_cta:'Buka dasbor ↗',
+    case_dash:'10 grafik SVG dengan filter channel dan bulan: bauran channel, heatmap diskon, efek gajian, scatter regresi OLS, Pareto produk, dan ekspor CSV. Dibangun dengan Vite + TypeScript; semua angka dihitung ulang dari CSV yang sama, dan <code>npm test</code> gagal kalau angka di halaman beda dari datanya.',
+    case_q:'<li>Kapan diskon paling dalam, dan apa yang didapat dari situ?</li><li>Channel mana yang tetap untung setelah diskon dihitung?</li><li>Apakah lonjakan "gajian" akhir bulan itu nyata, dan apa pendorongnya?</li><li>Apakah segelintir produk andalan menopang bisnis, atau pendapatan menyebar tipis?</li>',
+    case_findings:'<li>Diskon dalam membeli volume, bukan nilai. Bulan diskon dalam (Jan, Feb, Des) dapat 58% lebih banyak pesanan tapi pendapatan cuma naik 17%, dan AOV turun 26%. Desember: Rp63,1 jt harga daftar terjual Rp33,8 jt.</li><li>Event paling sibuk sekaligus paling mahal: pendapatan per hari jualan Rp1,67 jt (2x website), tapi diskonnya 43% dan keranjangnya paling kecil. Lebih mirip mesin cuci gudang.</li><li>"Efek gajian" ternyata kebanyakan jadwal event. Website, toko, dan marketplace cuma dapat 18% pendapatannya di tanggal 25-31; event dapat 48%.</li><li>Gak ada produk andalan: 10 produk teratas cuma 8,9% pendapatan, dan butuh 49% katalog (312 dari 636) buat sampai 80%.</li>',
+    case_limits:'<li>Gak ada data HPP, jadi yang diukur pendapatan bersih dan porsi harga daftar yang tersisa, bukan margin.</li><li>Pembagian jendela tanggal itu pola, bukan bukti sebab-akibat. Promo gajian di website perlu diuji dulu sebelum dianggap jalan.</li><li>Dua celah data perlu dikonfirmasi: 36 baris lunas penuh pakai voucher (Rp13,0 jt harga daftar), dan toko + marketplace kosong di Nov-Des.</li><li>Berikutnya: tambah HPP buat margin per channel, ukur elastisitas harga per kategori, dan ID pelanggan buat pisahin pembeli baru vs lama.</li>',
+    kpi_note:'Dihitung dari 1.500 baris data simulasi (dummy) di repository; angka yang sama dipakai dasbor interaktif. Rupiah-nya ilustratif, bukan pencapaian bisnis pribadi.',
     case_summary:'Sales Reporting 2024 - metode, temuan, dan keterbatasannya',
     case_q_title:'Pertanyaan analisis',
     case_method_title:'Data &amp; metode',
-    case_method:'Input CSV/Excel diperiksa kolom wajibnya, dikonversi tanggal dan angka, lalu diagregasi menjadi KPI dan grafik statis. Output berupa CSV dan gambar, bukan dashboard interaktif.',
-    case_data:'Status: dataset contoh. README menyebut dummy dan sampel anonim; asal data perlu diperjelas sebelum diklaim sebagai studi kasus pekerjaan nyata.',
-    case_metrics_title:'Definisi metrik', case_caption:'Rumus berdasarkan src/metrics.py',
+    case_method:'Python (pandas) memeriksa aritmetika harga di tiap baris (Total, Sub Total, Grand Total), lalu menghitung KPI per bulan dan per channel, membandingkan bulan diskon dalam (≥30%) dengan diskon ringan (&lt;15%), membagi bulan jadi jendela awal, tengah, dan gajian (25-31), dan membuat kurva Pareto produk.',
+    case_data:'Status: data simulasi (dummy) Jan-Des 2024, 1.500 baris pesanan, 1.306 pesanan, 636 produk, 4 channel. Tidak menggambarkan perusahaan nyata.',
+    case_metrics_title:'Definisi metrik', case_caption:'Rumus berdasarkan README repository',
     metric:'Metrik', definition:'Definisi', formula_orders:'Jumlah Order# unik',
     formula_share:'Pendapatan channel / total pendapatan',
     case_findings_title:'Temuan yang dilaporkan',
@@ -1273,14 +1285,19 @@ const T = {
     feat_sub:'Reading sales performance through KPIs, monthly trends, and transaction patterns.',
     feat_desc:'Turning transaction data into reports on revenue, orders, AOV, channel contribution, effective discounts, and product sales distribution.',
     feat_read:'Read the Case Study ↓', feat_cta:'View on GitHub ↗',
-    k_orders:'Unique orders', k_units:'Units sold',
-    kpi_note:'Figures come from the repository summary of a sample dataset; not recalculated on this page. Not personal business achievements.',
+    k_orders:'Unique orders', k_units:'Units sold', k_disc:'Effective discount',
+    feat_dash:'Open Interactive Dashboard ↗', case_dash_title:'Interactive dashboard', case_dash_cta:'Open dashboard ↗',
+    case_dash:'10 SVG charts with channel and month filters: channel mix, discount heatmap, payday effect, OLS regression scatter, product Pareto, and CSV export. Built with Vite + TypeScript; every number is recomputed from the same CSV, and <code>npm test</code> fails if the page drifts from the data.',
+    case_q:'<li>When do we discount the most, and what do we get back for it?</li><li>Which channel earns its keep once discounts are counted?</li><li>Is the end-of-month "payday" lift real, and what drives it?</li><li>Do a few hero products carry the business, or is revenue spread thin?</li>',
+    case_findings:'<li>Deep discounts buy volume, not value. Deep-discount months (Jan, Feb, Dec) moved 58% more orders but only 17% more revenue, with 26% lower AOV. December: Rp63.1M of list price sold for Rp33.8M.</li><li>Events are the busiest and the most expensive channel: Rp1.67M net revenue per selling day (2x the website), but at a 43% discount and the smallest baskets. Closer to a clearance engine.</li><li>The "payday effect" is mostly the event calendar. Website, store and marketplace earn just 18% of their revenue on days 25-31; events earn 48%.</li><li>No hero products: the top 10 bring in only 8.9% of revenue, and it takes 49% of the catalog (312 of 636) to reach 80%.</li>',
+    case_limits:'<li>No cost of goods, so this measures net revenue and the share of list price kept, not margin.</li><li>The date-window split shows a pattern, not causation. Website payday promos should be tested before they are assumed to work.</li><li>Two data gaps need confirming: 36 lines fully paid by voucher (Rp13.0M of list price), and store + marketplace going silent in Nov-Dec.</li><li>Next: add cost of goods for margin per channel, measure price elasticity per category, and a customer ID to split new vs returning buyers.</li>',
+    kpi_note:'Computed from the 1,500 simulated (dummy) order lines in the repository; the interactive dashboard uses the same numbers. Rupiah figures are illustrative, not personal business results.',
     case_summary:'Sales Reporting 2024 - methods, findings, and limitations',
     case_q_title:'Analysis questions',
     case_method_title:'Data &amp; methods',
-    case_method:'CSV/Excel inputs are checked for required columns, converted to dates and numbers, then aggregated into KPIs and static charts. Outputs are CSV files and images, not an interactive dashboard.',
-    case_data:'Status: sample dataset. The README mentions both dummy data and anonymized samples; provenance needs clarification before claiming this as a real-work case study.',
-    case_metrics_title:'Metric definitions', case_caption:'Formulas based on src/metrics.py',
+    case_method:'Python (pandas) checks the price arithmetic on every row (Total, Sub Total, Grand Total), then computes KPIs by month and channel, compares deep-discount months (≥30%) with light ones (&lt;15%), splits each month into early, mid and payday (25-31) windows, and builds a product Pareto curve.',
+    case_data:'Status: simulated (dummy) data for Jan-Dec 2024: 1,500 order lines, 1,306 orders, 636 products, 4 channels. It describes no real company.',
+    case_metrics_title:'Metric definitions', case_caption:'Formulas based on the repository README',
     metric:'Metric', definition:'Definition', formula_orders:'Count of unique Order# values',
     formula_share:'Channel revenue / total revenue',
     case_findings_title:'Reported findings',
