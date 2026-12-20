@@ -5,36 +5,25 @@
    ================================================ */
 :root{--k-ease:cubic-bezier(.22,1,.36,1);--k-gut:clamp(1.25rem,4vw,3rem)}
 
-/* ── langit sinematik ──
-   sore   : matahari udah tenggelam. yang kesisa pendar jingga di
-            cakrawala, sinar senja nyembul dari bawah, awan kena
-            cahaya, burung pulang.
-   malem  : bulan sabit + earthshine (sisi gelapnya samar kelihatan
-            karena pantulan cahaya bumi), bintang, bintang jatuh.
-   semuanya gradient + svg kecil, gak ada gambar. */
+/* ── langit Bekasi ──
+   sore   : langit berkabut polusi, siluet kota di bawah, beberapa
+            jendela udah nyala, burung nangkring di kabel listrik.
+   malem  : jendela pada nyala (ada yang kedip, lagi nonton TV),
+            lampu tower BTS kedip merah, bulan sabit + earthshine.
+   gak ada gambar: gradient + satu svg siluet dari langit.js. */
+html[data-theme="sore"]{
+  --langit:linear-gradient(180deg,#8d97a0 0%,#a9a7a0 34%,#cdb193 66%,#dfb98f 86%,#e6bf93 100%);
+  --kota-back:#9c8576; --kota-win:#f3c873; --kota-wire:rgba(28,19,13,.55); --kota-haze:rgba(230,200,160,.28)}
+html[data-theme="malem"]{
+  --langit:linear-gradient(180deg,#070a16 0%,#0e1430 46%,#262a45 80%,#3b3346 100%);
+  --kota-back:#141a30; --kota-win:#f0b866; --kota-wire:rgba(200,210,240,.16); --kota-haze:rgba(255,170,110,.10)}
+/* langitnya: homepage, kepala jurnal, kepala tools */
+html #hero,html .k-sky,html .art-head::before{background:var(--langit)}
+/* warna siluet = warna yang nyambung di bawahnya */
+#hero{--kota-fill:var(--deep)}
+.art-head{--kota-fill:var(--bg)}
+.k-sky{--kota-fill:var(--k-bg)}
 .k-cel{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-
-/* senja: pendar cakrawala + sinar dari balik cakrawala */
-.k-dusk{position:absolute;inset:0;transition:opacity 1.6s var(--k-ease)}
-.k-dusk::before{content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 42% 46% at 80% 66%,rgba(255,214,150,.7) 0,rgba(255,180,125,.38) 34%,rgba(255,160,120,0) 70%),
-    radial-gradient(ellipse 120% 30% at 60% 80%,rgba(255,214,160,.4) 0,rgba(255,214,160,0) 70%);
-  animation:k-glow 9s ease-in-out infinite}
-.k-dusk-rays{position:absolute;left:80%;top:68%;width:220vmax;height:220vmax;transform:translate(-50%,-50%);
-  background:repeating-conic-gradient(from 270deg,rgba(255,226,186,0) 0deg 5deg,rgba(255,236,206,.32) 7deg,rgba(255,226,186,0) 10deg 15deg);
-  -webkit-mask:radial-gradient(circle,rgba(0,0,0,.9) 0,rgba(0,0,0,.35) 14%,transparent 30%);mask:radial-gradient(circle,rgba(0,0,0,.9) 0,rgba(0,0,0,.35) 14%,transparent 30%);
-  -webkit-mask-composite:source-in;filter:blur(4px);mix-blend-mode:screen;opacity:.9;
-  clip-path:inset(0 0 50% 0);animation:k-rays 16s ease-in-out infinite}
-/* garis cakrawala yang paling terang, tipis banget */
-.k-dusk-line{position:absolute;left:0;right:0;top:68%;height:1px;
-  background:linear-gradient(90deg,transparent 10%,rgba(255,236,206,.55) 60%,rgba(255,244,226,.85) 76%,rgba(255,236,206,.4) 90%,transparent)}
-
-/* burung pulang: kepak sayap pakai svg kecil, satu rombongan lewat pelan */
-.k-birds{position:absolute;right:-14vw;top:clamp(130px,13vw,190px);width:260px;height:90px;
-  animation:k-flock 42s linear infinite;animation-delay:-12s;transition:filter 1s}
-.k-bird{position:absolute;width:var(--w,16px);height:calc(var(--w,16px) * .5);color:rgba(48,28,26,.7)}
-.k-bird svg{width:100%;height:100%;overflow:visible;transform-origin:50% 50%;animation:k-flap var(--f,.9s) ease-in-out infinite;animation-delay:var(--fd,0s)}
 
 /* bulan sabit + earthshine */
 .k-orbit{position:absolute;right:clamp(8%,13vw,18%);top:clamp(100px,11vw,136px);width:clamp(96px,11vw,150px);aspect-ratio:1;
@@ -64,75 +53,58 @@
     radial-gradient(circle at 60% 58%,#fbfcff 0,#e6ebf7 45%,#c3cce3 80%,#a9b3cf 100%);
   -webkit-mask:radial-gradient(circle at 33% 36%,transparent 0 54.6%,#000 56.4%);mask:radial-gradient(circle at 33% 36%,transparent 0 54.6%,#000 56.4%)}
 
-/* awan tipis: sore kena cahaya dari bawah, malem dingin */
-.k-cloud{position:absolute;border-radius:50%;filter:blur(16px);background:var(--k-cloud);opacity:.9;
-  animation:k-drift linear infinite;will-change:transform}
-.k-cloud.c1{width:34vw;height:38px;top:clamp(150px,16vw,210px);right:-40vw;animation-duration:80s}
-.k-cloud.c2{width:22vw;height:24px;top:clamp(210px,21vw,280px);right:-30vw;animation-duration:105s;animation-delay:-40s;opacity:.7}
-.k-cloud.c3{width:46vw;height:54px;top:clamp(300px,30vw,400px);right:-50vw;animation-duration:130s;animation-delay:-80s;opacity:.6}
-html[data-theme="sore"]{--k-cloud:radial-gradient(ellipse 50% 50% at 50% 64%,rgba(255,206,160,.7),rgba(236,170,170,.3) 52%,rgba(200,160,190,0) 72%)}
-html[data-theme="malem"]{--k-cloud:radial-gradient(ellipse at center,rgba(140,155,210,.14),rgba(140,155,210,0) 70%)}
-
-/* bintang (diisi tools.js) + bintang jatuh */
-.k-stars{position:absolute;inset:0;opacity:0;transition:opacity 1.6s var(--k-ease)}
+/* bintang (diisi langit.js), samar di dekat kota karena polusi cahaya */
+.k-stars{position:absolute;inset:0;opacity:0;transition:opacity 1.6s var(--k-ease);
+  -webkit-mask:linear-gradient(#000 30%,transparent 75%);mask:linear-gradient(#000 30%,transparent 75%)}
 .k-star{position:absolute;width:var(--sz,2px);height:var(--sz,2px);border-radius:50%;background:#eef2ff;
   box-shadow:0 0 6px rgba(200,215,255,.8);opacity:var(--o,.7);animation:k-twinkle var(--d,4s) ease-in-out infinite;animation-delay:var(--dl,0s)}
-.k-shoot{position:absolute;top:18%;left:12%;width:140px;height:1px;opacity:0;transform:rotate(-18deg);
-  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(235,240,255,.9));border-radius:1px;
-  animation:k-shoot 11s ease-in 3s infinite}
-.k-shoot::after{content:"";position:absolute;right:-1px;top:-1.5px;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(210,225,255,.9)}
-
 /* ganti tema: senja meredup, bulan naik nyusul; balik sore, bulan turun duluan */
 html[data-theme="sore"] .k-moon-stage{transform:translateY(200%);opacity:0;visibility:hidden;
   transition:transform 1.3s cubic-bezier(.55,0,.8,.3),opacity .7s ease .15s,visibility 0s 1.4s}
 html[data-theme="malem"] .k-moon-stage{transition:transform 2s var(--k-ease) .6s,opacity 1.3s ease .6s,visibility 0s 0s}
 .k-moon-stage{position:absolute;inset:0}
-html[data-theme="malem"] .k-dusk{opacity:0;transition-duration:.7s}
-/* burung: opacity-nya udah dipake animasi rombongan, jadi sembunyiinnya lewat filter */
-html[data-theme="malem"] .k-birds{filter:opacity(0)}
-html[data-theme="sore"] .k-dusk{transition:opacity 1.8s var(--k-ease) .5s}
 html[data-theme="malem"] .k-stars{opacity:1}
-html[data-theme="sore"] .k-shoot{display:none}
 
-@keyframes k-glow{0%,100%{opacity:1}50%{opacity:.82}}
-@keyframes k-rays{0%,100%{opacity:.75;transform:translate(-50%,-50%) rotate(0deg)}50%{opacity:1;transform:translate(-50%,-50%) rotate(2.5deg)}}
-@keyframes k-flock{0%{transform:translate(0,0);opacity:0}8%{opacity:1}50%{transform:translate(-26vw,14px)}88%{opacity:1}100%{transform:translate(-52vw,-24px);opacity:0}}
-@keyframes k-flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.55)}}
-@keyframes k-drift{to{transform:translateX(-190vw)}}
 @keyframes k-twinkle{0%,100%{opacity:var(--o,.7)}50%{opacity:calc(var(--o,.7) * .25)}}
-@keyframes k-shoot{0%{opacity:0;transform:rotate(-18deg) translateX(0)}2%{opacity:1}9%{opacity:0;transform:rotate(-18deg) translateX(420px)}100%{opacity:0;transform:rotate(-18deg) translateX(420px)}}
 
 @media(max-width:700px){
   .k-orbit{width:58px;right:var(--k-gut);top:82px}
-  .k-birds{top:104px;scale:.6;transform-origin:right top}
-  .k-dusk-line{display:none}
-  .k-dusk::before{background:radial-gradient(ellipse 90% 34% at 70% 74%,rgba(255,196,128,.6) 0,rgba(255,170,120,.28) 40%,rgba(255,160,120,0) 72%)}
-  .k-cloud.c1{top:120px}.k-cloud.c2{top:170px}
 }
 @media(prefers-reduced-motion:reduce){
-  .k-dusk::before,.k-dusk-rays,.k-cloud,.k-star,.k-shoot,.k-bird svg{animation:none!important}
-  .k-birds{animation:none;right:22%}
-  .k-shoot{display:none}
+  .k-star,.kota-lamp,.kota-win rect{animation:none!important}
   .k-orbit{transform:none}
 }
 
-/* ── varian homepage: hero layar penuh, sabit di tengah atas ── */
+/* ── siluet kota ── */
+.kota{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:var(--kota-h,clamp(200px,32vh,320px));pointer-events:none}
+.k-cel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:none;
+  background:linear-gradient(180deg,transparent,var(--kota-haze) 55%,transparent 80%)}
+.kota-back{fill:var(--kota-back);transition:fill .8s}
+.kota-front,.kota-front-g{fill:var(--kota-fill,var(--deep));transition:fill .8s}
+.kota-wires path{stroke:var(--kota-wire);stroke-width:1.2}
+.kota-win rect{fill:var(--kota-win);opacity:0;transition:opacity 1.2s}
+html[data-theme="sore"] .kota-win rect[data-on]:not(.wb){opacity:.85}
+html[data-theme="malem"] .kota-win rect:not(.wb){opacity:.9}
+html[data-theme="malem"] .kota-win rect.wb{opacity:.55}
+html[data-theme="malem"] .kota-win rect:nth-child(7n){animation:kota-tv 5s steps(2) infinite;animation-delay:var(--d)}
+.kota-lamp{fill:#ff3b2f;animation:kota-blink 1.8s steps(1) infinite}
+@keyframes kota-blink{50%{fill:transparent}}
+@keyframes kota-tv{50%{opacity:.45}}
+/* jurnal & tools: siluetnya krem/navy (warna halaman), jendela sore gak usah nyala */
+.art-head,.k-sky{--kota-h:clamp(110px,15vw,190px);--kota-back:color-mix(in srgb,var(--kota-fill) 45%,transparent)}
+html[data-theme="sore"] .art-head .kota-win rect[data-on],html[data-theme="sore"] .k-sky .kota-win rect[data-on]{opacity:0}
+html[data-theme="sore"] .art-head .kota-wires path,html[data-theme="sore"] .k-sky .kota-wires path{stroke:rgba(36,23,15,.3)}
+
+/* ── varian homepage: hero layar penuh, sabit kanan atas ── */
 #hero .k-cel{z-index:-1}
-#hero .k-orbit{right:auto;left:50%;top:30%;width:clamp(150px,24vmin,280px);margin-left:calc(clamp(150px,24vmin,280px) / -2)}
-#hero .k-dusk::before{background:
-    radial-gradient(ellipse 50% 40% at 50% 66%,rgba(255,214,150,.72) 0,rgba(255,180,125,.38) 34%,rgba(255,160,120,0) 70%),
-    radial-gradient(ellipse 130% 26% at 50% 74%,rgba(255,214,160,.42) 0,rgba(255,214,160,0) 70%)}
-#hero .k-dusk-rays{left:50%;top:66%}
-#hero .k-dusk-line{top:66%}
-#hero .k-birds{top:22%}
+#hero .k-orbit{right:clamp(8%,14vw,20%);top:16%;width:clamp(90px,12vmin,150px)}
 @media(max-width:700px){
-  #hero .k-orbit{top:26%;width:120px;margin-left:-60px;right:auto}
-  #hero .k-birds{top:16%}
+  #hero .k-orbit{top:96px;right:var(--k-gut);width:64px}
 }
 
 /* ── varian jurnal: pita langit di kepala tulisan ── */
 .art-head .k-cel{left:50%;right:auto;width:100vw;transform:translateX(-50%);z-index:-1}
 .art-head .k-orbit{right:clamp(4%,8vw,12%)}
 
-/* garis cakrawala di homepage & jurnal kepotong teks, jadi cukup pendarnya aja */
-#hero .k-dusk-line,.art-head .k-dusk-line{display:none}
+/* kasih ruang buat siluet kota di bawah kepala jurnal & tools */
+html .art-head,html .k-sky{padding-bottom:calc(var(--kota-h) * .7 + clamp(1.5rem,3vw,2.5rem))}
