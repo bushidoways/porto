@@ -163,7 +163,7 @@ html[data-theme="malem"]{--np-bg:rgba(10,12,24,.82);--np-tx:#e9ecf5;--np-mu:#8d9
   overflow:hidden;transition:background var(--dur),border-color var(--dur)}
 .nav-links{display:flex;align-items:center;gap:clamp(.9rem,2.2vw,1.9rem);height:54px;padding:0 12px 0 26px}
 .nav-links>li{display:flex;align-items:center}
-.nav-links a{font-size:var(--fs-sm);font-weight:500;color:var(--np-mu);position:relative;transition:color .25s}
+.nav-links a{font-size:var(--fs-sm);font-weight:500;color:var(--np-mu);position:relative;transition:color .25s;white-space:nowrap}
 .nav-links a:hover,.nav-links a.act{color:var(--np-tx)}
 .nav-links>li>a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:100%;
   background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
@@ -531,6 +531,7 @@ html.konami{animation:hue-spin 1.6s linear infinite}
           <a href="#journal" data-i18n="nav_journal" data-hot>Jurnal</a>
           <button class="drop-tg" id="jrnTg" type="button" aria-expanded="false" aria-controls="jrnDrop" aria-label="Daftar tulisan"><span class="nav-plus" aria-hidden="true"></span></button>
         </li>
+        <li><a href="/cv/#id" data-cv data-hot>CV</a></li>
         <li class="nav-cta-li"><a class="nav-cta" href="#contact" data-hot><span class="br" aria-hidden="true">(</span><span data-i18n="nav_contact">Sapa</span><span class="br" aria-hidden="true">)</span></a></li>
         <li class="tt-lang-wrap">
           <!-- pemilih bahasa -->
@@ -586,6 +587,7 @@ html.konami{animation:hue-spin 1.6s linear infinite}
     <div class="hero-ctas hero-fade">
       <a class="brk" href="#projects" data-i18n="hero_cta1">Lihat Studi Kasus</a>
       <a class="brk" href="#contact" data-i18n="hero_cta2">Sapa Gue Dong</a>
+      <a class="brk" href="/cv/#id" data-cv data-i18n="hero_cta3">Lihat CV</a>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
@@ -1192,7 +1194,7 @@ const T = {
     hero_badge:'open for opportunities - serius ini',
     hero_desc:'Berbekal pengalaman administrasi penjualan dan pengelolaan stok, gue mulai salto dari dunia operasional ke dunia data. Suka ngulik Python, ngoprek Linux, dan dengerin apa yang data bilang sebelum orang lain sadar ada yang perlu didengar.',
     contact_cta:'Kirim email', f_nav:'Halaman', f_social:'Di tempat lain', f_time:'Jam di Bekasi', explore_short:'Lagi dikejar',
-    hero_cta1:'Lihat Studi Kasus', hero_cta2:'Sapa Gue Dong',
+    hero_cta1:'Lihat Studi Kasus', hero_cta2:'Sapa Gue Dong', hero_cta3:'Lihat CV',
     about_label:'Tentang Saya', about_title:'Dari gudang<br/>ke dashboard.',
     about_story1:'Mulai dari ngurusin stok gudang dan admin sales, terus nyadar kalau semuanya bisa lebih efisien kalau paham data. Dari situ mulai belajar <span class="koditag">Python</span>, lanjut <span class="koditag">Pandas</span>, terus <span class="koditag">SQL</span> - malah keterusan dan nggak bisa berhenti.',
     about_story2:'<strong>Percaya</strong> bahwa cara terbaik belajar adalah langsung bikin sesuatu yang bisa dipakai. Kalau rusak ya diperbaiki. Kalau diperbaiki tetap rusak, ya dibuat ulang.',
@@ -1260,7 +1262,7 @@ const T = {
     hero_badge:'open for opportunities - no, really',
     hero_desc:"Backed by sales administration and stock management experience, I'm making the leap from operations into data. I tinker with Python, mess with Linux, and listen to what the data says before anyone realizes it's speaking.",
     contact_cta:'Send an email', f_nav:'Pages', f_social:'Elsewhere', f_time:'Time in Bekasi', explore_short:'Chasing next',
-    hero_cta1:'View Case Studies', hero_cta2:'Say Hi',
+    hero_cta1:'View Case Studies', hero_cta2:'Say Hi', hero_cta3:'View CV',
     about_label:'About Me', about_title:'From warehouse<br/>to dashboard.',
     about_story1:'I started out managing warehouse stock and sales admin, then realized everything runs better when you understand data. That\'s how I picked up <span class="koditag">Python</span>, then <span class="koditag">Pandas</span>, then <span class="koditag">SQL</span> - and honestly, I couldn\'t stop.',
     about_story2:'<strong>I believe</strong> the best way to learn is to build something you can actually use. If it breaks, fix it. If fixing it breaks it further, rebuild it.',
@@ -1335,6 +1337,8 @@ function applyLang(l){
     if(T[l][k] !== undefined) el.innerHTML = T[l][k];
   });
   langTg.dataset.active = (l==='en') ? '1' : '0';
+  // link CV buka versi PDF yang bahasanya sama dengan halaman
+  $$('[data-cv]').forEach(a=> a.href = (l==='en') ? '/cv/' : '/cv/#id');
   if(window.__onLang) window.__onLang(l);
   $$('button', langTg).forEach(b=> b.classList.toggle('on', b.dataset.lang===l));
   // terminal ikut ganti bahasa kalau udah selesai ngetik
