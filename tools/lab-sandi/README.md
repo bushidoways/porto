@@ -6,7 +6,7 @@ Lab interaktif berbahasa Indonesia untuk belajar kriptografi. Ketik pesan, pilih
 
 **Demo:** [ananglesmana.my.id/tools/lab-sandi](https://ananglesmana.my.id/tools/lab-sandi/)
 
-![Beranda Lab Sandi: huruf asli ditandai stabilo kuning, hasil geseran Caesar ditulis biru di bawahnya](docs/screenshots/01-hero.png)
+![Beranda Lab Sandi: kop koran, huruf asli dicetak putih di petak hitam, hasil geseran Caesar dicetak merah di bawahnya](docs/screenshots/01-hero.png)
 
 ## Apa yang bisa dilakukan
 
@@ -46,11 +46,13 @@ Banyak alat enkripsi online hanya menampilkan hasil akhir, sehingga pengguna tid
 
 **Klaim privasi yang bisa diperiksa.** Font di-host sendiri dan tidak ada skrip pihak ketiga. Saat diuji di Chromium, halaman tidak membuat request ke luar `file://`.
 
-**Aksesibilitas.** Elemen `<output>` untuk hasil, label pada semua kolom, fokus keyboard yang terlihat, tombol asli (bukan `div` yang dikasih `role`), dan `prefers-reduced-motion` dihormati. Kontras teks yang dihitung: 6,99 sampai 15,25 : 1; batas tombol sandi 3,31 : 1.
+**Aksesibilitas.** Elemen `<output>` untuk hasil, label pada semua kolom, fokus keyboard yang terlihat, tombol asli (bukan `div` yang dikasih `role`), dan `prefers-reduced-motion` dihormati. Kontras teks yang dihitung: 6,01 sampai 13,68 : 1; batas tombol sandi 3,82 : 1.
 
-**Satu animasi otomatis.** Di hero, huruf bergeser 0 sampai 3 posisi saat halaman dibuka, untuk menunjukkan apa itu "geser". Sisanya animasi hanya merespons aksi pengguna.
+**Gerakan ikut menjelaskan.** Tiap sandi bergerak sesuai mekanismenya: pita alfabet Caesar meluncur (dan bisa ditarik untuk mengganti kunci), huruf Atbash bertukar kursi, kata kunci Vigenère dibagikan berulang, huruf Rail Fence turun ke relnya lalu ditunjukkan urutan bacanya, bit Base64 pindah dari kelompok 8 ke kelompok 6, dan bit SHA-256 yang berubah membalik. Petanya sudah lengkap sebelum animasi jalan, jadi `prefers-reduced-motion` tinggal mematikan gerakannya. Kode ada di `gerak.js`, memakai Web Animations API dengan kurva pegas yang dihitung sendiri.
 
-**Tanpa framework dan tanpa dependency runtime.** HTML, CSS, dan JavaScript biasa. Arah visualnya kertas kotak-kotak buku latihan: huruf asli ditandai stabilo kuning, hasil sandi berwarna tinta biru, dan ukuran petak background sama dengan ukuran sel huruf.
+**Kaca cuma di header.** Header berupa penggaris tipografi bening yang terisi tinta sesuai posisi scroll. Saat `prefers-reduced-transparency` atau `prefers-contrast: more` aktif, header kembali solid.
+
+**Tanpa framework dan tanpa dependency runtime.** HTML, CSS, dan JavaScript biasa. Arah visualnya halaman teka-teki di koran yang dicetak dua tinta: huruf asli hitam penuh seperti huruf timah, hasil sandi merah, dan ukuran petak background sama dengan ukuran sel huruf. Serat kertas dan raster titik dibuat dengan SVG dan CSS, tanpa file gambar. Bayangan merah di kop meniru dua pelat cetak yang belum pas, lalu bertemu saat halaman dibuka.
 
 ## Wawasan
 
@@ -60,9 +62,10 @@ Enam artikel pendek di [`wawasan/`](wawasan/): Caesar, Vigenère, Base64, SHA-25
 
 ```
 index.html              halaman utama: hero, lab, garis waktu, daftar wawasan, catatan
-assets/css/style.css    gaya (tema kertas kotak-kotak)
+assets/css/style.css    gaya (tema koran)
 assets/js/ciphers.js    logika sandi murni, dipakai di browser dan Node
 assets/js/app.js        UI lab, peta cara kerja, data tiap sandi
+assets/js/gerak.js      animasi peta dan tarikan pita Caesar
 assets/js/frequency.js  penghitung frekuensi huruf (halaman artikel)
 assets/fonts/           Literata dan Courier Prime, self-hosted (lisensi SIL OFL)
 wawasan/                enam artikel, satu folder per artikel
