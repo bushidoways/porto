@@ -43,7 +43,7 @@ function pena(g,w,r){
 /* ---- benda-benda ---- */
 let cerobong=0;const benda=[],isi=new Set(),K=(x,y)=>x+','+y;
 let bibit=7;
-const taruh=(x,y,a,b,tinggi,gambar)=>{const s=bibit+=13,p=P(x+a/2,y+b/2);benda.push({d:x+y+(a+b)/2,s,gambar,kx:p[0]-(a+b)*TX/2-40,lx:p[0]+(a+b)*TX/2+40,ky:p[1]-(a+b)*TY/2-tinggi-20,ly:p[1]+(a+b)*TY/2+30})};
+const taruh=(x,y,a,b,tinggi,gambar)=>{const s=bibit+=13,p=P(x+a/2,y+b/2);benda.push({d:x+y+(a+b)/2,s,x:x+a/2,y:y+b/2,px:p[0],py:p[1],gambar,kx:p[0]-(a+b)*TX/2-40,lx:p[0]+(a+b)*TX/2+40,ky:p[1]-(a+b)*TY/2-tinggi-20,ly:p[1]+(a+b)*TY/2+30})};
 const pakai=(x,y,a,b)=>{for(let i=Math.floor(x);i<x+a;i++)for(let j=Math.floor(y);j<y+b;j++)isi.add(K(i,j))};
 
 const rumah=(x,y,a=.8,b=.72,dua=false)=>taruh(x,y,a,b,60,(q,w,r)=>{
@@ -180,7 +180,7 @@ for(let i=0;i<62;i++)mobil.push({x:-35+i*1.15+r0()*.3,y:2.14+(i%2)*.42,v:i%2?-.3
 for(let i=0;i<48;i++)mobil.push({x:-35+i*1.48+r0()*.4,y:-1.25+(i%2)*.55,v:i%2?.5:.36,m:i%2?i%6!==1:i%8!==2,c:['terang','genteng','seng','tangki'][i%4],z:0});
 for(let i=0;i<13;i++)mobil.push({x:-34+i*5.2+r0()*2,y:i%2?-3.3:-2.75,v:i%2?2.3:-2.6,m:false,c:['terang','genteng','air'][i%3],z:66});
 mobil.sort((a,b)=>a.y-b.y);
-function gerak(g,w,t,malam,batas){
+function gerak(g,w,t,malam,batas,v={}){
   const dlm=(p,m=60)=>p[0]>batas[0]-m&&p[0]<batas[2]+m&&p[1]>batas[1]-m&&p[1]<batas[3]+m;
   /* KRL */
   {const L=1.55,n=8,s=((t*3.4)%92)-46;for(let i=n-1;i>=0;i--){const x=s-i*(L+.07);if(!dlm(P(x,-14.2)))continue;kotakKecil(g,w,x,-14.4,L,.75,17,3,w.terang);const a=P(x,-13.65,3),b=P(x+L,-13.65,3);g.fillStyle=w.genteng;g.beginPath();g.moveTo(a[0],a[1]-2);g.lineTo(b[0],b[1]-2);g.lineTo(b[0],b[1]-5);g.lineTo(a[0],a[1]-5);g.fill();g.fillStyle=w.malam?LAMPU:w.kaca;for(let j=0;j<5;j++){const c=mix(a,b,.08+j*.18),d=mix(a,b,.2+j*.18);g.beginPath();g.moveTo(c[0],c[1]-8);g.lineTo(d[0],d[1]-8);g.lineTo(d[0],d[1]-13);g.lineTo(c[0],c[1]-13);g.fill()}}}
@@ -193,7 +193,7 @@ function gerak(g,w,t,malam,batas){
     else{kotakKecil(g,w,x,m.y,.62,.28,6,m.z+2,w[m.c]);kotakKecil(g,w,x+.14,m.y+.03,.34,.22,5,m.z+8,w.kaca)}
     if(malam>.5){const d=P(x+(maju>0?.65:-.03),m.y+.14,m.z+4);sinar(g,d[0]+maju*5,d[1]+maju*2.5,13,malam*.8)}}
   /* forklift mondar-mandir */
-  {const s=(Math.sin(t*.6)+1)/2,x=5.4+s*4.6,p=P(x,8.95+.35);if(dlm(p)){kotakKecil(g,w,x,9.1,.34,.26,8,2,w.tangki);const maju=Math.cos(t*.6)>0,a=x+(maju?.4:-.34);kotakKecil(g,w,a,9.1,.28,.26,8,3+(1+Math.sin(t*1.2))*2,w.terang)}}
+  if(!v.tanpaForklift){const s=(Math.sin(t*.6)+1)/2,x=5.4+s*4.6,p=P(x,8.95+.35);if(dlm(p)){kotakKecil(g,w,x,9.1,.34,.26,8,2,w.tangki);const maju=Math.cos(t*.6)>0,a=x+(maju?.4:-.34);kotakKecil(g,w,a,9.1,.28,.26,8,3+(1+Math.sin(t*1.2))*2,w.terang)}}
   /* asap: gumpalan bergaris, makin naik makin pudar */
   for(const[ax,ay,k]of asapi){if(!dlm([ax,ay],260))continue;for(let i=6;i>=0;i--){const f=((t*.11+i/7)%1),x=ax+f*f*95*k+Math.sin(f*6+i)*5*k,y=ay-f*105*k,R=(5+f*20)*k;g.globalAlpha=Math.min(1,f*8)*(1-f)*.95;g.beginPath();for(let j=0;j<4;j++){const a=j*1.57+i;g.moveTo(x+Math.cos(a)*R*.5+R*.62,y+Math.sin(a)*R*.4);g.arc(x+Math.cos(a)*R*.5,y+Math.sin(a)*R*.4,R*.62,0,7)}g.lineWidth=1.6;g.strokeStyle=w.tinta;g.stroke();g.fillStyle=w.asap;g.fill()}g.globalAlpha=1}
   /* bendera */
@@ -211,29 +211,60 @@ const RES=Math.min(innerWidth,innerHeight)<600?1:1.3,lembar={};
 function siapkan(n){if(lembar[n])return lembar[n];const c=document.createElement('canvas');c.width=W*RES;c.height=H*RES;const g=c.getContext('2d');g.scale(RES,RES);g.lineCap=g.lineJoin='round';return lembar[n]={c,g,n:0}}
 function lengkapi(n,jml=1e9){const l=siapkan(n);if(l.n>=benda.length)return true;const s=Math.min(benda.length,l.n+jml);cetak(l.g,WARNA[n],l.n,s);l.n=s;return s>=benda.length}
 
+/* ---- potongan: tiap benda dicetak sekali di kanvas kecilnya sendiri, biar bisa digerakin satu-satu ----
+   lentur(b) ngasih tinggi benda: 1 normal, 0 rata tanah, 1.2 lagi melar */
+const kasar=document.createElement('canvas'),kg=kasar.getContext('2d',{willReadFrequently:true}),potongan={siang:[],malam:[]},alas={};
+let rak=null;
+function potong(n,i){const ada=potongan[n][i];if(ada)return ada;
+  const b=benda[i],x0=Math.floor(b.kx*RES),y0=Math.floor(b.ky*RES),lb=Math.ceil(b.lx*RES)-x0,tg=Math.ceil(b.ly*RES)-y0;
+  kasar.width=lb;kasar.height=tg;kg.setTransform(RES,0,0,RES,-x0,-y0);kg.lineCap=kg.lineJoin='round';
+  const r=acak(b.s);b.gambar(pena(kg,WARNA[n],r),WARNA[n],r);
+  /* buang pinggir kosongnya, kalau nggak memorinya boros */
+  const px=new Uint32Array(kg.getImageData(0,0,lb,tg).data.buffer);let ka=lb,ki=0,at=tg,ba=0;
+  for(let y=0,j=0;y<tg;y++)for(let x=0;x<lb;x++,j++)if(px[j]){if(x<ka)ka=x;if(x>ki)ki=x;if(y<at)at=y;ba=y}
+  const l=Math.max(1,ki-ka+1),t=Math.max(1,ba-at+1);
+  if(rak&&rak.x+l>2048){rak.y+=rak.t+1;rak.x=0;rak.t=0}
+  if(!rak||rak.y+t>1024){const c=document.createElement('canvas');c.width=2048;c.height=1024;rak={c,g:c.getContext('2d'),x:0,y:0,t:0}}
+  rak.g.drawImage(kasar,ka,at,l,t,rak.x,rak.y,l,t);
+  const o={c:rak.c,sx:rak.x,sy:rak.y,l,t,x:(x0+ka)/RES,y:(y0+at)/RES};rak.x+=l+1;rak.t=Math.max(rak.t,t);
+  return potongan[n][i]=o}
+/* nyicil potongan dikit-dikit biar gak nyendat. true kalau sudah lengkap */
+const cicil={siang:0,malam:0};
+function siapkanPotongan(n,ms=5){const s=performance.now();while(cicil[n]<benda.length&&performance.now()-s<ms)potong(n,cicil[n]++);return cicil[n]>=benda.length}
+function tanahnya(n){if(!alas[n]){const c=alas[n]=document.createElement('canvas');c.width=W*RES;c.height=H*RES;const g=c.getContext('2d');g.scale(RES,RES);g.lineCap=g.lineJoin='round';tanah(g,WARNA[n])}return alas[n]}
+const luar=(b,k)=>b.lx<k[0]||b.kx>k[2]||b.ly<k[1]||b.ky-40>k[3];
+function tempelBenda(g,n,b,i,s){if(s<.02)return;const o=potong(n,i);g.drawImage(o.c,o.sx,o.sy,o.l,o.t,o.x,b.py+(o.y-b.py)*s,o.l/RES,o.t/RES*s)}
+function lukisLentur(g,n,batas,lentur){g.drawImage(tanahnya(n),0,0,W,H);for(let i=0;i<benda.length;i++){const b=benda[i];if(!luar(b,batas))tempelBenda(g,n,b,i,lentur(b))}}
+/* versi tajam buat pas lenturannya lagi diam: digambar ulang seukuran layar */
+function cetakLentur(g,n,batas,lentur){const w=WARNA[n];tanah(g,w);for(const b of benda){if(luar(b,batas))continue;const s=lentur(b);if(s<.02)continue;const r=acak(b.s);g.save();g.translate(0,b.py*(1-s));g.scale(1,s);b.gambar(pena(g,w,r),w,r);g.restore()}kabel(g,w)}
+
 /* satu jendela pandang ke kota. kam = titik tengah & skala; malam 0..1 */
 function pandang(cv){
   const g=cv.getContext('2d');let w=0,h=0,d=1,tajam={};
-  const self={kam:null,malam:0,ukur(){const b=cv.getBoundingClientRect();d=Math.min(devicePixelRatio||1,2);w=b.width;h=b.height;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);tajam={}}return w>0},
+  /* lentur: gerakan per benda, kunciLentur: isi kalau lenturannya lagi diam.
+     tanpaForklift: forkliftnya ngumpet, atas(): gambar tambahan paling atas */
+  const self={kam:null,malam:0,lentur:null,kunciLentur:null,tanpaForklift:false,atas:null,ukur(){const b=cv.getBoundingClientRect();d=Math.min(devicePixelRatio||1,2);w=b.width;h=b.height;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);tajam={}}return w>0},
     get w(){return w},get h(){return h},
     layar(p){const k=self.kam;return[(p.x-k.x)*k.k+k.fx*w,(p.y-k.y)*k.k+k.fy*h]},
     lukis(t,diam){const k=self.kam,m=self.malam,ox=k.fx*w-k.x*k.k,oy=k.fy*h-k.y*k.k,batas=[-ox/k.k,-oy/k.k,(w-ox)/k.k,(h-oy)/k.k];
       const T=()=>g.setTransform(d*k.k,0,0,d*k.k,d*ox,d*oy);
-      const tempel=n=>{const kunci=[k.x,k.y,k.k,w,h].map(v=>v.toFixed(1)).join();
+      const tempel=n=>{const kunci=[k.x,k.y,k.k,w,h].map(v=>v.toFixed(1)).join()+(self.lentur?self.kunciLentur:''),boleh=!self.lentur||self.kunciLentur!=null;
         /* kalau kamera diam, cetak ulang bagian yang kelihatan biar garisnya setajam layar */
-        if(diam&&lembar[n]&&lembar[n].n>=benda.length&&d*k.k>RES*1.1){if(!tajam[n]||tajam[n].kunci!==kunci){const c=tajam[n]?.c||document.createElement('canvas');c.width=cv.width;c.height=cv.height;const q=c.getContext('2d');q.lineCap=q.lineJoin='round';q.setTransform(d*k.k,0,0,d*k.k,d*ox,d*oy);cetak(q,WARNA[n],0,benda.length,batas);tajam[n]={c,kunci}}
+        if(diam&&boleh&&lembar[n]&&lembar[n].n>=benda.length&&d*k.k>RES*1.1){if(!tajam[n]||tajam[n].kunci!==kunci){const c=tajam[n]?.c||document.createElement('canvas');c.width=cv.width;c.height=cv.height;const q=c.getContext('2d');q.lineCap=q.lineJoin='round';q.setTransform(d*k.k,0,0,d*k.k,d*ox,d*oy);if(self.lentur)cetakLentur(q,n,batas,self.lentur);else cetak(q,WARNA[n],0,benda.length,batas);tajam[n]={c,kunci}}
           g.setTransform(1,0,0,1,0,0);g.drawImage(tajam[n].c,0,0);T()}
+        else if(self.lentur){T();lukisLentur(g,n,batas,self.lentur);kabel(g,WARNA[n])}
         else{T();if(lembar[n])g.drawImage(lembar[n].c,0,0,W,H)}};
       g.lineCap=g.lineJoin='round';g.setTransform(1,0,0,1,0,0);g.fillStyle=WARNA[m>.5?'malam':'siang'].kertas;g.fillRect(0,0,cv.width,cv.height);
       if(m<1)tempel('siang');
       if(m>=1)tempel('malam');else if(m>0){/* senja: gelap merambat dari timur (kanan) ke barat */
         const L=cv.width,lebar=L*.55,ujung=L-(L+lebar)*m,c=self.senja||=document.createElement('canvas');if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
-        const q=c.getContext('2d');q.globalCompositeOperation='source-over';q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,c.width,c.height);q.setTransform(d*k.k,0,0,d*k.k,d*ox,d*oy);q.drawImage(lembar.malam.c,0,0,W,H);
+        const q=c.getContext('2d');q.globalCompositeOperation='source-over';q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,c.width,c.height);q.setTransform(d*k.k,0,0,d*k.k,d*ox,d*oy);if(self.lentur)lukisLentur(q,'malam',batas,self.lentur);else q.drawImage(lembar.malam.c,0,0,W,H);
         const s=q.createLinearGradient(ujung,0,ujung+lebar,0);s.addColorStop(0,'#0000');s.addColorStop(1,'#000');q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='destination-in';q.fillStyle=s;q.fillRect(0,0,c.width,c.height);
         g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0);T()}
-      gerak(g,WARNA[m>.5?'malam':'siang'],t,m,batas);
+      T();gerak(g,WARNA[m>.5?'malam':'siang'],t,m,batas,self);
       if(m>.35)for(let i=0;i<tiang.length;i++){const[x,y,R=17]=tiang[i],a=Math.min(1,Math.max(0,(m-.35)*4-(1-x/W)*1.6));if(a>0)sinar(g,x,y,R*(1+.05*Math.sin(t*3+i*5)),a*.75)}
+      if(self.atas)self.atas(g,{t,m,k,d,T,batas,n:m>.5?'malam':'siang'})
     }};
   return self}
-return{W,H,P,tempat,WARNA,pandang,lengkapi,siap:n=>lembar[n]?.n>=benda.length,jumlah:benda.length}
+return{W,H,P,tempat,WARNA,pandang,siapkanPotongan,lengkapi,siap:n=>lembar[n]?.n>=benda.length,jumlah:benda.length}
 })();

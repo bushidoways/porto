@@ -810,8 +810,9 @@ html.konami{animation:hue-spin 1.6s linear infinite}
 </aside>
 <button class="pillbtn" id="dvPill" type="button">✦ Ayat Hari Ini</button>
 
-<script src="assets/kota.js?v=20261222k"></script>
-<script src="assets/panggung.js?v=20261222k"></script>
+<script src="assets/kota.js?v=20261222m"></script>
+<script src="assets/panggung.js?v=20261222m"></script>
+<script src="assets/grafik-gudang.js?v=20261222m"></script>
 <script>
 (function(){
 'use strict';
@@ -1268,12 +1269,14 @@ const bidikTur = id => v => {
 const pinTur = ['kali','pabrik','sekolah','masjid','gudang'].map(id=> buatPin(layarKota, id, 'umum'));
 const tur = Panggung.pasang(layarKota, {bidik: bidikTur('semua'), sesudah: taruhPin(pinTur)});
 Panggung.pasangJeda(layarKota);
+/* gudangnya bongkar jadi grafik pas di-scroll ke "kos" (assets/grafik-gudang.js) */
+const grafik = grafikGudang({tur, layarKota, bidikTur, henti: $$('[data-henti]')});
 let henti = '';
 function pilihHenti(id){
   if(id===henti) return;
   henti = id;
   pinTur.forEach(p=> p.e.classList.toggle('sembunyi', id!=='semua'));
-  Panggung.terbang(tur, bidikTur(id), 1700);
+  if(!grafik.henti(id)) Panggung.terbang(tur, bidikTur(id), 1700);
 }
 const lewat = new IntersectionObserver(es=> es.forEach(e=>{ if(e.isIntersecting) pilihHenti(e.target.dataset.henti); }),
   {rootMargin: hp.matches ? '-62% 0px -37% 0px' : '-50% 0px -49% 0px'});
@@ -1391,9 +1394,6 @@ applyLang('id');
   $('#dvClose').addEventListener('click', hide);
   next.addEventListener('click', ()=> loadVerse(Math.floor(Math.random()*6236)+1));
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !w.hidden) hide(); });
-  /* widget langsung kebuka tipis-tipis 7 detik setelah masuk, biar kerasa hidup.
-     di hp enggak, soalnya nutupin tombol utama */
-  setTimeout(()=>{ if(!started && !REDUCED && !Panggung.hp.matches) open(); }, 7000);
 })();
 
 /* ═══ 14. KONAMI - ↑↑↓↓←→←→BA, tanda kamu penasaran ═══ */

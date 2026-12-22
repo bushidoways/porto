@@ -211,6 +211,7 @@ porto/
 ├── assets/                      # Aset global & modul tema bersama
 │   ├── kota.css / kota.js      # Tema & mesin gambar kota
 │   ├── panggung.js             # Pemasang gambar kota, kamera, dan tombol jeda
+│   ├── grafik-gudang.js        # Gudang jadi grafik penjualan 2024 pas di-scroll
 │   ├── jurnal.css              # Gaya semua artikel jurnal
 │   ├── tools.css / tools.js    # Gaya halaman tools
 │   ├── og-cover.png             # Gambar Open Graph untuk pratinjau media sosial
