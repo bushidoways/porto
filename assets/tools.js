@@ -27,7 +27,7 @@
     });
   }
 
-  /* logo dapet latar sendiri begitu lewat pita langit */
+  /* logo dapet latar sendiri begitu lewat gambar kota */
   if(nav){
     var sky = document.querySelector('.k-sky');
     var onScroll = function(){

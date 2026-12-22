@@ -62,7 +62,8 @@ Enam artikel pendek di [`wawasan/`](wawasan/): Caesar, Vigenère, Base64, SHA-25
 
 ```
 index.html              halaman utama: hero, lab, garis waktu, daftar wawasan, catatan
-assets/css/style.css    gaya (tema koran)
+assets/css/style.css    gaya (tema koran, versi terang dan gelap)
+assets/js/tema.js       ganti tema, pilihannya sama dengan porto (nang-theme)
 assets/js/ciphers.js    logika sandi murni, dipakai di browser dan Node
 assets/js/app.js        UI lab, peta cara kerja, data tiap sandi
 assets/js/gerak.js      animasi peta dan tarikan pita Caesar
@@ -107,7 +108,6 @@ Proyek ini hidup di repo portofolio sebagai `tools/lab-sandi/` dan ikut ter-depl
 - Tes end-to-end (Playwright) yang disimpan di repo.
 - Sandi tambahan: Playfair dan transposisi kolom.
 - Daftar rujukan di tiap artikel.
-- Mode gelap, dengan pengecekan kontras per tema.
 
 ## Lisensi
 

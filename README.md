@@ -38,7 +38,7 @@
 - [1. Filosofi & Konsep: Dari Meja Admin ke Terminal](#1-filosofi--konsep-dari-meja-admin-ke-terminal)
 - [2. Arsitektur Teknis & Alur Sistem](#2-arsitektur-teknis--alur-sistem)
 - [3. Fitur Utama Berdasarkan Modul](#3-fitur-utama-berdasarkan-modul)
-  - [3.1. Mesin Tema Ganda ("Sore & Malem") & Radial Wipe](#31-mesin-tema-ganda-sore--malem--radial-wipe)
+  - [3.1. Mesin Tema Ganda ("Sore & Malem") & Gambar Kota](#31-mesin-tema-ganda-sore--malem--gambar-kota)
   - [3.2. Kanvas Partikel Interaktif & Fisika Kursor Magnetik](#32-kanvas-partikel-interaktif--fisika-kursor-magnetik)
   - [3.3. Terminal Interaktif Autentik (`whoami`)](#33-terminal-interaktif-autentik-whoami)
   - [3.4. Widget Edukasi & Refleksi Mandiri](#34-widget-edukasi--refleksi-mandiri)
@@ -89,10 +89,12 @@ flowchart TD
 
 ## 3. Fitur Utama Berdasarkan Modul
 
-### 3.1. Mesin Tema Ganda ("Sore & Malem") & Radial Wipe
-- **Tema Sore (Light/Warm Nostalgia):** Terinspirasi dari kertas buku tua, terakota hangat (`#c75f3a`), dan tipografi editorial klasik. Nyaman dibaca saat siang dan sore hari.
-- **Tema Malem (Dark/Midnight Ink):** Kontras rendah yang elegan (`#131009`) dengan aksen tembaga menyala (`#e2885a`), meminimalkan kelelahan mata saat ngoding larut malam.
-- **Transisi Radial Wipe (`clip-path`):** Menggunakan efek lingkaran dinamis yang membesar dari koordinat kursor pengguna saat tombol tema diklik, memberikan kepuasan mikro-interaksi tanpa library animasi pihak ketiga.
+### 3.1. Mesin Tema Ganda ("Sore & Malem") & Gambar Kota
+- **Kota yang digambar garis:** Bekasi versi isometrik (Kalimalang, rel, pabrik, gudang, masjid, sekolah) digambar di Canvas 2D oleh `assets/kota.js`, tanpa file gambar dan tanpa library. `assets/panggung.js` memasangnya ke halaman mana pun lewat atribut `data-kota="gudang"` dan mengatur kamera, tombol "Jeda gerak", serta `prefers-reduced-motion`.
+- **Tema Sore (terang):** kertas `#f3f1e6`, tinta hijau tua `#23281f`, aksen genteng `#a8431f`.
+- **Tema Malem (gelap):** kota yang sama waktu malam `#111a1e`, lampu jalan dan jendela menyala kuning `#ffd98a`.
+- **Tiap tulisan punya tempat:** baris jurnal di beranda memakai `data-di`, header artikel memakai `data-kota`. Tulisan baru cukup diisi salah satu nama tempat di `assets/kota.js`.
+- **Versi aset:** Cloudflare menyimpan CSS/JS 4 jam, jadi naikkan `?v=` di semua halaman tiap kali `assets/` berubah.
 - **Tema Sinkron Antar-Laman:** Laman utama dan setiap artikel di `journal/` punya toggle tema sendiri yang membaca & menulis kunci `localStorage` yang sama (`nang-theme`), jadi pilihan Sore/Malem ikut terbawa saat pindah halaman.
 
 ### 3.2. Kanvas Partikel Interaktif & Fisika Kursor Magnetik
@@ -176,22 +178,23 @@ Laman ini memuat artikel opini, panduan teknis, dan refleksi filosofis yang ditu
 ## 6. Spesifikasi Tipografi & Desain Token
 
 ### Tipografi Editorial Terkurasi
-- **Display Serif:** `Instrument Serif` (Google Fonts) — Digunakan pada judul utama untuk memberikan karakter editorial dan sastra klasik.
-- **Body Sans:** `Space Grotesk` (Google Fonts) — Sans-serif proporsional modern untuk keterbacaan tinggi di berbagai resolusi layar.
+- **Judul & isi tulisan:** `Newsreader` (Google Fonts).
+- **Antarmuka:** `Plus Jakarta Sans` (Google Fonts).
 - **Monospace Code:** `JetBrains Mono` — Digunakan pada terminal, tag keahlian, dan representasi data tabular.
-- **Handwritten Accent:** `Caveat` — Sentuhan catatan pinggir personal (*marginalia*).
 - **Arabic Script:** `Amiri` — Render teks ayat Arab dengan kaligrafi Naskh yang presisi pada widget Al-Quran.
 
 ### Matriks Desain Token (CSS Custom Properties)
 
 | Token CSS | Tema Sore (`html[data-theme="sore"]`) | Tema Malem (`html[data-theme="malem"]`) | Peran / Kegunaan |
 | :--- | :--- | :--- | :--- |
-| `--bg` | `#f2ecdf` (Kertas Krem Hangat) | `#131009` (Tinta Gelap Pekat) | Latar belakang halaman |
-| `--surface` | `#efe8d8` | `#211b12` | Latar kartu & wadah konten |
-| `--text` | `#221a10` (Arang Tua) | `#ede4cf` (Krem Terang) | Warna teks primer |
-| `--text-muted`| `#6d5f4b` | `#a89a7f` | Teks pendukung & keterangan |
-| `--accent` | `#c75f3a` (Terakota Bata) | `#e2885a` (Tembaga Hangat) | Tombol aksi, fokus, & link |
-| `--border` | `#d9cdb6` | `#3a3122` | Garis pembatas kartu |
+| `--kertas` | `#f3f1e6` | `#111a1e` | Latar halaman |
+| `--kertas2` | `#e6e4d4` | `#19262a` | Latar blok |
+| `--tinta` | `#23281f` | `#dfe8e2` | Teks utama & garis |
+| `--tinta2` | `#575c4f` | `#a0b1ac` | Teks pendukung |
+| `--genteng` | `#a8431f` | `#ff9a6b` | Aksen, penanda, fokus |
+| `--isi` | `#23281f` | `#ffd98a` | Isi tombol utama |
+
+Token lama (`--bg`, `--text`, `--accent`, dst) dipetakan ke token ini di `assets/kota.css`.
 
 ---
 
@@ -206,6 +209,10 @@ porto/
 ├── LICENSE                      # Lisensi MIT
 │
 ├── assets/                      # Aset global & modul tema bersama
+│   ├── kota.css / kota.js      # Tema & mesin gambar kota
+│   ├── panggung.js             # Pemasang gambar kota, kamera, dan tombol jeda
+│   ├── jurnal.css              # Gaya semua artikel jurnal
+│   ├── tools.css / tools.js    # Gaya halaman tools
 │   ├── og-cover.png             # Gambar Open Graph untuk pratinjau media sosial
 │   ├── site-theme.css           # (Legacy) token tema bersama, tidak lagi dimuat laman mana pun
 │   └── site-theme.js            # (Legacy) toggle tema bersama, tidak lagi dimuat laman mana pun
