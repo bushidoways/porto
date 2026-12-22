@@ -1,89 +1,226 @@
-/* Panel "Penjelasan gampangnya". Pakai token tema dasbor, jadi ikut 7 tema. */
+/*
+  Panel "Penjelasan gampangnya".
+  Panel ini lapisan fungsional (melayang di atas konten), jadi pakai material
+  kaca "regular": blur + saturasi, latar tembus tipis dari warna tema.
+  Semua warna diambil dari token tema dasbor, jadi ikut 7 tema.
+*/
 .awam {
+  --aw-surface: color-mix(in srgb, var(--paper-raised) 90%, transparent);
+  --aw-fill: color-mix(in srgb, var(--ink) 6%, transparent);
+  --aw-sep: color-mix(in srgb, var(--ink) 12%, transparent);
+  --aw-accent: var(--band, var(--ink));
+  --aw-on-accent: var(--white, #fff);
+  --aw-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --aw-r: 22px;
+
   position: fixed;
-  right: var(--s-3, 16px);
-  bottom: var(--s-3, 16px);
+  right: 20px;
+  bottom: 20px;
   z-index: 190;
-  width: min(360px, calc(100vw - 2 * var(--s-3, 16px)));
-  max-height: min(58vh, 520px);
+  width: min(372px, calc(100vw - 40px));
+  max-height: min(62vh, 560px);
   display: flex;
   flex-direction: column;
-  background: var(--paper-raised);
+  overflow: hidden;
   color: var(--ink);
-  border: 1px solid var(--ink);
-  box-shadow: 6px 6px 0 color-mix(in srgb, var(--ink) 14%, transparent);
   font-family: var(--font-sans);
-  transition: opacity .12s ease;
+  background: var(--aw-surface);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  border: 0.5px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: var(--aw-r);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--white, #fff) 55%, transparent),
+    0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 18px 48px -12px color-mix(in srgb, var(--ink) 28%, transparent);
+  transition: max-height .42s var(--aw-ease);
 }
-.awam.is-swapping { opacity: .35; }
+
+/* Kepala: eyebrow, badge nomor, judul, tombol */
 .awam-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--s-2, 8px);
-  padding: var(--s-2, 8px) var(--s-3, 16px);
-  border-bottom: 1px solid var(--rule);
-  background: var(--band, var(--ink));
-  color: var(--white, #fff);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 4px 18px;
 }
-.awam-label { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: var(--t-label, 13px); line-height: 1.3; }
-.awam-kicker { flex-basis: 100%; font-size: var(--t-micro, 11px); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
-.awam-num { font-family: var(--font-mono); font-weight: 500; }
-.awam-ttl { font-weight: 600; }
+.awam-grab { display: none; }
+.awam-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--aw-accent);
+  color: var(--aw-on-accent);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.awam-label { margin: 0; min-width: 0; line-height: 1.2; }
+.awam-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.awam-ttl {
+  display: block;
+  margin-top: 2px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
 .awam-toggle {
-  flex: none;
-  font: inherit;
-  font-size: var(--t-micro, 11px);
-  color: inherit;
-  background: transparent;
-  border: 1px solid currentColor;
-  padding: 4px 8px;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--aw-fill);
+  color: var(--ink-2);
   cursor: pointer;
-  white-space: nowrap;
+  display: grid;
+  place-items: center;
+  transition: background .2s ease, transform .3s var(--aw-ease);
 }
-.awam-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.awam-toggle::after { content: ""; position: absolute; inset: -7px; } /* area sentuh lebih lega */
+.awam-toggle:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.awam-toggle:focus-visible { outline: 2px solid var(--aw-accent); outline-offset: 2px; }
+.awam-toggle svg { width: 14px; height: 14px; transition: transform .35s var(--aw-ease); }
+.awam.is-collapsed .awam-toggle svg { transform: rotate(180deg); }
+
+/* Isi yang diganti tiap bagian */
+.awam-content { display: flex; flex-direction: column; min-height: 0; }
 .awam-intinya {
-  margin: 0;
-  padding: var(--s-3, 16px) var(--s-3, 16px) var(--s-2, 8px);
+  margin: 12px 18px 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--aw-accent) 11%, transparent);
+  border-left: 3px solid var(--aw-accent);
   font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
+  letter-spacing: -.005em;
 }
 .awam-body {
   overflow-y: auto;
-  padding: 0 var(--s-3, 16px) var(--s-3, 16px);
-  font-size: 14px;
+  overscroll-behavior: contain;
+  padding: 14px 18px 4px;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--ink-2);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
 }
-.awam-body p { margin: 0 0 var(--s-2, 8px); }
+.awam-body p { margin: 0 0 10px; }
 .awam-istilah {
-  margin: var(--s-3, 16px) 0 0;
-  padding-top: var(--s-2, 8px);
-  border-top: 1px dashed var(--rule);
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 4px 12px;
-  font-size: 13px;
+  margin: 14px 0 10px;
+  border-radius: 14px;
+  background: var(--aw-fill);
+  overflow: hidden;
 }
-.awam-istilah dt { font-family: var(--font-mono); color: var(--ink); }
-.awam-istilah dd { margin: 0; }
-.awam.is-collapsed .awam-intinya { padding-bottom: var(--s-3, 16px); }
+.awam-istilah-t {
+  margin: 0;
+  padding: 10px 14px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.awam-istilah dl { margin: 0; }
+.awam-istilah div { padding: 9px 14px; border-top: 0.5px solid var(--aw-sep); }
+.awam-istilah dt { font-size: 14px; font-weight: 600; color: var(--ink); }
+.awam-istilah dd { margin: 1px 0 0; font-size: 14px; line-height: 1.4; }
 
+/* Indikator 10 bagian, sekaligus pintasan lompat */
+.awam-dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 12px 10px;
+  border-top: 0.5px solid var(--aw-sep);
+}
+.awam-dot {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.awam-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+  transition: width .35s var(--aw-ease), background .2s ease;
+}
+.awam-dot:hover::before { background: color-mix(in srgb, var(--ink) 45%, transparent); }
+.awam-dot[aria-current="true"]::before { width: 18px; background: var(--aw-accent); }
+.awam-dot:focus-visible { outline: 2px solid var(--aw-accent); outline-offset: -2px; border-radius: 6px; }
+
+/* Ganti isi: geser tipis + pudar */
+.awam-content { transition: opacity .16s ease, transform .22s var(--aw-ease); }
+.awam.is-swapping .awam-content { opacity: 0; transform: translateY(6px); }
+
+/* Mode kecil: cuma kepala + intinya */
+.awam.is-collapsed .awam-body,
+.awam.is-collapsed .awam-dots { display: none; }
+.awam.is-collapsed .awam-intinya { margin-bottom: 16px; }
+
+/* HP: bottom sheet */
 @media (max-width: 720px) {
   .awam {
-    right: 0;
-    left: 0;
-    bottom: 0;
+    --aw-r: 22px;
+    right: 8px;
+    left: 8px;
+    bottom: 8px;
     width: auto;
-    max-height: 55vh;
-    border-width: 1px 0 0;
-    box-shadow: 0 -4px 0 color-mix(in srgb, var(--ink) 10%, transparent);
+    max-height: 60vh;
   }
-  .awam-intinya { font-size: 15px; padding-top: var(--s-2, 8px); }
-  .awam.is-collapsed .awam-intinya { padding-bottom: calc(var(--s-2, 8px) + env(safe-area-inset-bottom, 0px)); }
-  /* biar konten paling bawah gak ketutup panel */
-  body { padding-bottom: 140px; }
+  .awam-grab {
+    display: block;
+    width: 36px;
+    height: 5px;
+    margin: 8px auto 0;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+  .awam-head { padding-top: 8px; }
+  .awam-toggle { width: 32px; height: 32px; }
+  .awam-toggle::after { inset: -6px; } /* 44px */
+  .awam-intinya { font-size: 15px; }
+  .awam.is-collapsed .awam-intinya { margin-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .awam-dots { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .awam-dot { width: 26px; height: 32px; }
+  body { padding-bottom: 170px; }
+}
+
+/* Aksesibilitas: transparansi dikurangi / kontras dinaikkan -> latar padat */
+@media (prefers-reduced-transparency: reduce) {
+  .awam { --aw-surface: var(--paper-raised); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .awam {
+    --aw-surface: var(--paper-raised);
+    --aw-sep: var(--rule);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 1.5px solid var(--ink);
+  }
+  .awam-intinya { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .awam, .awam-content, .awam-toggle, .awam-toggle svg, .awam-dot::before { transition: none; }
+  .awam.is-swapping .awam-content { transform: none; }
 }
 @media print { .awam { display: none; } }
-@media (prefers-reduced-motion: reduce) { .awam { transition: none; } }

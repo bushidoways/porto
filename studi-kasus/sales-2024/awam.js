@@ -132,65 +132,107 @@
 
   var box = mk('aside', 'awam');
   box.setAttribute('aria-label', 'Penjelasan gampangnya');
+  box.appendChild(mk('div', 'awam-grab'));
+
   var head = mk('div', 'awam-head');
+  var badge = mk('span', 'awam-badge');
+  badge.setAttribute('aria-hidden', 'true');
   var label = mk('p', 'awam-label');
-  var num = mk('span', 'awam-num');
+  var kicker = mk('span', 'awam-kicker', 'Penjelasan gampangnya');
   var ttl = mk('span', 'awam-ttl');
-  label.appendChild(mk('span', 'awam-kicker', 'Penjelasan gampangnya'));
-  label.appendChild(num);
+  label.appendChild(kicker);
   label.appendChild(ttl);
   var btn = mk('button', 'awam-toggle');
   btn.type = 'button';
   btn.setAttribute('aria-controls', 'awamBody');
+  btn.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.5 7 9.5 11 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  head.appendChild(badge);
   head.appendChild(label);
   head.appendChild(btn);
 
+  var content = mk('div', 'awam-content');
   var intinya = mk('p', 'awam-intinya');
   var body = mk('div', 'awam-body');
   body.id = 'awamBody';
+  content.appendChild(intinya);
+  content.appendChild(body);
+
+  var dots = mk('nav', 'awam-dots');
+  dots.setAttribute('aria-label', 'Lompat ke bagian');
+  var dotBtns = sections.map(function (sec) {
+    var d = mk('button', 'awam-dot');
+    d.type = 'button';
+    var n = sec.id.replace('s', '');
+    d.setAttribute('aria-label', 'Bagian ' + n + ': ' + TEKS[sec.id].judul);
+    d.title = n + ' · ' + TEKS[sec.id].judul;
+    d.addEventListener('click', function () {
+      sec.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+    });
+    dots.appendChild(d);
+    return d;
+  });
 
   box.appendChild(head);
-  box.appendChild(intinya);
-  box.appendChild(body);
+  box.appendChild(content);
+  box.appendChild(dots);
   document.body.appendChild(box);
 
   function renderToggle() {
     box.classList.toggle('is-collapsed', collapsed);
     body.hidden = collapsed;
     btn.setAttribute('aria-expanded', String(!collapsed));
-    btn.textContent = collapsed ? 'Baca selengkapnya +' : 'Kecilin −';
+    btn.setAttribute('aria-label', collapsed ? 'Buka penjelasan lengkap' : 'Kecilkan penjelasan');
+    btn.title = collapsed ? 'Buka penjelasan lengkap' : 'Kecilkan';
   }
-  btn.addEventListener('click', function () {
+  function toggle() {
     collapsed = !collapsed;
     try { localStorage.setItem(KEY, collapsed ? '1' : '0'); } catch (e) {}
     renderToggle();
+  }
+  btn.addEventListener('click', toggle);
+  /* Di HP, ketuk kepala panel juga buka/tutup (kayak sheet). */
+  head.addEventListener('click', function (e) {
+    if (e.target.closest('.awam-toggle')) return;
+    if (window.matchMedia('(max-width: 720px)').matches) toggle();
   });
 
   var current = null;
+  var swapTimer = 0;
   function show(id) {
     if (id === current || !TEKS[id]) return;
     current = id;
     var t = TEKS[id];
+    var n = id.replace('s', '');
+    dotBtns.forEach(function (d, i) {
+      if (sections[i].id === id) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
+    });
     var fill = function () {
-      num.textContent = id.replace('s', '');
+      badge.textContent = n;
       ttl.textContent = t.judul;
       intinya.textContent = t.intinya;
       body.textContent = '';
       t.isi.forEach(function (p) { body.appendChild(mk('p', null, p)); });
       if (t.istilah.length) {
-        var dl = mk('dl', 'awam-istilah');
+        var wrap = mk('div', 'awam-istilah');
+        wrap.appendChild(mk('p', 'awam-istilah-t', 'Istilah'));
+        var dl = mk('dl');
         t.istilah.forEach(function (pair) {
-          dl.appendChild(mk('dt', null, pair[0]));
-          dl.appendChild(mk('dd', null, pair[1]));
+          var row = mk('div');
+          row.appendChild(mk('dt', null, pair[0]));
+          row.appendChild(mk('dd', null, pair[1]));
+          dl.appendChild(row);
         });
-        body.appendChild(dl);
+        wrap.appendChild(dl);
+        body.appendChild(wrap);
       }
       body.scrollTop = 0;
       box.classList.remove('is-swapping');
     };
     if (REDUCED) { fill(); return; }
     box.classList.add('is-swapping');
-    window.setTimeout(fill, 120);
+    window.clearTimeout(swapTimer);
+    swapTimer = window.setTimeout(fill, 160);
   }
 
   /* Bagian yang lagi di tengah layar (scroll, juga di HP). */
