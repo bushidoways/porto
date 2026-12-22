@@ -4,7 +4,7 @@
   const S = window.Sandi;
   const { AZ } = S;
   const $ = (id) => document.getElementById(id);
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = window.Gerak;
 
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -17,10 +17,24 @@
     for (const r of rows) {
       if (r.lab) html += `<div class="rowlab">${esc(r.lab)}</div>`;
       html += '<div class="row">';
-      for (const c of r.cells) html += `<div class="cell ${c.cls || ''}">${esc(c.t)}</div>`;
+      for (const c of r.cells) html += `<div class="cell ${c.cls || ''}"${c.data || ''}>${esc(c.t)}</div>`;
       html += '</div>';
     }
     return html + '</div></div>';
+  }
+
+  /* Baris bawah Caesar: alfabet dicetak tiga kali supaya pitanya bisa meluncur tanpa ujung. */
+  function pitaCaesar(text, targets, labelBottom) {
+    const used = lettersIn(text);
+    const top = Array.from(AZ, (c) => ({ t: c, cls: used.has(c) ? 'in' : '' }));
+    const sel = (salinan) => targets.map((c, i) =>
+      salinan === 1
+        ? `<div class="cell ${used.has(AZ[i]) ? 'out' : ''}">${c}</div>`
+        : `<div class="cell" aria-hidden="true">${c}</div>`).join('');
+    return stripRows([{ lab: 'Huruf masuk', cells: top }]).replace(/<\/div><\/div>$/, '') +
+      `<div class="rowlab">${esc(labelBottom)}</div>
+      <div class="row pita-klip"><div class="pita">${sel(0)}${sel(1)}${sel(2)}</div></div></div></div>` +
+      caption('Tarik baris bawah ke kiri atau kanan untuk mengganti geseran.');
   }
 
   const lettersIn = (text) => new Set(Array.from(text.toUpperCase()).filter(S.isLetter));
@@ -56,7 +70,7 @@
         const n = S.mod26(S.toInt(k, 'Jumlah geseran'));
         const eff = d ? S.mod26(-n) : n;
         const targets = Array.from(AZ, (_, i) => AZ[(i + eff) % 26]);
-        return mapStrip(s, targets, 'Huruf masuk', `Jadi (geser ${d ? 'mundur' : 'maju'} ${n})`);
+        return pitaCaesar(s, targets, `Jadi (geser ${d ? 'mundur' : 'maju'} ${n})`);
       },
     },
     substitution: {
@@ -92,7 +106,7 @@
           if (S.isLetter(ch)) {
             const kc = key[ki % key.length];
             r1.push({ t: ch.toUpperCase(), cls: 'in' });
-            r2.push({ t: kc, cls: '' });
+            r2.push({ t: kc, cls: '', data: ` data-ki="${ki}"` });
             r3.push({ t: (d ? '-' : '+') + (kc.charCodeAt(0) - 65), cls: 'out' });
             ki++;
           } else {
@@ -106,7 +120,7 @@
           { lab: d ? 'Teks tersandi' : 'Pesan', cells: r1 },
           { lab: 'Huruf kunci (diulang)', cells: r2 },
           { lab: d ? 'Geser mundur' : 'Geser maju', cells: r3 },
-        ]) + cut;
+        ]).replace('class="strip"', `class="strip" data-kunci="${key.length}"`) + cut;
       },
     },
     rail: {
@@ -126,11 +140,12 @@
         for (let r = 0; r < rails; r++) {
           rows.push({
             lab: r === 0 ? 'Pesan asli, ditulis zig-zag' : '',
-            cells: chars.map((c, i) => (pattern[i] === r ? { t: c === ' ' ? '␣' : c, cls: 'in' } : { t: '·', cls: 'dim' })),
+            cells: chars.map((c, i) => (pattern[i] === r ? { t: c === ' ' ? '␣' : c, cls: 'in', data: ` data-kol="${i}"` } : { t: '·', cls: 'dim' })),
           });
         }
         const cut = all.length > 40 ? ` Menampilkan 40 karakter pertama dari ${all.length}.` : '';
-        return stripRows(rows) + caption(`Hasil sandi dibaca per baris, dari rel paling atas ke bawah.${cut}`);
+        return stripRows(rows).replace('class="strip">', 'class="strip"><svg class="lintasan" aria-hidden="true"><polyline pathLength="1"/></svg>') +
+          caption(`Hasil sandi dibaca per baris, dari rel paling atas ke bawah.${cut}`);
       },
     },
     base64: {
@@ -161,13 +176,14 @@
         const groups = padded.match(/.{6}/g);
         const TABLE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
         const out = groups.map((g) => TABLE[parseInt(g, 2)]).join('') + '='.repeat((3 - bytes.length) % 3);
+        const bit = (arr) => arr.map((g) => `<span>${g.replace(/./g, '<i>$&</i>')}</span>`).join(' ');
         return `<p class="viz-cap" style="margin:0 0 12px">Contoh dari ${bytes.length} byte pertama:</p>
           <dl class="steps">
             <div><dt>1. Karakter</dt><dd>${labels.map(esc).join(' · ')}</dd></div>
             <div><dt>2. Nilai byte</dt><dd>${bytes.join(' · ')}</dd></div>
-            <div><dt>3. Biner 8 bit</dt><dd>${bytes.map((b) => b.toString(2).padStart(8, '0')).join(' ')}</dd></div>
-            <div><dt>4. Kelompok 6 bit</dt><dd>${groups.join(' ')}</dd></div>
-            <div><dt>5. Karakter Base64</dt><dd class="result">${esc(out)}</dd></div>
+            <div><dt>3. Biner 8 bit</dt><dd class="bits" data-bit="8">${bit(bits.match(/.{8}/g))}</dd></div>
+            <div><dt>4. Kelompok 6 bit</dt><dd class="bits" data-bit="6">${bit(groups)}</dd></div>
+            <div><dt>5. Karakter Base64</dt><dd class="result">${Array.from(out, (c) => `<span>${esc(c)}</span>`).join('')}</dd></div>
           </dl>`;
       },
     },
@@ -191,9 +207,13 @@
         const blocks2 = (h2.match(/.{8}/g) || [])
           .map((blk, bi) => '<span>' + Array.from(blk, (c, ci) => (c !== h1[bi * 8 + ci] ? `<mark>${c}</mark>` : c)).join('') + '</span>')
           .join('');
+        const petaBit = Array.from(h1, (c, i) =>
+          (parseInt(c, 16) ^ parseInt(h2[i], 16)).toString(2).padStart(4, '0').replace(/./g, (b) => (b === '1' ? '<i class="ubah"></i>' : '<i></i>'))).join('');
         return `<div class="rowlab">Hash teks kamu</div><div class="hashrow">${blocks1}</div>
           <div class="rowlab">Hash setelah ${removing ? 'menghapus titik di akhir' : 'menambah satu titik di akhir'} (huruf yang berbeda ditandai)</div>
           <div class="hashrow">${blocks2}</div>
+          <div class="rowlab">Peta 256 bit, merah berarti berubah</div>
+          <div class="bit-peta" aria-hidden="true">${petaBit}</div>
           ${caption(`${diff} dari 256 bit berubah (${Math.round((diff / 256) * 100)}%) hanya karena satu karakter.`)}`;
       },
     },
@@ -204,10 +224,20 @@
 
   /* ---------- hero ---------- */
   const heroIn = $('heroIn'), heroPairs = $('heroPairs'), heroOut = $('heroOut');
-  let introTimer = null;
+  let heroLama = '';
 
-  function renderHero(step = 3) {
-    const text = Array.from(heroIn.value.slice(0, 24)).join('');
+  // Panjang awalan yang sama, supaya yang dianimasikan cuma huruf baru.
+  function samaDepan(a, b) {
+    const x = Array.from(a), y = Array.from(b);
+    let i = 0;
+    while (i < x.length && x[i] === y[i]) i++;
+    return i;
+  }
+
+  function renderHero() {
+    const text = heroIn.value;
+    const dari = samaDepan(heroLama, text);
+    heroLama = text;
     if (!text) {
       heroPairs.innerHTML = '';
       heroOut.textContent = 'Ketik satu huruf untuk memulai.';
@@ -216,34 +246,24 @@
     heroPairs.innerHTML = Array.from(text)
       .map((ch) => {
         if (ch === ' ') return '<div class="pair gap"><div class="c"></div><div class="c"></div></div>';
-        const coded = S.isLetter(ch) ? S.caesar(ch, step) : ch;
-        return `<div class="pair"><div class="c plain">${esc(ch)}</div><div class="c coded">${esc(coded)}</div></div>`;
+        // Roda berisi geseran 0 sampai 4. Yang tampil geseran 3, sisanya terlihat saat berputar.
+        const coded = S.isLetter(ch)
+          ? `<div class="roda">${[0, 1, 2, 3, 4].map((n) => `<span>${S.caesar(ch, n)}</span>`).join('')}</div>`
+          : esc(ch);
+        return `<div class="pair"><div class="c plain">${esc(ch)}</div><div class="c coded">${coded}</div></div>`;
       })
       .join('');
     heroOut.textContent = S.caesar(text, 3);
+    G.hero(heroPairs, dari);
   }
-
-  // Satu-satunya animasi otomatis: huruf bergeser 0, 1, 2, 3 posisi saat halaman dibuka.
-  function runIntro() {
-    if (reducedMotion) return renderHero(3);
-    let step = 0;
-    renderHero(0);
-    introTimer = setInterval(() => {
-      step++;
-      renderHero(step);
-      if (step >= 3) clearInterval(introTimer);
-    }, 420);
-  }
-  heroIn.addEventListener('input', () => {
-    clearInterval(introTimer);
-    renderHero(3);
-  });
+  heroIn.addEventListener('input', renderHero);
 
   /* ---------- lab ---------- */
   const inputEl = $('input'), keyField = $('keyField'), keyWrap = $('keyWrap'), outputEl = $('output');
   const vizEl = $('viz'), copyBtn = $('copyBtn'), modeBox = $('mode');
   const encBtn = modeBox.querySelector('[data-mode="encrypt"]');
   const decBtn = modeBox.querySelector('[data-mode="decrypt"]');
+  const AZ_SANDI = new Set(['caesar', 'atbash', 'substitution']);
   let current = 'caesar', mode = 'encrypt', token = 0;
 
   function buildMethods() {
@@ -312,6 +332,29 @@
     copyBtn.disabled = !!error || text === null;
   }
 
+  /* Keadaan peta terakhir yang tampil, titik berangkat untuk gerakan berikutnya. */
+  let lalu = null;
+  const urutanBawah = () => {
+    const sel = vizEl.querySelectorAll('.pita .cell, .strip .row:last-child > .cell');
+    return Array.from(sel).slice(sel.length === 78 ? 26 : 0).slice(0, 26).map((c) => c.textContent).join('');
+  };
+
+  function mainkan(kini, sisa) {
+    const ganti = !lalu || lalu.sandi !== kini.sandi || lalu.key !== kini.key || lalu.dec !== kini.dec;
+    const dari = ganti ? 0 : samaDepan(lalu.text, kini.text);
+    if (ganti) G.tulis(outputEl);
+    if (kini.sandi === 'caesar') {
+      const geser = (urutan) => AZ.indexOf(urutan[0]);
+      G.caesar(lalu && lalu.sandi === 'caesar' ? geser(lalu.urutan) : 0, geser(kini.urutan), sisa);
+    } else if (kini.sandi === 'atbash' || kini.sandi === 'substitution') {
+      if (ganti) G.susunUlang((lalu && lalu.urutan) || AZ);
+    } else if (kini.sandi === 'vigenere') G.vigenere(dari);
+    // Dekripsi rail mengacak ulang semua kolom, jadi cukup huruf terakhir yang turun.
+    else if (kini.sandi === 'rail') G.rail(kini.dec && !ganti ? Array.from(kini.text).length - 1 : dari);
+    else if (kini.sandi === 'base64') { if (!kini.dec) G.base64(); }
+    else G.sha256();
+  }
+
   async function compute() {
     const mine = ++token;
     const c = CIPHERS[current];
@@ -319,6 +362,7 @@
 
     if (!text && current !== 'sha256') {
       setOutput(null);
+      lalu = null;
       vizEl.innerHTML = '<p class="viz-empty">Ketik pesan di kolom kiri untuk melihat petanya.</p>';
       return;
     }
@@ -336,6 +380,7 @@
     if (mine !== token) return;
     setOutput(out, error);
     if (error) {
+      lalu = null;
       vizEl.innerHTML = '<p class="viz-empty">Peta muncul setelah input valid.</p>';
       return;
     }
@@ -346,12 +391,45 @@
     } catch (e) {
       console.error(e);
     }
-    if (mine === token) vizEl.innerHTML = html;
+    if (mine !== token) return;
+    const kini = { sandi: current, key, dec, text, html };
+    // Peta yang tidak berubah dibiarkan, supaya gerakan yang sedang jalan tidak terpotong.
+    if (lalu && lalu.html === html && lalu.sandi === current && lalu.dec === dec && !vizEl.querySelector('.pita[style]')) {
+      kini.urutan = lalu.urutan;
+      lalu = kini;
+      return;
+    }
+    const sisa = G.posisiPita();
+    vizEl.innerHTML = html;
+    kini.urutan = AZ_SANDI.has(current) ? urutanBawah() : '';
+    mainkan(kini, sisa);
+    lalu = kini;
   }
 
-  inputEl.addEventListener('input', compute);
+  inputEl.addEventListener('input', async (e) => {
+    await compute();
+    if (e.data && AZ_SANDI.has(current)) G.ketuk(e.data.slice(-1));
+  });
   keyField.addEventListener('input', compute);
   modeBox.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+  // Pita digeser n petak ke kanan berarti geseran efektif berkurang n.
+  const kunciPita = (n) => {
+    const awal = S.mod26(S.toInt(lalu.key, 'Jumlah geseran'));
+    return String(S.mod26(lalu.dec ? awal + n : awal - n));
+  };
+  G.pasangTarikan(
+    (n, pita) => {
+      keyField.value = kunciPita(n);
+      setOutput(S.caesar(inputEl.value, keyField.value, lalu.dec));
+      const used = lettersIn(inputEl.value);
+      Array.from(pita.children).forEach((c, i) => c.classList.toggle('out', used.has(AZ[i - 26 + n])));
+    },
+    (n) => {
+      keyField.value = kunciPita(n);
+      compute();
+    }
+  );
 
   copyBtn.addEventListener('click', async () => {
     const original = 'Salin hasil';
@@ -380,15 +458,16 @@
     const b = e.target.closest('button[data-id]');
     if (!b) return;
     selectCipher(b.dataset.id);
-    $('lab').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    $('lab').scrollIntoView({ behavior: G.tenang.matches ? 'auto' : 'smooth' });
     inputEl.focus({ preventScroll: true });
   });
 
   /* ---------- init ---------- */
+  $('tanggal').textContent = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full' }).format(new Date());
   inputEl.value = 'Serangan saat fajar';
   buildMethods();
   // Tautan dari artikel: index.html?sandi=vigenere#lab
   const wanted = new URLSearchParams(location.search).get('sandi');
   selectCipher(Object.prototype.hasOwnProperty.call(CIPHERS, wanted) ? wanted : 'caesar');
-  runIntro();
+  renderHero();
 })();

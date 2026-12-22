@@ -5,19 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab Sandi: coba tujuh sandi langsung di browser</title>
 <meta name="description" content="Lab interaktif untuk belajar kriptografi dalam bahasa Indonesia. Coba Atbash, Caesar, Vigenère, Substitusi, Rail Fence, Base64, dan SHA-256, lengkap dengan peta cara kerja tiap huruf. Semua dihitung di browser.">
-<meta name="theme-color" content="#f4f6f1">
+<meta name="theme-color" content="#e7e4da">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lab Sandi: coba tujuh sandi langsung di browser">
 <meta property="og:description" content="Ketik pesan, pilih sandi, lihat tiap huruf berpindah. Dari Atbash sampai SHA-256, semua jalan di browser.">
 <meta property="og:locale" content="id_ID">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f6f1'/%3E%3Crect x='3' y='3' width='12' height='12' fill='%23ffe873' stroke='%231a1f24' stroke-width='1.5'/%3E%3Crect x='17' y='3' width='12' height='12' fill='%23fcfdfb' stroke='%231b3fa0' stroke-width='1.5'/%3E%3Ctext x='9' y='13' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%231a1f24'%3EA%3C/text%3E%3Ctext x='23' y='13' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%231b3fa0'%3ED%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e7e4da'/%3E%3Crect x='3' y='3' width='12' height='12' fill='%231b1a17' stroke='%231b1a17' stroke-width='1.5'/%3E%3Crect x='17' y='3' width='12' height='12' fill='%23efede5' stroke='%23a31d17' stroke-width='1.5'/%3E%3Ctext x='9' y='13' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%23e7e4da'%3EA%3C/text%3E%3Ctext x='23' y='13' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%23a31d17'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#lab">Lompat ke lab</a>
 
+<div class="kop">
+  <p class="kop-nama">Lab Sandi</p>
+  <p class="kop-baris"><span id="tanggal">Halaman teka-teki</span><span>Tujuh sandi, enam tulisan</span><span>Dihitung di browser</span></p>
+</div>
+
 <header class="site-header">
-  <a class="wordmark" href="#top">Lab Sandi</a>
   <nav aria-label="Navigasi halaman">
     <a href="#lab">Lab</a>
     <a href="#garis-waktu">Garis waktu</a>
@@ -29,8 +33,10 @@
 <main id="top">
 
   <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-teks">
     <h1 id="hero-title">Ketik satu kata, lihat tiap hurufnya berpindah.</h1>
     <p class="lede">Lab Sandi mengajak kamu mencoba tujuh sandi, dari alfabet cermin Ibrani kuno sampai hash yang dipakai Bitcoin. Hasilnya muncul langsung, lengkap dengan peta cara kerja huruf per huruf.</p>
+    </div>
 
     <div class="paper">
       <label for="heroIn">Kata atau nama, digeser 3 huruf (sandi Caesar)</label>
@@ -126,6 +132,7 @@
 </footer>
 
 <script src="assets/js/ciphers.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/gerak.js?v=3"></script>
+<script src="assets/js/app.js?v=3"></script>
 </body>
 </html>
