@@ -23,7 +23,7 @@ try{
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..650;1,6..72,300..500&family=Plus+Jakarta+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <meta name="description" content="Tentang revenge bedtime procrastination: menunda tidur demi merebut kembali waktu yang habis dipakai kerja, dan kenapa istirahatnya tidak terasa mengistirahatkan."/>
 <style>
 /* ================================================================
@@ -430,8 +430,8 @@ html.konami{animation:hue-spin 1.6s linear infinite}
   .grain{display:none}
 }
 </style>
-<link rel="stylesheet" href="../assets/jurnal.css"/>
-<link rel="stylesheet" href="../assets/langit.css?v=20261220"/>
+<link rel="stylesheet" href="../assets/jurnal.css?v=20261222k"/>
+<link rel="stylesheet" href="../assets/kota.css?v=20261222k"/>
 </head>
 <body>
 <a class="skip-link" href="#article-body" data-i18n="bd_skip">Langsung ke isi tulisan ↓</a>
@@ -451,7 +451,7 @@ html.konami{animation:hue-spin 1.6s linear infinite}
 <!-- NAV -->
 <nav id="navbar">
   <div class="nav-inner">
-    <a href="../index.html" class="nav-logo" data-hot>nang</a>
+    <a href="../index.html" class="nav-logo" data-hot>Anang</a>
     <div class="nav-right">
       <a href="../index.html#journal" class="nav-back" data-hot>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
@@ -479,7 +479,9 @@ html.konami{animation:hue-spin 1.6s linear infinite}
 
 <main>
   <!-- HEADER ARTIKEL -->
-  <header class="art-head" data-langit>
+  <!-- tempat cerita ini di peta kota (assets/kota.js) -->
+  <div class="pemandangan" data-kota="kali"></div>
+  <header class="art-head">
     <div class="meta-row">
       <span class="meta-date">DES 2026</span>
       <span class="meta-sep">·</span>
@@ -723,8 +725,8 @@ const T = {
 };
 let curLang = 'id';
 
-/* ═══ 1. TEMA — wipe lingkaran dari titik klik ═══ */
-const THEME_BG = {sore:'#f2ecdf', malem:'#131009'};
+/* ═══ 1. TEMA (gambar kotanya ikut ganti siang-malam sendiri) ═══ */
+const THEME_BG = {sore:'#f3f1e6', malem:'#111a1e'};
 const themeTg = $('#themeTg');
 let curTheme = root.dataset.theme || 'sore';
 const metaTheme = document.createElement('meta');
@@ -743,31 +745,10 @@ function setTheme(name){
   try{ localStorage.setItem('nang-theme', name); }catch(e){}
   paintThemeState(name);
 }
-function themeTo(name, x, y){
-  if(name === curTheme) return;
-  if(REDUCED){ setTheme(name); return; }
-  const wipe = document.createElement('div');
-  wipe.setAttribute('aria-hidden','true');
-  wipe.style.cssText = 'position:fixed;inset:0;z-index:500;pointer-events:none;'
-    + 'background:' + THEME_BG[name] + ';'
-    + 'clip-path:circle(0px at ' + x + 'px ' + y + 'px);'
-    + 'transition:clip-path .75s cubic-bezier(.22,1,.36,1);';
-  document.body.appendChild(wipe);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    const r = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y)) + 40;
-    wipe.style.clipPath = 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)';
-  }));
-  setTimeout(()=>{ setTheme(name); }, 380);
-  setTimeout(()=>{
-    wipe.style.transition = 'opacity .3s';
-    wipe.style.opacity = '0';
-    setTimeout(()=> wipe.remove(), 320);
-  }, 800);
-}
 $$('button', themeTg).forEach(b=>{
   b.addEventListener('click', ()=>{
     const r = b.getBoundingClientRect();
-    themeTo(b.dataset.tset, r.left + r.width/2, r.top + r.height/2);
+    setTheme(b.dataset.tset);
   });
 });
 paintThemeState(curTheme);
@@ -1049,6 +1030,7 @@ console.log('%c ngintip source ya? %c niat banget — semoga aturan ikut melek z
   'background:#221a10;color:#ede4cf;padding:4px 8px;border-radius:0 4px 4px 0');
 })();
 </script>
-<script src="../assets/langit.js?v=20261220"></script>
+<script src="../assets/kota.js?v=20261222k"></script>
+<script src="../assets/panggung.js?v=20261222k"></script>
 </body>
 </html>

@@ -10,15 +10,16 @@
 @font-face{font-family:"Courier Prime";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/courier-prime-latin-700-normal.woff2") format("woff2")}
 
 :root{
-  --paper:#e7e4da;
-  --card:#efede5;
-  --grid:#bfbaad;
-  --line:#aaa597;
-  --edge:#767164;
-  --ink:#1b1a17;
-  --ink-soft:#4a473f;
-  --merah:#a31d17;
-  --arsir:#d0ccbf;
+  /* warna ikut tema kota di porto: sore (terang) */
+  --paper:#f3f1e6;
+  --card:#fbfaf3;
+  --grid:#c9c7b5;
+  --line:#aeae9b;
+  --edge:#737767;
+  --ink:#23281f;
+  --ink-soft:#4f5447;
+  --merah:#a8431f;
+  --arsir:#dcdac8;
   /* raster titik, cara koran mencetak abu-abu dengan tinta hitam */
   --raster:radial-gradient(circle,var(--ink) 1px,transparent 1.3px) 0 0/4px 4px;
 
@@ -29,13 +30,26 @@
   --measure:62ch;
   color-scheme:light;
 }
+/* begadang (gelap), kelasnya dipasang tema.js dari pilihan yang sama dengan porto */
+html[data-theme="malem"]{
+  --paper:#111a1e;
+  --card:#19262a;
+  --grid:#34444a;
+  --line:#506268;
+  --edge:#82958f;
+  --ink:#dfe8e2;
+  --ink-soft:#a9bab5;
+  --merah:#ff9a6b;
+  --arsir:#2a393e;
+  color-scheme:dark;
+}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{
   margin:0;color:var(--ink);
   /* serat kertas koran, dibuat di tempat supaya tidak perlu file gambar */
-  background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23s)'/%3E%3C/svg%3E");
+  background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .025 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23s)'/%3E%3C/svg%3E");
   font-family:var(--serif);font-size:1.0625rem;line-height:1.65;
   -webkit-font-smoothing:antialiased;
 }
@@ -50,6 +64,13 @@ a{color:var(--ink);text-decoration-color:var(--merah);text-decoration-thickness:
 a:hover{color:var(--merah)}
 :focus-visible{outline:3px solid var(--merah);outline-offset:2px}
 
+/* ---------- baris balik ke porto + ganti tema ---------- */
+.porto{max-width:1080px;margin:0 auto;padding:6px clamp(16px,4vw,40px) 0;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:.95rem}
+.porto a{display:inline-flex;align-items:center;min-height:44px}
+.porto button{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;
+  text-decoration:underline;text-decoration-color:var(--merah);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.porto button:hover{color:var(--merah)}
+
 /* ---------- kop koran ---------- */
 .kop{max-width:1080px;margin:0 auto;padding:18px clamp(16px,4vw,40px) 0;text-align:center}
 .kop-nama{margin:0;font-weight:600;font-size:clamp(3.6rem,15vw,10rem);line-height:.98;letter-spacing:-.055em;
@@ -62,7 +83,7 @@ a:hover{color:var(--merah)}
 .site-header{
   position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
   gap:16px;padding:12px max(16px,calc((100% - 1080px)/2 + 40px));
-  background:rgb(231 228 218/.92);
+  background:color-mix(in srgb,var(--paper) 92%,transparent);
   -webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
 }
 /* Tepi header berupa penggaris tipografi bening. Garis kecil tiap 6px, garis panjang tiap satu petak huruf. */

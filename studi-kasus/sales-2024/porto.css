@@ -1,0 +1,76 @@
+/*
+  Tema "kota" dari porto buat dasbor ini. Menimpa dua dari tujuh tema:
+  lavender-press (bawaan, jadi Kota Sore) dan night-edition (jadi Kota Begadang).
+  Id temanya sengaja tetap, supaya pilihan pengunjung yang sudah tersimpan masih jalan.
+*/
+:root,
+:root[data-theme="lavender-press"],
+[data-swatch="lavender-press"] {
+  --paper: #f3f1e6;
+  --paper-raised: #fbfaf3;
+  --ink: #23281f;
+  --ink-2: #494e42;
+  --ink-3: #5d6254;
+  --rule: #c3c2b0;
+  --band: #23281f;
+  --white: #f9f7ee;
+  --violet: #1f7a80;
+  --violet-ink: #17646a;
+  --vermilion: #c04a1f;
+  --vermilion-ink: #a8431f;
+  --magenta: #846312;
+  --on-violet: #ffffff;
+  --on-vermilion: #ffffff;
+  --on-magenta: #ffffff;
+  --violet-100: #dbe7e0;
+  --violet-200: #b4d2cd;
+  --violet-300: #7fb3b2;
+  --violet-400: #57a1a2;
+  --violet-500: #1f7a80;
+  --violet-600: #124c51;
+  --vermilion-tint: #e6ab90;
+  --violet-tint: #9cc4c1;
+  --neutral-data: #d3d1bf;
+}
+:root[data-theme="night-edition"],
+[data-swatch="night-edition"] {
+  --paper: #111a1e;
+  --paper-raised: #19262a;
+  --ink: #dfe8e2;
+  --ink-2: #b7c6c1;
+  --ink-3: #96a8a2;
+  --rule: #36464b;
+  --band: #ffd98a;
+  --white: #1b1a12;
+  --violet: #4fb0b0;
+  --violet-ink: #83cdca;
+  --vermilion: #f07c4a;
+  --vermilion-ink: #ff9a6b;
+  --magenta: #c79a35;
+  --on-violet: #111a1e;
+  --on-vermilion: #111a1e;
+  --on-magenta: #111a1e;
+  --violet-100: #1a2e33;
+  --violet-200: #1f4247;
+  --violet-300: #28595d;
+  --violet-400: #2e696d;
+  --violet-500: #4fb0b0;
+  --violet-600: #b5e3df;
+  --vermilion-tint: #6a3b29;
+  --violet-tint: #2c5b5f;
+  --neutral-data: #36464b;
+}
+
+:root[data-theme="lavender-press"],
+:root[data-theme="night-edition"] {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+:root:is([data-theme="lavender-press"], [data-theme="night-edition"]) :is(.headline-display, .headline-h2) {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+/* tombol langkah nggak mewarisi huruf halaman secara bawaan */
+:root:is([data-theme="lavender-press"], [data-theme="night-edition"]) .scrolly-step {
+  font-family: var(--font-sans);
+}

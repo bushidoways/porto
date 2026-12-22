@@ -1,0 +1,64 @@
+/* ================================================
+   kota.css - dasar tema "kota", dipakai semua halaman.
+   isinya: warna sore & begadang, huruf, bar atas, dan
+   panggung kota yang digambar kota.js + panggung.js.
+   dipasang SETELAH <style> bawaan halaman, jadi token
+   lama (--bg, --text, --k-*, dst) tinggal dipetakan ke sini.
+   ================================================ */
+:root{
+  --judul:'Newsreader',Georgia,serif;
+  --ui:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --tepi:clamp(18px,4.6vw,72px);
+  --atas:68px;
+}
+html[data-theme="sore"]{
+  color-scheme:light;
+  --kertas:#f3f1e6; --kertas2:#e6e4d4; --tinta:#23281f; --tinta2:#575c4f; --garis:#23281f38;
+  --genteng:#a8431f; --isi:#23281f; --di-isi:#f9f7ee; --kode:#e9e7d8;
+  --baik:#2f6135; --buruk:#a3231a; --sorot:#ecdfc6; --tebal:400; --lega:1.66;
+}
+html[data-theme="malem"]{
+  color-scheme:dark;
+  --kertas:#111a1e; --kertas2:#19262a; --tinta:#dfe8e2; --tinta2:#a0b1ac; --garis:#a5b8b23d;
+  --genteng:#ff9a6b; --isi:#ffd98a; --di-isi:#1b1a12; --kode:#0c1417;
+  --baik:#8fcf9a; --buruk:#ffb09a; --sorot:#33301f; --tebal:370; --lega:1.74;
+}
+/* nama token lama, biar CSS bawaan tiap halaman ikut tanpa ditulis ulang */
+html[data-theme]{
+  --bg:var(--kertas); --bg-soft:var(--kertas); --surface:var(--kertas2); --surface-2:var(--kertas2);
+  --border:var(--garis); --border-strong:var(--tinta2); --divider:var(--garis);
+  --text:var(--tinta); --text-muted:var(--tinta2); --text-faint:var(--tinta2);
+  --accent:var(--genteng); --accent-hover:var(--genteng); --accent-active:var(--genteng);
+  --accent-soft:var(--sorot); --accent-border:var(--genteng);
+  --shadow-sm:none; --shadow-md:none; --shadow-lg:none;
+  --r-sm:0; --r-md:0; --r-lg:0; --r-xl:0; --r-full:0;
+  --code-bg:var(--kode); --code-text:var(--tinta); --code-dim:var(--tinta2); --code-accent:var(--genteng); --code-green:var(--baik);
+  --font-sans:var(--ui); --font-serif:var(--judul); --font-mono:var(--mono); --font-hand:var(--judul);
+}
+/* bagian yang selalu malam, di dua tema */
+html[data-theme] .malam{
+  --kertas:#111a1e; --kertas2:#19262a; --tinta:#e4ece7; --tinta2:#a9bab5; --garis:#a5b8b23d;
+  --genteng:#ffd98a; --isi:#ffd98a; --di-isi:#1b1a12;
+  background:#111a1e; color:var(--tinta);
+}
+
+body{overflow-x:clip}
+::selection{background:var(--genteng);color:var(--kertas)}
+:focus-visible{outline:2.5px solid var(--genteng);outline-offset:3px;border-radius:0}
+.grain{display:none!important}
+
+.tombol{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;cursor:pointer;
+  background:var(--isi);color:var(--di-isi);font:600 .9375rem/1.2 var(--ui);text-decoration:none}
+.tombol:hover{text-decoration:underline;text-underline-offset:.2em}
+.taut{display:inline-flex;align-items:center;min-height:44px;font:500 .9375rem/1.4 var(--ui);color:inherit;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.taut:hover{text-decoration-thickness:2px}
+
+/* ── gambar kota ── */
+.kota-kanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pemandangan{position:relative;height:clamp(230px,50svh,540px);overflow:hidden;background:var(--kertas);border-bottom:1.25px solid var(--tinta)}
+.jeda{position:absolute;right:var(--tepi);bottom:20px;z-index:4;min-height:44px;padding:0 14px;cursor:pointer;
+  background:var(--kertas);color:var(--tinta);border:1.25px solid var(--tinta);font:500 .875rem/1 var(--ui)}
+.jeda:hover{background:var(--isi);color:var(--di-isi)}
+@media(max-width:820px){.jeda{right:12px;bottom:12px}}

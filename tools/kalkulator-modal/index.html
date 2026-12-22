@@ -22,7 +22,7 @@ try{
   if(t === 'malem' || t === 'sore'){ document.documentElement.dataset.theme = t; }
 }catch(e){}
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..650;1,6..72,300..500&family=Plus+Jakarta+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root, [data-theme="light"] {
   --bg:#faf7f2; --surface:#fffdfa; --surface-2:#f3ece3; --line:#dfd3c4; --text:#2d241b; --muted:#776a5a;
@@ -66,8 +66,8 @@ td:first-child{min-width:110px}
 @media(max-width:1100px){.hero,.grid-2{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}.stat-list{grid-template-columns:1fr}}
 @media(max-width:640px){.shell{padding:14px}.topbar-inner{padding:12px 14px;flex-direction:column}.kpi-grid{grid-template-columns:1fr}table{min-width:580px}.stat-list{grid-template-columns:1fr}.stat input.input{font-size:16px;padding:10px}.table-wrap::after{content:'← geser →';display:block;text-align:center;font-size:.78rem;color:var(--muted);padding:6px 0;border-top:1px solid var(--line)}}
 </style>
-<link rel="stylesheet" href="../../assets/tools.css">
-<link rel="stylesheet" href="../../assets/langit.css?v=20261220">
+<link rel="stylesheet" href="../../assets/tools.css?v=20261222k">
+<link rel="stylesheet" href="../../assets/kota.css?v=20261222k">
 </head>
 <body class="t-modal">
 <nav class="k-nav" id="navbar">
@@ -84,7 +84,7 @@ td:first-child{min-width:110px}
   </div>
 </nav>
 
-<header class="k-sky" data-langit>
+<header class="k-sky" data-kota="rumah" data-kota-kanan>
   <div class="k-sky-in">
     <p class="k-eyebrow"><span class="dot" aria-hidden="true"></span>Versi HTML, semirip mungkin dengan Sheet</p>
     <h1 class="k-title">Kalkulator Wabang</h1>
@@ -627,7 +627,8 @@ document.querySelectorAll("#tabNav button").forEach(btn => btn.addEventListener(
 }));
 
 </script>
-<script src="../../assets/langit.js?v=20261220"></script>
+<script src="../../assets/kota.js?v=20261222k"></script>
+<script src="../../assets/panggung.js?v=20261222k"></script>
 <script src="../../assets/tools.js"></script>
 </body>
 </html>
