@@ -1543,6 +1543,14 @@
       transform-origin: 0 0;
       transform: rotate(-90deg);
     }
+    /* Angka lama & baru ditumpuk di titik yang sama. Kalau inline, angka baru
+       ketaruh di sebelah angka lama, dan karena diputar -90° dia kelempar ke
+       bawah lalu loncat balik pas angka lama dihapus. */
+    .rot-num-anchor > .rot-num-text {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
     .rot-num-text.is-exiting {
       opacity: 0;
       transform: rotate(-90deg) translateX(36px);
