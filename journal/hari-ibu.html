@@ -432,6 +432,7 @@ html.konami{animation:hue-spin 1.6s linear infinite}
 </style>
 <link rel="stylesheet" href="../assets/jurnal.css?v=20261222k"/>
 <link rel="stylesheet" href="../assets/kota.css?v=20261222k"/>
+<link rel="stylesheet" href="../assets/bagikan.css?v=20261222l"/>
 </head>
 <body>
 <a class="skip-link" href="#article-body" data-i18n="hi_skip">Langsung ke isi tulisan ↓</a>
@@ -961,14 +962,6 @@ async function copyText(t){
   }
 }
 copyBtn.addEventListener('click', async ()=>{ await copyText(location.href); flashCopied(copyBtn); });
-$('#shareBtn').addEventListener('click', async function(){
-  const payload = { title: document.title, url: location.href };
-  if(navigator.share){
-    try{ await navigator.share(payload); }catch(_){}
-  } else {
-    await copyText(location.href); flashCopied(this);
-  }
-});
 $$('.h-link').forEach(a=>{
   a.addEventListener('click', async e=>{
     e.preventDefault();
@@ -1041,5 +1034,6 @@ console.log('%c ngintip source ya? %c niat banget — semoga aturan ikut melek z
 </script>
 <script src="../assets/kota.js?v=20261222k"></script>
 <script src="../assets/panggung.js?v=20261222k"></script>
+<script src="../assets/bagikan.js?v=20261222l"></script>
 </body>
 </html>

@@ -446,6 +446,7 @@ html.konami{animation:hue-spin 1.6s linear infinite}
 </style>
 <link rel="stylesheet" href="../assets/jurnal.css?v=20261222k"/>
 <link rel="stylesheet" href="../assets/kota.css?v=20261222k"/>
+<link rel="stylesheet" href="../assets/bagikan.css?v=20261222l"/>
 </head>
 <body>
 <a class="skip-link" href="#article-body" data-i18n="pandas_skip">Langsung ke isi tulisan ↓</a>
@@ -946,13 +947,6 @@ function flashOk(btnEl, lblEl){
   }, 1600);
 }
 copyBtn.addEventListener('click', async ()=>{ await copyText(location.href); flashOk(copyBtn, copyLbl); });
-$('#shareBtn').addEventListener('click', async function(){
-  if(navigator.share){
-    try{ await navigator.share({ title: document.title, url: location.href }); }catch(_){/* batal juga tetap teman*/}
-  } else {
-    await copyText(location.href); flashOk(this, copyLbl);
-  }
-});
 
 /* tombol salin di kartu kode — dia ngambil textContent-nya pre, bukan baris stylenya */
 const codeCopy = $('#codeCopy');
@@ -1042,5 +1036,6 @@ console.log('%c hai, sesama pembaca source %c kode aslinya emang sesingkat itu. 
 </script>
 <script src="../assets/kota.js?v=20261222k"></script>
 <script src="../assets/panggung.js?v=20261222k"></script>
+<script src="../assets/bagikan.js?v=20261222l"></script>
 </body>
 </html>
