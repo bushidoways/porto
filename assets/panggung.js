@@ -95,8 +95,12 @@ const Panggung = (() => {
     }
     for (const v of semua) {
       if (!v.kam || !v.w) continue;
-      const g = geser(v, dt);
+      let g = geser(v, dt);
       if (!v.tampak) continue;
+      /* tiap(): animasi tambahan. 'kamera' = pandangannya geser, true = masih ada yang gerak */
+      const h = v.tiap && v.tiap(v, dt, waktu);
+      if (h) hidup = true;
+      if (h === 'kamera') g = true;
       if (v.tetapMalam && !Kota.siap('malam')) { Kota.lengkapi('malam', jeda ? undefined : 40); hidup = true; }
       if (g) hidup = true;
       if (!jeda || kotor || hidup) {
@@ -141,5 +145,5 @@ const Panggung = (() => {
     pasangJeda(w);
   });
 
-  return { pasang, pasangJeda, terbang, kamera, batasi, hp, get jeda() { return jeda; } };
+  return { pasang, pasangJeda, terbang, kamera, batasi, hp, halus, segarkan() { kotor = true; bangun(); }, get jeda() { return jeda; } };
 })();
