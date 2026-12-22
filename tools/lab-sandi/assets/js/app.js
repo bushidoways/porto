@@ -469,5 +469,13 @@
   // Tautan dari artikel: index.html?sandi=vigenere#lab
   const wanted = new URLSearchParams(location.search).get('sandi');
   selectCipher(Object.prototype.hasOwnProperty.call(CIPHERS, wanted) ? wanted : 'caesar');
+  // Tautan dari widget: ?sandi=caesar#lab&mode=decrypt&kunci=8&teks=... Bagian setelah # tidak dikirim ke server.
+  const kiriman = new URLSearchParams(location.hash.slice(1));
+  if (kiriman.get('teks')) {
+    inputEl.value = kiriman.get('teks');
+    if (kiriman.get('kunci') && !keyWrap.hidden) keyField.value = kiriman.get('kunci');
+    setMode(kiriman.get('mode') === 'decrypt' && !decBtn.hidden ? 'decrypt' : 'encrypt');
+    $('lab').scrollIntoView();
+  }
   renderHero();
 })();
