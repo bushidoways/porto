@@ -1,0 +1,89 @@
+/* Panel "Penjelasan gampangnya". Pakai token tema dasbor, jadi ikut 7 tema. */
+.awam {
+  position: fixed;
+  right: var(--s-3, 16px);
+  bottom: var(--s-3, 16px);
+  z-index: 190;
+  width: min(360px, calc(100vw - 2 * var(--s-3, 16px)));
+  max-height: min(58vh, 520px);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-raised);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--ink) 14%, transparent);
+  font-family: var(--font-sans);
+  transition: opacity .12s ease;
+}
+.awam.is-swapping { opacity: .35; }
+.awam-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-2, 8px);
+  padding: var(--s-2, 8px) var(--s-3, 16px);
+  border-bottom: 1px solid var(--rule);
+  background: var(--band, var(--ink));
+  color: var(--white, #fff);
+}
+.awam-label { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: var(--t-label, 13px); line-height: 1.3; }
+.awam-kicker { flex-basis: 100%; font-size: var(--t-micro, 11px); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.awam-num { font-family: var(--font-mono); font-weight: 500; }
+.awam-ttl { font-weight: 600; }
+.awam-toggle {
+  flex: none;
+  font: inherit;
+  font-size: var(--t-micro, 11px);
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  padding: 4px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.awam-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.awam-intinya {
+  margin: 0;
+  padding: var(--s-3, 16px) var(--s-3, 16px) var(--s-2, 8px);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.awam-body {
+  overflow-y: auto;
+  padding: 0 var(--s-3, 16px) var(--s-3, 16px);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.awam-body p { margin: 0 0 var(--s-2, 8px); }
+.awam-istilah {
+  margin: var(--s-3, 16px) 0 0;
+  padding-top: var(--s-2, 8px);
+  border-top: 1px dashed var(--rule);
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+.awam-istilah dt { font-family: var(--font-mono); color: var(--ink); }
+.awam-istilah dd { margin: 0; }
+.awam.is-collapsed .awam-intinya { padding-bottom: var(--s-3, 16px); }
+
+@media (max-width: 720px) {
+  .awam {
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 55vh;
+    border-width: 1px 0 0;
+    box-shadow: 0 -4px 0 color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  .awam-intinya { font-size: 15px; padding-top: var(--s-2, 8px); }
+  .awam.is-collapsed .awam-intinya { padding-bottom: calc(var(--s-2, 8px) + env(safe-area-inset-bottom, 0px)); }
+  /* biar konten paling bawah gak ketutup panel */
+  body { padding-bottom: 140px; }
+}
+@media print { .awam { display: none; } }
+@media (prefers-reduced-motion: reduce) { .awam { transition: none; } }
