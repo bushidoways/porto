@@ -56,7 +56,7 @@ Banyak alat enkripsi online hanya menampilkan hasil akhir, sehingga pengguna tid
 
 ## Wawasan
 
-Enam artikel pendek di [`wawasan/`](wawasan/): Caesar, Vigenère, Base64, SHA-256, analisis frekuensi, dan sandi transposisi. Angka di artikel (misalnya 127 dari 256 bit pada demo SHA-256) dihitung dari `ciphers.js`, bukan dikarang. Tiap artikel punya tombol ke lab dengan sandi yang sudah terpilih, memakai parameter `?sandi=` (contoh: `index.html?sandi=vigenere#lab`). Artikel analisis frekuensi punya penghitung huruf interaktif.
+Enam artikel pendek di [`wawasan/`](wawasan/): Caesar, Vigenère, Base64, SHA-256, analisis frekuensi, dan sandi transposisi. Angka di artikel (misalnya 127 dari 256 bit pada demo SHA-256) dihitung dari `ciphers.js`, bukan dikarang. Tiap artikel punya tombol ke lab dengan sandi yang sudah terpilih, memakai parameter `?sandi=` (contoh: `index.html?sandi=vigenere#lab`). Widget Android bisa mengirim teks lewat bagian setelah `#` (`#lab&mode=decrypt&kunci=8&teks=...`), yang tidak ikut terkirim ke server. Artikel analisis frekuensi punya penghitung huruf interaktif.
 
 ## Struktur
 
