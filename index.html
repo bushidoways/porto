@@ -393,10 +393,10 @@ html.konami{animation:hue-spin 1.6s linear infinite}
         <div class="nav-drop-in">
           <p class="nd-label" data-i18n="nav_drop_label">Tulisan terbaru</p>
           <ul>
+            <li><a href="/journal/bangunan-tua-bernama-museum" data-hot><span data-i18n="j11_title">Tentang Bangunan Tua Bernama Museum</span><i aria-hidden="true">→</i></a></li>
             <li><a href="/journal/hari-ibu" data-hot><span data-i18n="j10_title">Hari Ibu, Tentang Perjuangan dan Terima Kasih</span><i aria-hidden="true">→</i></a></li>
             <li><a href="/journal/istirahat-atau-balas-dendam" data-hot><span data-i18n="j9_title">Istirahat atau Sedang Balas Dendam?</span><i aria-hidden="true">→</i></a></li>
             <li><a href="/journal/antara-kerja-dan-batas-usia" data-hot><span data-i18n="j8_title">Antara Kerja dan Batas Usia</span><i aria-hidden="true">→</i></a></li>
-            <li><a href="/journal/fenomena-wisuda" data-hot><span data-i18n="j7_title">Fenomena Wisuda Anak Sekolah: Perayaan atau Pelarian?</span><i aria-hidden="true">→</i></a></li>
           </ul>
           <a class="nd-all" href="#journal" data-hot data-i18n="nav_drop_all">Semua tulisan ↓</a>
         </div>
@@ -655,6 +655,11 @@ html.konami{animation:hue-spin 1.6s linear infinite}
     <!-- tiap baris punya data-di: nama tempatnya di peta. lensa di kanan terbang ke situ -->
     <div class="jrn-grid">
     <div class="jrn-list">
+      <a class="j-row" data-di="museum" href="/journal/bangunan-tua-bernama-museum" target="_blank" rel="noopener noreferrer">
+        <div class="j-meta"><span>Essay</span><span class="j-date" data-i18n="j11_date">DES 2026 · 3 MNT</span></div>
+        <div class="j-title" data-i18n="j11_title">Tentang Bangunan Tua Bernama Museum</div>
+        <p class="j-exc"><span data-i18n="j11_excerpt">Angka kunjungan museum lagi naik. Tapi antrean terpanjangnya sering di ruang foto, bukan di depan koleksinya.</span></p>
+      </a>
       <a class="j-row" data-di="rumah" href="/journal/hari-ibu" target="_blank" rel="noopener noreferrer">
         <div class="j-meta"><span>Essay</span><span class="j-date" data-i18n="j10_date">DES 2026 · 3 MNT</span></div>
         <div class="j-title" data-i18n="j10_title">Hari Ibu, Tentang Perjuangan dan Terima Kasih</div>
@@ -810,7 +815,7 @@ html.konami{animation:hue-spin 1.6s linear infinite}
 </aside>
 <button class="pillbtn" id="dvPill" type="button">✦ Ayat Hari Ini</button>
 
-<script src="assets/kota.js?v=20261222m"></script>
+<script src="assets/kota.js?v=20261223a"></script>
 <script src="assets/panggung.js?v=20261222m"></script>
 <script src="assets/grafik-gudang.js?v=20261222m"></script>
 <script>
@@ -1082,6 +1087,8 @@ const T = {
     j9_excerpt:'Begadang yang sebenarnya balas dendam ke jam kerja, dan kenapa istirahatnya malah tidak terasa mengistirahatkan.',
     j10_date:'DES 2026 · 3 MNT', j10_title:'Hari Ibu, Tentang Perjuangan dan Terima Kasih',
     j10_excerpt:'Tanggal 22 Desember lahir dari ruang rapat Kongres Perempuan 1928, dan separuh ceritanya ikut hilang di antara promo dan caption.',
+    j11_date:'DES 2026 · 3 MNT', j11_title:'Tentang Bangunan Tua Bernama Museum',
+    j11_excerpt:'Angka kunjungan museum lagi naik. Tapi antrean terpanjangnya sering di ruang foto, bukan di depan koleksinya.',
     contact_label:'Kontak', contact_title:'Ada yang mau disampaikan?<br/><em>Ngobrol yuk.</em>',
     contact_desc:'Lagi cari peluang sebagai Data Analyst atau Business Analyst. Terbuka buat diskusi, kolaborasi, atau sekadar ngobrol soal data dan teknologi.',
     footer_text:'dirakit di Bekasi, bahan bakar: kopi &amp; polusi'
@@ -1159,6 +1166,8 @@ const T = {
     j9_excerpt:'Staying up late as payback for the workday, and why that rest doesn\'t feel restful at all.',
     j10_date:'DEC 2026 · 3 MIN', j10_title:'Mother\'s Day in Indonesia: On Struggle and Gratitude',
     j10_excerpt:'22 December was born in the meeting room of the 1928 Women\'s Congress, and half of its story got lost among promos and captions.',
+    j11_date:'DEC 2026 · 3 MIN', j11_title:'On an Old Building Called a Museum',
+    j11_excerpt:'Museum visits are rising. But the longest queue is often for the photo room, not the collection.',
     contact_label:'Contact', contact_title:'Something on your mind?<br/><em>Let’s talk.</em>',
     contact_desc:'Currently looking for opportunities as a Data Analyst or Business Analyst. Open to discussions, collaborations, or just a chat about data and tech.',
     footer_text:'assembled in Bekasi, fueled by coffee &amp; air pollution'
@@ -1224,6 +1233,7 @@ window.__onLang = function(){ stmtWords = splitWords(stmt); paintStmt(); tulisPi
 /* ═══ R3. KOTA: panggung pembuka, lensa jurnal, dan malam di kontak ═══ */
 /* nama pin di pembuka + catatan kecil di tiap tempat. catatannya diambil dari isi tulisannya */
 const TEMPAT = {
+  museum:  {id:['Museum','Ramai, tapi untuk apa?','pulangnya bawa satu cerita'],   en:['Museum','Crowded, but what for?','bring one story home']},
   rumah:   {id:['Rumah Ibu','22 Desember','makasih bu udah masakin'],            en:['Mom\u2019s house','22 December','thanks for cooking, Mom']},
   kali:    {id:['Kalimalang','Pulang kerja','kena macet, jam delapan baru senggang'], en:['Kalimalang','After work','stuck in traffic, free by eight']},
   pabrik:  {id:['Papan loker','maks. 25 tahun','saringan pertama, sebelum CV dibaca'], en:['Job board','max. 25 years old','the first filter, before the CV is read']},

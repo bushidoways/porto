@@ -118,6 +118,30 @@ function rumahIbu(){const x=-6,y=9;pakai(x-1,y-1,5,5);
   taruh(x-.2,y+2.9,2.8,.2,40,(q,w,r)=>{const a=P(x,y+2.9),b=P(x+2.6,y+2.9);q.garis([a,[a[0],a[1]-20]],1.2);q.garis([b,[b[0],b[1]-20]],1.2);q.garis([[a[0],a[1]-19],[b[0],b[1]-19]],.7);['genteng','terang','air','tangki','terang'].forEach((c,i)=>{const s=.1+i*.17,u=mix([a[0],a[1]-19],[b[0],b[1]-19],s),v=mix([a[0],a[1]-19],[b[0],b[1]-19],s+.12);q.bidang([u,v,[v[0],v[1]+10+r()*3],[u[0],u[1]+11]],w[c],.7)})});
   Object.assign(tempat,{pinggir:{x:P(-11,3.5)[0],y:P(-11,3.5)[1],k:1.7},kos:{x:1073,y:860,k:1.9},warnet:{x:1467,y:1000,k:1.9},jembatan:{x:861,y:620,k:1.7}});
   tandai('rumah',x+1.3,y+.95,52,1.75)}
+/* museum: gedung tua berpilar, patung gajah di halaman, antrean di depan pintu.
+   digambar paling akhir dan cuma ngegusur bangunan di petaknya, biar rumah lain gak ikut pindah */
+function museum(){const x=1.1,y=-8.9;
+  for(let i=benda.length-1;i>=0;i--){const b=benda[i];if(b.x>1&&b.x<6&&b.y>-9&&b.y<-5)benda.splice(i,1)}
+  taruh(x,y,4.4,1.7,100,(q,w)=>{const m=q.balok(x,y,4.4,1.7,34,0,{buka:1});
+    for(const s of[.04,.15,.26,.68,.79,.9])q.jendela(q.petak(m.kiri,s,s+.06,7,25),.8);
+    for(const s of[.18,.62])q.jendela(q.petak(m.kanan,s,s+.2,7,25),.6);
+    q.garis([m.kiri(0,30),m.kiri(1,30)],.7);q.pelana(x,y,4.4,1.7,34,24)});
+  /* serambi: undakan, enam pilar, segitiga di atasnya */
+  taruh(x+1.45,y+1.7,1.5,.75,80,(q,w)=>{const a=x+1.45,b=y+1.7;
+    q.balok(a-.12,b,1.74,.92,2.5,0,{polos:1});q.balok(a-.04,b,1.58,.78,2.5,2.5,{polos:1});
+    q.bidang([P(a,b+.05,5),P(a+1.5,b+.05,5),P(a+1.5,b+.05,33),P(a,b+.05,33)],w.malam?LAMPU:w.gelap,.6);
+    for(let i=0;i<6;i++){const p=P(a+.08+i*.268,b+.66,5);q.bidang([[p[0]-2,p[1]],[p[0]+2,p[1]],[p[0]+1.6,p[1]-28],[p[0]-1.6,p[1]-28]],w.terang,.8)}
+    const m=q.balok(a-.04,b,1.58,.74,5,33,{polos:1}),A=m.kiri(0,5),B=m.kiri(1,5),C=P(a+1.54,b,38),D=P(a-.04,b,38),t=mix(A,B,.5),u=mix(D,C,.5);t[1]-=17;u[1]-=17;
+    q.bidang([t,B,C,u],w.genteng);q.arsir([t,B,C,u],5);q.bidang([A,B,t],w.terang);const o=mix(mix(A,B,.5),t,.38);q.bulat(o[0],o[1],2.6,2.6,w.genteng,.7)});
+  /* gajah di atas alas batu */
+  taruh(x+.35,y+2.75,.7,.5,40,(q,w)=>{q.balok(x+.35,y+2.75,.62,.42,8);const p=P(x+.66,y+2.96,8),X=p[0],Y=p[1],f=w.seng;
+    for(const k of[-6,-2.5,3,6])q.bidang([[X+k-1.4,Y],[X+k+1.4,Y],[X+k+1.4,Y-8],[X+k-1.4,Y-8]],f,.7);
+    q.bulat(X,Y-11,9,5.6,f,.9);q.bulat(X-9,Y-14,4.6,4.6,f,.9);q.bulat(X-6.6,Y-14,2.5,3.6,w.sisi,.7);
+    q.g.beginPath();q.g.moveTo(X-13,Y-14);q.g.quadraticCurveTo(X-16,Y-8,X-13.5,Y-3);q.g.lineWidth=2.4;q.g.strokeStyle=w.tinta;q.g.stroke()});
+  /* yang ngantre */
+  taruh(x+2.1,y+2.8,2.3,.5,24,(q,w)=>{['genteng','tangki','air','terang','genteng','seng','tangki'].forEach((c,i)=>{const p=P(x+2.2+i*.3,y+2.9+(i%2)*.1);
+    q.bidang([[p[0]-2.4,p[1]],[p[0]+2.4,p[1]],[p[0]+1.8,p[1]-8],[p[0]-1.8,p[1]-8]],w[c],.7);q.bulat(p[0],p[1]-10,2,2,w.terang,.7)})});
+  tandai('museum',x+2.2,y+2.1,56,1.75)}
 const asapi=[],bendera=[];
 
 function susun(){
@@ -147,7 +171,7 @@ function susun(){
     else if(c<.86){pohon(x+.2,y+.3);if(r()<.6)pohon(x+.6,y+.55,.8)}
     else if(c<.9)kelapa(x+.5,y+.5);
   }
-  cerobong=benda[cerobong];benda.sort((a,b)=>a.d-b.d)}
+  cerobong=benda[cerobong];museum();benda.sort((a,b)=>a.d-b.d)}
 
 /* tanah: sawah, gang, kali, rel. digambar dulu sebelum semua benda */
 function tanah(g,w,buka){
