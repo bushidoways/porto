@@ -116,7 +116,7 @@ function rumahIbu(){const x=-6,y=9;pakai(x-1,y-1,5,5);
     q.pelana(x,y,2.6,1.9,24,28,undefined,undefined,.22);const p=P(x+2,y+.6,42);q.bidang([[p[0]-4,p[1]],[p[0]+4,p[1]+2],[p[0]+4,p[1]-14],[p[0]-4,p[1]-14]],w.sisi);asapi.push([p[0],p[1]-15,.55])});
   /* jemuran dan pagar */
   taruh(x-.2,y+2.9,2.8,.2,40,(q,w,r)=>{const a=P(x,y+2.9),b=P(x+2.6,y+2.9);q.garis([a,[a[0],a[1]-20]],1.2);q.garis([b,[b[0],b[1]-20]],1.2);q.garis([[a[0],a[1]-19],[b[0],b[1]-19]],.7);['genteng','terang','air','tangki','terang'].forEach((c,i)=>{const s=.1+i*.17,u=mix([a[0],a[1]-19],[b[0],b[1]-19],s),v=mix([a[0],a[1]-19],[b[0],b[1]-19],s+.12);q.bidang([u,v,[v[0],v[1]+10+r()*3],[u[0],u[1]+11]],w[c],.7)})});
-  Object.assign(tempat,{pinggir:{x:P(-11,3.5)[0],y:P(-11,3.5)[1],k:1.7},kos:{x:1073,y:860,k:1.9},warnet:{x:1467,y:1000,k:1.9},jembatan:{x:861,y:620,k:1.7}});
+  Object.assign(tempat,{pinggir:{x:P(-11,3.5)[0],y:P(-11,3.5)[1],k:1.7},kos:{x:1073,y:860,k:1.9},warnet:{x:1467,y:1000,k:1.9},jembatan:{x:861,y:620,k:1.7},sawah:{x:2260,y:315,k:1.7}});
   tandai('rumah',x+1.3,y+.95,52,1.75)}
 /* museum: gedung tua berpilar, patung gajah di halaman, antrean di depan pintu.
    digambar paling akhir dan cuma ngegusur bangunan di petaknya, biar rumah lain gak ikut pindah */
