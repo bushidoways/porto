@@ -1,3 +1,4 @@
+/* (c) 2026 Anang Lesmana, semua hak dilindungi. berkas ini tidak termasuk lisensi MIT, lihat LICENSE-KONTEN.md */
 /* kota.js: kota Bekasi digambar pakai garis tinta di canvas, lalu dihidupkan.
    Alurnya: 1) daftar benda disusun sekali, 2) dicetak ke dua lembar (siang dan malam),
    3) tiap frame cuma menempel lembar itu lalu menggambar yang bergerak di atasnya. */

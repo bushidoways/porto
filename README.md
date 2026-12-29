@@ -18,7 +18,8 @@
 [![Scripting](https://img.shields.io/badge/Scripting-Vanilla_JS_(ES6+)-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](index.html)
 [![Test Suite](https://img.shields.io/badge/Testing-Playwright_Cross--Browser-2EAD33?style=flat-square&logo=playwright&logoColor=white)](tools/test_journal_themes.py)
 [![Build Free](https://img.shields.io/badge/Build_Step-Zero_NPM_Dependencies-brightgreen?style=flat-square)](#8-panduan-menjalankan-lokal-quick-start)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Kode](https://img.shields.io/badge/Kode-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Konten](https://img.shields.io/badge/Konten-Hak_Cipta-a8431f.svg?style=flat-square)](LICENSE-KONTEN.md)
 
 <br />
 
@@ -207,7 +208,8 @@ porto/
 ├── favicon.svg                  # Identitas grafis vektor portofolio
 ├── science-facts.json           # Basis data kurasi fakta sains mandiri
 ├── README.md                    # Dokumentasi komprehensif proyek
-├── LICENSE                      # Lisensi MIT
+├── LICENSE                      # Lisensi MIT, khusus kode
+├── LICENSE-KONTEN.md            # Hak cipta tulisan, CV, dan peta kota
 │
 ├── assets/                      # Aset global & modul tema bersama
 │   ├── kota.css / kota.js      # Tema & mesin gambar kota
@@ -319,7 +321,10 @@ Dikelola dan dikembangkan dengan dedikasi oleh:
 
 ## Lisensi
 
-Proyek ini dilisensikan di bawah lisensi terbuka [MIT License](LICENSE). Seluruh kode bebas dipelajari, dimodifikasi, dan dijadikan inspirasi untuk eksplorasi web artisan Anda sendiri.
+Repositori ini memakai dua ketentuan:
+
+- **Kode** berlisensi [MIT](LICENSE). Bebas dipelajari, dimodifikasi, dan dipakai ulang.
+- **Tulisan, CV, dan ilustrasi peta kota** (termasuk `assets/kota.js`) adalah hak cipta Anang Lesmana dan tidak boleh diterbitkan ulang atau diubah tanpa izin. Rinciannya di [LICENSE-KONTEN.md](LICENSE-KONTEN.md).
 
 <div align="center">
   <sub>01010100 01101000 01101001 01110011 &nbsp; 01101001 01110011 &nbsp; 01010000 01110010 01101001 01110110 01100001 01110100 01100101 &nbsp; 01010000 01110010 01101111 01110000 01100101 01110010 01110100 01111001</sub>
