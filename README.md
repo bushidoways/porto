@@ -96,6 +96,7 @@ flowchart TD
 - **Tema Malem (gelap):** kota yang sama waktu malam `#111a1e`, lampu jalan dan jendela menyala kuning `#ffd98a`.
 - **Tiap tulisan punya tempat:** baris jurnal di beranda memakai `data-di`, header artikel memakai `data-kota`. Tulisan baru cukup diisi salah satu nama tempat di `assets/kota.js`.
 - **Kartu bagikan:** `assets/bagikan.js` menggambar kartu Stories 1080×1920 dari judul, pembuka, dan `data-kota` tiap tulisan, lalu mengirimnya ke WhatsApp, Instagram Stories (lewat menu bagikan HP), atau disimpan.
+- **Tepuk & komentar:** `assets/jejak.js` muncul di bawah tiap tulisan kalau API di `functions/` menjawab. Butuh binding D1 bernama `DB` (tabelnya di `functions/skema.sql`) dan rahasia `KUNCI_MEJA` minimal 16 huruf. Tesnya `tools/test_jejak.mjs`, jalankan ke `wrangler pages dev` lokal.
 - **Versi aset:** Cloudflare menyimpan CSS/JS 4 jam, jadi naikkan `?v=` di semua halaman tiap kali `assets/` berubah.
 - **Tema Sinkron Antar-Laman:** Laman utama dan setiap artikel di `journal/` punya toggle tema sendiri yang membaca & menulis kunci `localStorage` yang sama (`nang-theme`), jadi pilihan Sore/Malem ikut terbawa saat pindah halaman.
 
@@ -217,10 +218,14 @@ porto/
 │   ├── grafik-gudang.js        # Gudang jadi grafik penjualan 2024 pas di-scroll
 │   ├── jurnal.css              # Gaya semua artikel jurnal
 │   ├── bagikan.css / bagikan.js # Panel & kartu gambar "Bagikan" di jurnal
+│   ├── jejak.css / jejak.js    # Tepuk tangan & komentar di jurnal
 │   ├── tools.css / tools.js    # Gaya halaman tools
 │   ├── og-cover.png             # Gambar Open Graph untuk pratinjau media sosial
 │   ├── site-theme.css           # (Legacy) token tema bersama, tidak lagi dimuat laman mana pun
 │   └── site-theme.js            # (Legacy) toggle tema bersama, tidak lagi dimuat laman mana pun
+│
+├── functions/                   # API tepuk & komentar (Cloudflare Pages Functions + D1)
+├── meja/                        # Halaman moderasi komentar, butuh kunci
 │
 ├── js/                          # Modul skrip pembantu
 │   └── i18n.js                  # Modul sistem alih-bahasa (ID / EN)

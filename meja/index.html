@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="sore">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Meja Nang</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('nang-theme');if(t==='malem'||t==='sore')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..650&family=Plus+Jakarta+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kota.css?v=20261222k">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--kertas);color:var(--tinta);font:500 .9375rem/1.5 var(--ui)}
+main{max-width:46rem;margin:auto;padding:clamp(28px,6vw,64px) 18px 96px}
+h1{font:350 clamp(2.2rem,7vw,3.4rem)/1 var(--judul);letter-spacing:-.03em}
+h2{font:380 1.5rem/1.2 var(--judul);margin-top:2em}
+label{display:grid;gap:6px;font-weight:600}
+input,textarea{width:100%;padding:11px 13px;background:var(--kertas);color:var(--tinta);border:1.25px solid var(--tinta);border-radius:0;font:400 1.0625rem/1.5 var(--judul)}
+textarea{min-height:64px;resize:vertical}
+button{min-height:44px;padding:0 18px;border:1.25px solid var(--tinta);background:none;color:var(--tinta);font:650 .9375rem/1 var(--ui);cursor:pointer}
+button.utama{background:var(--isi);color:var(--di-isi);border-color:var(--isi)}
+button.hapus{border-color:transparent;color:var(--buruk);margin-left:auto}
+:focus-visible{outline:2.5px solid var(--genteng);outline-offset:2px}
+form{display:grid;gap:14px;margin-top:24px;max-width:26rem}
+#kabar{min-height:1.5em;margin-top:14px;color:var(--genteng)}
+li{list-style:none;display:grid;gap:12px;padding:20px 0;border-top:1px solid var(--garis)}
+li p{font:400 1.1875rem/1.5 var(--judul);white-space:pre-line;overflow-wrap:anywhere}
+.info{color:var(--tinta2);overflow-wrap:anywhere}
+.aksi{display:flex;flex-wrap:wrap;gap:8px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{padding:9px 0;border-top:1px solid var(--garis);text-align:left;overflow-wrap:anywhere}
+td+td,th+th{text-align:right;font-variant-numeric:tabular-nums;padding-left:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Meja Nang</h1>
+  <form id="masuk"><label>Kunci meja<input type="password" name="kunci" autocomplete="current-password" required></label><button class="utama">Masuk</button></form>
+  <p id="kabar" role="status"></p>
+  <div id="isi" hidden>
+    <h2 id="jAntre"></h2><ul id="antre"></ul>
+    <h2>Sudah tampil</h2><ul id="tampil"></ul>
+    <h2>Tepuk tangan</h2><table><thead><tr><th>Tulisan</th><th>Tepuk</th><th>Orang</th></tr></thead><tbody id="tepuk"></tbody></table>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s), kabari = s => { $('#kabar').textContent = s; };
+/* kuncinya cuma diingat selama tab ini kebuka */
+let kunci = sessionStorage.getItem('meja') || '';
+async function minta(isi) {
+  const r = await fetch('/api/meja', { method: isi ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + kunci, 'content-type': 'application/json' }, body: isi && JSON.stringify(isi) });
+  const d = await r.json().catch(() => ({ salah: 'server tidak menjawab dengan benar' }));
+  if (!r.ok) throw Object.assign(new Error(d.salah), { status: r.status });
+  return d;
+}
+const el = (tag, teks, kelas) => { const e = document.createElement(tag); e.textContent = teks || ''; if (kelas) e.className = kelas; return e; };
+function kartu(k) {
+  const li = el('li'), balas = el('textarea'), label = el('label', 'Balasan (boleh kosong)'), aksi = el('div', '', 'aksi');
+  balas.value = k.balas; balas.maxLength = 1000; label.append(balas);
+  const tombol = (teks, kelas, isi, pesan) => { const b = el('button', teks, kelas); b.onclick = async () => {
+    if (isi.hapus && !confirm('Hapus komentar ini? Tidak bisa dibalikin.')) return;
+    b.disabled = true;
+    try { await minta({ id: k.id, balas: balas.value, ...isi }); await muat(); kabari(pesan); } catch (e) { b.disabled = false; kabari('Gagal: ' + e.message); }
+  }; aksi.append(b); };
+  if (k.tampil) { tombol('Simpan balasan', 'utama', { tampil: true }, 'Balasan disimpan.'); tombol('Sembunyikan', '', { tampil: false }, 'Komentar disembunyikan.'); }
+  else tombol('Tampilkan', 'utama', { tampil: true }, 'Komentar sudah tampil.');
+  tombol('Hapus', 'hapus', { hapus: true }, 'Komentar dihapus.');
+  li.append(el('div', `${k.nama || 'Anonim'} · ${k.tulisan} · ${new Date(k.waktu).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })}`, 'info'), el('p', k.isi), label, aksi);
+  return li;
+}
+async function muat() {
+  const d = await minta(), antre = d.komentar.filter(k => !k.tampil);
+  $('#jAntre').textContent = antre.length ? `Nunggu dibaca (${antre.length})` : 'Nggak ada yang nunggu dibaca';
+  $('#antre').replaceChildren(...antre.map(kartu));
+  $('#tampil').replaceChildren(...d.komentar.filter(k => k.tampil).map(kartu));
+  $('#tepuk').replaceChildren(...d.tepuk.map(t => { const r = el('tr'); r.append(el('td', t.tulisan), el('td', t.jumlah), el('td', t.orang)); return r; }));
+  $('#masuk').hidden = true; $('#isi').hidden = false; kabari('');
+}
+async function masuk() {
+  try { await muat(); sessionStorage.setItem('meja', kunci); }
+  catch (e) { sessionStorage.removeItem('meja'); kabari(e.status === 401 ? 'Kuncinya salah.' : 'Gagal: ' + e.message); }
+}
+$('#masuk').onsubmit = e => { e.preventDefault(); kunci = e.target.kunci.value; masuk(); };
+if (kunci) masuk();
+</script>
+</body>
+</html>

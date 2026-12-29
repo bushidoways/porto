@@ -1,0 +1,65 @@
+/* jejak.css - tepuk tangan & komentar di bawah tulisan (pasangannya jejak.js).
+   kolomnya sejajar sama badan tulisan di jurnal.css */
+.jejak{background:var(--kertas2);border-top:1.25px solid var(--tinta);color:var(--tinta);font:500 .9375rem/1.45 var(--ui)}
+.jj-isi{max-width:1400px;padding:clamp(40px,5vw,72px) var(--tepi) clamp(56px,7vw,96px);display:grid;grid-template-columns:minmax(0,41rem);gap:28px clamp(28px,5vw,80px)}
+.jejak h2{font:380 var(--fs-xl)/1.12 var(--judul);letter-spacing:-.022em;text-wrap:balance}
+.jejak h3{font:380 1.5rem/1.2 var(--judul);letter-spacing:-.02em;margin-top:2.2em}
+.jejak[hidden],.jejak [hidden]{display:none!important}
+
+.jj-tepuk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:center;align-content:start}
+.jj-tombol{grid-row:1/3;position:relative;width:96px;height:96px;display:grid;place-items:center;background:var(--kertas);color:var(--tinta);
+  border:1.25px solid var(--tinta);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.jj-tombol:hover{background:var(--sorot)}
+.jj-tombol svg{width:82px;height:82px;overflow:visible;pointer-events:none}
+.jj-tombol .tangan{fill:var(--kertas);transform-box:view-box}
+.jj-tombol.sudah .tangan{fill:var(--sorot)}
+.jj-tombol .percik{stroke:var(--genteng);opacity:0}
+.jj-total{align-self:end;font:350 2.6rem/1 var(--judul);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.jj-saya{align-self:start;color:var(--tinta2);text-wrap:balance}
+.jj-plus{position:absolute;left:50%;bottom:calc(100% + 6px);padding:3px 9px;background:var(--isi);color:var(--di-isi);font-weight:650;font-variant-numeric:tabular-nums;
+  transform:translate(-50%,8px);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.jj-plus.muncul{opacity:1;transform:translate(-50%,0)}
+.jj-tapak{grid-column:1/-1;display:flex;gap:5px;margin-top:14px;max-width:260px}
+.jj-tapak svg{flex:1;min-width:0;max-width:20px;fill:none;stroke:var(--tinta2);stroke-width:1.5;transform:rotate(82deg)}
+.jj-tapak svg:nth-child(even){translate:0 9px}
+.jj-tapak svg.nyala{fill:var(--genteng);stroke:var(--genteng)}
+
+.jj-form{display:grid;gap:16px}
+.jj-form label{display:grid;gap:6px;font-weight:600}
+.jj-form input,.jj-form textarea{width:100%;padding:11px 13px;background:var(--kertas);color:var(--tinta);border:1.25px solid var(--tinta);border-radius:0;font:var(--tebal) 1.125rem/1.5 var(--judul)}
+.jj-form textarea{min-height:118px;resize:vertical;display:block}
+.jj-form [aria-invalid=true]{border-color:var(--buruk)}
+.jejak .jj-jebak{position:absolute;left:-9999px;width:1px;height:1px}
+.jj-kaki{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.jj-kirim{min-height:46px;padding:0 22px;background:var(--isi);color:var(--di-isi);border:0;font:650 .9375rem/1 var(--ui);cursor:pointer}
+.jj-kirim:disabled{opacity:.55;cursor:progress}
+.jj-kirim:hover{text-decoration:underline;text-underline-offset:.25em}
+.jj-hitung{margin-left:auto;color:var(--tinta2);font-variant-numeric:tabular-nums}
+.jj-kabar{min-height:1.45em;color:var(--tinta2)}
+.jj-kabar.salah{color:var(--buruk)}
+.jejak :is(button,input,textarea):focus-visible{outline:2.5px solid var(--genteng);outline-offset:2px}
+
+.jj-daftar{list-style:none;margin-top:14px;border-top:1.25px solid var(--tinta)}
+.jj-daftar>li{padding:18px 0;border-bottom:1px solid var(--garis)}
+.jj-siapa{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--tinta2)}
+.jj-siapa b{color:var(--tinta);font-weight:650;overflow-wrap:anywhere}
+.jj-siapa em{font-style:normal;color:var(--genteng);font-weight:600}
+.jj-daftar p{margin-top:6px;font:var(--tebal) 1.125rem/1.55 var(--judul);white-space:pre-line;overflow-wrap:anywhere}
+.jj-balas{margin-top:14px;padding-left:18px;border-left:2px solid var(--genteng)}
+.jj-kosong{margin-top:10px;color:var(--tinta2)}
+
+@media(min-width:1180px){
+  .jj-isi{grid-template-columns:210px minmax(0,41rem);grid-template-rows:auto 1fr}
+  .jj-isi>h2,.jj-obrolan{grid-column:2}
+  .jj-tepuk{grid-column:1;grid-row:1/3;grid-template-columns:minmax(0,1fr);gap:10px}
+  .jj-tombol{grid-row:auto}
+  .jj-total{margin-top:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .jj-tombol.plok .kiri{animation:jj-kiri .22s ease-out}
+  .jj-tombol.plok .kanan{animation:jj-kanan .22s ease-out}
+  .jj-tombol.plok .percik{animation:jj-percik .4s ease-out}
+}
+@keyframes jj-kiri{40%{transform:translateX(-5px) rotate(-7deg)}75%{transform:translateX(2px)}}
+@keyframes jj-kanan{40%{transform:translateX(5px) rotate(7deg)}75%{transform:translateX(-2px)}}
+@keyframes jj-percik{0%{opacity:0;transform:translateY(5px)}45%{opacity:1}100%{opacity:0;transform:translateY(-5px)}}
