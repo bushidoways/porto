@@ -167,6 +167,26 @@ function fotokopi(){const x=15.6,y=4.5;
     for(const[i,j]of[[0,0],[.8,0],[0,.5],[.8,.5]]){const p=P(a+i,b+j,15);q.garis([p,[p[0],p[1]-23]],.9)}
     q.bidang([P(a-.05,b+.5,38),P(a+.85,b+.5,38),P(a+.85,b,38),P(a-.05,b,38)],w.genteng);const p=P(a+.7,b+.2,39);asapi.push([p[0],p[1],.3])});
   tandai('fotokopi',x+.85,y+.45,62,1.9)}
+/* truk sound horeg di gang belakang. digambar belakangan juga, yang digusur cuma petaknya.
+   HOREG = pojok truknya, dipakai lagi di gerak() buat corong yang denyut dan yang joget */
+const HOREG=[2,15.15],muka=(s,z)=>P(HOREG[0]+.08+1.84*s,HOREG[1]+.64,11+z);
+const corong=(s,z,k)=>Array.from({length:14},(_,i)=>muka(s+Math.cos(i*.449)*.1*k,z+Math.sin(i*.449)*8.6*k));
+function horeg(){const[x,y]=HOREG;
+  for(let i=benda.length-1;i>=0;i--){const b=benda[i];if(b.x>.9&&b.x<6&&b.y>14.9&&b.y<17.6)benda.splice(i,1)}
+  taruh(x,y,2.7,.7,125,(q,w)=>{q.balok(x,y,2,.7,6,5,{kiri:w.genteng,polos:1});
+    for(const j of[.28,.6,1.7,2.4]){const p=P(x+j,y+.7,4);q.bulat(p[0],p[1],3.6,4.2,w.malam?w.sisi:w.tinta,.8)}
+    /* tumpukan speaker, 4 x 3 */
+    q.balok(x+.08,y+.06,1.84,.58,63,11,{kiri:w.gelap});
+    for(let b=0;b<3;b++)for(let k=0;k<4;k++){const s=(k+.5)/4,z=b*21+10.5;q.bidang([muka(k/4,b*21),muka((k+1)/4,b*21),muka((k+1)/4,b*21+21),muka(k/4,b*21+21)],0,.8);
+      q.bidang(corong(s,z,1),w.malam?LAMPU:w.kaca,.8);q.bidang(corong(s,z,.45),w.malam?w.gelap:w.tinta,.6)}
+    /* kepala truk */
+    const m=q.balok(x+2.05,y+.04,.62,.62,20,4,{kiri:w.tangki});q.bidang(q.petak(m.kiri,.2,.8,10,17),w.malam?LAMPU:w.kaca,.6);q.bidang(q.petak(m.kanan,.12,.88,10,17),w.malam?LAMPU:w.kaca,.6);
+    /* papan nama */
+    const p=P(x+1,y+.35,74);for(const k of[-20,20])q.garis([[p[0]+k,p[1]],[p[0]+k,p[1]-10]],1.3);
+    q.bidang([[p[0]-30,p[1]-31],[p[0]+30,p[1]-31],[p[0]+30,p[1]-8],[p[0]-30,p[1]-8]],w.malam?LAMPU:w.terang,1.2);
+    q.g.textAlign='center';q.g.fillStyle=w.malam?'#23281f':w.aksen;q.g.font='700 11px "Plus Jakarta Sans",sans-serif';q.g.fillText('HOREG',p[0],p[1]-20);
+    q.g.fillStyle='#23281f';q.g.font='600 6.5px "Plus Jakarta Sans",sans-serif';q.g.fillText('cek sound, cek',p[0],p[1]-11.5)});
+  tandai('horeg',x+1,y+.35,106,1.75)}
 const asapi=[],bendera=[];
 
 function susun(){
@@ -196,7 +216,7 @@ function susun(){
     else if(c<.86){pohon(x+.2,y+.3);if(r()<.6)pohon(x+.6,y+.55,.8)}
     else if(c<.9)kelapa(x+.5,y+.5);
   }
-  cerobong=benda[cerobong];museum();fotokopi();benda.sort((a,b)=>a.d-b.d)}
+  cerobong=benda[cerobong];museum();fotokopi();horeg();benda.sort((a,b)=>a.d-b.d)}
 
 /* tanah: sawah, gang, kali, rel. digambar dulu sebelum semua benda */
 const hijau=new Map();
@@ -261,6 +281,14 @@ function gerak(g,w,t,malam,batas,v={}){
       g.lineWidth=.8;g.strokeStyle=w.tinta;g.beginPath();g.moveTo(x-2.6,y);g.lineTo(x+2.6,y);g.lineTo(x+1.9+o*.5,y-9);g.lineTo(x-1.9+o*.5,y-9);g.closePath();g.fillStyle=w[c];g.fill();g.stroke();
       g.beginPath();g.arc(x+o*.7,y-11.4,2.3,0,7);g.fillStyle=w.terang;g.fill();g.stroke();
       const h=y-7.5+Math.sin(t*2.2+i*2.4)*1.2;g.beginPath();g.rect(x+2,h,3.6,4.6);g.fillStyle='#fbfaf3';g.fill();g.stroke()})}
+  /* sound horeg: corong denyut, gelombangnya nyebar, yang nonton loncat-loncat */
+  if(!v.lentur&&dlm([tempat.horeg.x,tempat.horeg.y],120)){const d=Math.max(0,Math.sin(t*7))**3;
+    for(let b=0;b<3;b++)for(let k=0;k<4;k++){g.beginPath();corong((k+.5)/4,b*21+10.5,.45+d*.28).forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=w.malam?w.gelap:w.tinta;g.fill()}
+    const c=muka(.35,30);for(let i=0;i<3;i++){const f=(t*.7+i/3)%1;g.globalAlpha=(1-f)*.8;g.beginPath();g.arc(c[0],c[1],52+f*46,2.2,3.5);g.lineWidth=1.8;g.strokeStyle=w.aksen;g.stroke()}g.globalAlpha=1;
+    ['air','genteng','seng','tangki','terang','genteng','air'].forEach((c,i)=>{const p=P(HOREG[0]+.1+i*.36,HOREG[1]+1.25+(i%2)*.4),x=p[0],y=p[1]-Math.abs(Math.sin(t*3.5+i*.7))*3.5;
+      g.lineWidth=.8;g.strokeStyle=w.tinta;g.beginPath();g.moveTo(x-1.8,y-7);g.lineTo(x-4.6,y-13);g.moveTo(x+1.8,y-7);g.lineTo(x+4.6,y-13);g.stroke();
+      g.beginPath();g.moveTo(x-2.6,y);g.lineTo(x+2.6,y);g.lineTo(x+1.9,y-9);g.lineTo(x-1.9,y-9);g.closePath();g.fillStyle=w[c];g.fill();g.stroke();
+      g.beginPath();g.arc(x,y-11.4,2.3,0,7);g.fillStyle=w.terang;g.fill();g.stroke()})}
   /* riak kali */
   g.beginPath();for(let i=0;i<46;i++){const x=((i*7.31+t*.55)%70)-35,y=.25+(i*.37%1.4),a=P(x,y);if(dlm(a)){const b=P(x+.5+.3*Math.sin(t+i),y);g.moveTo(...a);g.lineTo(...b)}}g.lineWidth=1.1;g.strokeStyle=w.terang;g.stroke();
   for(const m of mobil){const x=((m.x+t*m.v+36)%72+72)%72-36,p=P(x,m.y,m.z);if(!dlm(p))continue;const maju=m.v>0?1:-1;
