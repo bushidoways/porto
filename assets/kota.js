@@ -187,6 +187,17 @@ function horeg(){const[x,y]=HOREG;
     q.g.textAlign='center';q.g.fillStyle=w.malam?'#23281f':w.aksen;q.g.font='700 11px "Plus Jakarta Sans",sans-serif';q.g.fillText('HOREG',p[0],p[1]-20);
     q.g.fillStyle='#23281f';q.g.font='600 6.5px "Plus Jakarta Sans",sans-serif';q.g.fillText('cek sound, cek',p[0],p[1]-11.5)});
   tandai('horeg',x+1,y+.35,106,1.75)}
+/* lapangan kampung malam tahun baru. digambar belakangan juga, yang digusur cuma petaknya.
+   LAPANG = pojok lapangannya, kembang api dan yang nonton ada di gerak() */
+const LAPANG=[15,-8],LETUS=[['#cf6a43','#ff9d6b',.35,150,48,0],['#d99a2b','#ffd98a',1.5,185,60,.27],['#3f8f83','#8fe0cd',2.6,140,44,.52],['#d99a2b','#ffd98a',.9,95,32,.74]];
+function lapangan(){const[x,y]=LAPANG;
+  for(let i=benda.length-1;i>=0;i--){const b=benda[i];if(b.x>x-.3&&b.x<x+3.3&&b.y>y-.3&&b.y<y+3.3)benda.splice(i,1)}
+  taruh(x,y,3,3,20,(q,w)=>{const S=(a,b)=>P(x+a,y+b);q.bidang([S(0,0),S(3,0),S(3,3),S(0,3)],w.sisi,1);q.bidang([S(.2,.2),S(2.8,.2),S(2.8,2.8),S(.2,2.8)],0,.6);q.garis([S(1.5,.2),S(1.5,2.8)],.6);
+    /* gawang bambu */
+    for(const b of[.2,2.8]){const c=S(1.05,b),d=S(1.95,b);q.garis([c,[c[0],c[1]-13],[d[0],d[1]-13],d],1.3)}
+    /* selongsong yang ditinggal gitu aja */
+    for(const[a,b]of[[.6,2.2],[2.3,1.9],[1.9,.7],[.8,1],[2.5,2.5]]){const c=S(a,b);q.garis([c,[c[0]+5,c[1]-2]],2.2,w.genteng)}});
+  tandai('kembangapi',x+1.5,y+1.5,24,1.6)}
 const asapi=[],bendera=[];
 
 function susun(){
@@ -216,7 +227,7 @@ function susun(){
     else if(c<.86){pohon(x+.2,y+.3);if(r()<.6)pohon(x+.6,y+.55,.8)}
     else if(c<.9)kelapa(x+.5,y+.5);
   }
-  cerobong=benda[cerobong];museum();fotokopi();horeg();benda.sort((a,b)=>a.d-b.d)}
+  cerobong=benda[cerobong];museum();fotokopi();horeg();lapangan();benda.sort((a,b)=>a.d-b.d)}
 
 /* tanah: sawah, gang, kali, rel. digambar dulu sebelum semua benda */
 const hijau=new Map();
@@ -289,6 +300,19 @@ function gerak(g,w,t,malam,batas,v={}){
       g.lineWidth=.8;g.strokeStyle=w.tinta;g.beginPath();g.moveTo(x-1.8,y-7);g.lineTo(x-4.6,y-13);g.moveTo(x+1.8,y-7);g.lineTo(x+4.6,y-13);g.stroke();
       g.beginPath();g.moveTo(x-2.6,y);g.lineTo(x+2.6,y);g.lineTo(x+1.9,y-9);g.lineTo(x-1.9,y-9);g.closePath();g.fillStyle=w[c];g.fill();g.stroke();
       g.beginPath();g.arc(x,y-11.4,2.3,0,7);g.fillStyle=w.terang;g.fill();g.stroke()})}
+  /* kembang api: naik, mekar, luruh. yang nonton nunjuk ke atas, burungnya kabur */
+  if(!v.lentur&&dlm([tempat.kembangapi.x,tempat.kembangapi.y],260)){const[X,Y]=LAPANG;
+    ['air','genteng','seng','tangki','terang','air'].forEach((c,i)=>{const p=P(X+.35+i*.44,Y+2.5+(i%2)*.3),x=p[0],y=p[1],o=Math.sin(t*2+i*1.7);
+      g.lineWidth=.8;g.strokeStyle=w.tinta;g.beginPath();g.moveTo(x+1.8,y-7);g.lineTo(x+4.6,y-13+o);g.stroke();
+      g.beginPath();g.moveTo(x-2.6,y);g.lineTo(x+2.6,y);g.lineTo(x+1.9,y-9);g.lineTo(x-1.9,y-9);g.closePath();g.fillStyle=w[c];g.fill();g.stroke();
+      g.beginPath();g.arc(x,y-11.4,2.3,0,7);g.fillStyle=w.terang;g.fill();g.stroke()});
+    LETUS.forEach(([siang,mlm,a,z,R,o],n)=>{const f=(t*.26+o+.12)%1,p=P(X+a,Y+1.2),x=p[0]+(n-1.5)*26,y=p[1]-z;g.strokeStyle=w.malam?mlm:siang;
+      if(f<.25){const u=f/.25,e=1-(1-u)**2,h=k=>[lerp(p[0],x,k),lerp(p[1],y,k)];g.lineWidth=1.8;g.beginPath();g.moveTo(...h(Math.max(0,e-.16)));g.lineTo(...h(e));g.stroke();return}
+      const u=(f-.25)/.75,e=1-(1-u)**3,r1=R*e,r0=R*Math.max(0,e*1.15-.55),jatuh=u*u*24;g.globalAlpha=Math.min(1,(1-u)*2);
+      if(malam>.5)sinar(g,x,y,R*1.5,malam*(1-u)*.6);g.globalAlpha=Math.min(1,(1-u)*2);
+      for(let l=0;l<2;l++){const s=l?.55:1,m=l?9:16;g.lineWidth=l?1.4:2;g.beginPath();for(let i=0;i<m;i++){const q=i/m*6.283+n+l*.2,cx=Math.cos(q)*s,sy=Math.sin(q)*s;g.moveTo(x+cx*r0,y+sy*r0+jatuh*.4);g.lineTo(x+cx*r1,y+sy*r1+jatuh)}g.stroke()}
+      g.globalAlpha=1});
+    g.beginPath();for(let i=0;i<9;i++){const f=(t*.13+i*.037)%1,p=P(X-.8,Y+1),x=p[0]-20-f*210-(i*37%50),y=p[1]-30-f*130-(i*23%44),s=3+Math.sin(t*13+i)*2.8;g.moveTo(x-6,y-s);g.quadraticCurveTo(x-2,y-1,x,y);g.quadraticCurveTo(x+2,y-1,x+6,y-s)}g.lineWidth=1.3;g.strokeStyle=w.tinta;g.stroke()}
   /* riak kali */
   g.beginPath();for(let i=0;i<46;i++){const x=((i*7.31+t*.55)%70)-35,y=.25+(i*.37%1.4),a=P(x,y);if(dlm(a)){const b=P(x+.5+.3*Math.sin(t+i),y);g.moveTo(...a);g.lineTo(...b)}}g.lineWidth=1.1;g.strokeStyle=w.terang;g.stroke();
   for(const m of mobil){const x=((m.x+t*m.v+36)%72+72)%72-36,p=P(x,m.y,m.z);if(!dlm(p))continue;const maju=m.v>0?1:-1;

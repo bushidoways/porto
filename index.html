@@ -393,12 +393,12 @@ html.konami{animation:hue-spin 1.6s linear infinite}
         <div class="nav-drop-in">
           <p class="nd-label" data-i18n="nav_drop_label">Tulisan terbaru</p>
           <ul>
+            <li><a href="/journal/kembang-api-tahun-baru" data-hot><span data-i18n="j15_title">Kembang Api Tahun Baru</span><i aria-hidden="true">→</i></a></li>
             <li><a href="/journal/sound-horeg" data-hot><span data-i18n="j14_title">Hiburan Bernama Sound Horeg</span><i aria-hidden="true">→</i></a></li>
             <li><a href="/journal/lembar-fotokopi" data-hot><span data-i18n="j13_title">Lembar Fotokopi</span><i aria-hidden="true">→</i></a></li>
             <li><a href="/journal/ada-yang-membuang-nasi" data-hot><span data-i18n="j12_title">Ada yang Membuang Nasi, Ada yang Berdoa untuk Sepiring Nasi</span><i aria-hidden="true">→</i></a></li>
             <li><a href="/journal/bangunan-tua-bernama-museum" data-hot><span data-i18n="j11_title">Tentang Bangunan Tua Bernama Museum</span><i aria-hidden="true">→</i></a></li>
             <li><a href="/journal/hari-ibu" data-hot><span data-i18n="j10_title">Hari Ibu, Tentang Perjuangan dan Terima Kasih</span><i aria-hidden="true">→</i></a></li>
-            <li><a href="/journal/istirahat-atau-balas-dendam" data-hot><span data-i18n="j9_title">Istirahat atau Sedang Balas Dendam?</span><i aria-hidden="true">→</i></a></li>
           </ul>
           <a class="nd-all" href="#journal" data-hot data-i18n="nav_drop_all">Semua tulisan ↓</a>
         </div>
@@ -657,6 +657,11 @@ html.konami{animation:hue-spin 1.6s linear infinite}
     <!-- tiap baris punya data-di: nama tempatnya di peta. lensa di kanan terbang ke situ -->
     <div class="jrn-grid">
     <div class="jrn-list">
+      <a class="j-row" data-di="kembangapi" href="/journal/kembang-api-tahun-baru" target="_blank" rel="noopener noreferrer">
+        <div class="j-meta"><span>Essay</span><span class="j-date" data-i18n="j15_date">DES 2026 · 2 MNT</span></div>
+        <div class="j-title" data-i18n="j15_title">Kembang Api Tahun Baru</div>
+        <p class="j-exc"><span data-i18n="j15_excerpt">Cahayanya hilang dalam hitungan detik, tapi asap, sisa, dan paniknya para hewan tinggal lebih lama dari pestanya.</span></p>
+      </a>
       <a class="j-row" data-di="horeg" href="/journal/sound-horeg" target="_blank" rel="noopener noreferrer">
         <div class="j-meta"><span>Essay</span><span class="j-date" data-i18n="j14_date">DES 2026 · 3 MNT</span></div>
         <div class="j-title" data-i18n="j14_title">Hiburan Bernama Sound Horeg</div>
@@ -832,7 +837,7 @@ html.konami{animation:hue-spin 1.6s linear infinite}
 </aside>
 <button class="pillbtn" id="dvPill" type="button">✦ Ayat Hari Ini</button>
 
-<script src="assets/kota.js?v=20261230a"></script>
+<script src="assets/kota.js?v=20261231a"></script>
 <script src="assets/panggung.js?v=20261222m"></script>
 <script src="assets/grafik-gudang.js?v=20261222m"></script>
 <script>
@@ -1112,6 +1117,8 @@ const T = {
     j13_excerpt:'KTP kita sudah elektronik lebih dari satu dekade, tapi yang ditanya di meja pelayanan tetap lembar fotokopinya.',
     j14_date:'DES 2026 · 3 MNT', j14_title:'Hiburan Bernama Sound Horeg',
     j14_excerpt:'Telinga manusia punya batas, tapi dentuman bas yang lewat di jalanan kampung sering selesai dengan satu kata, maklum.',
+    j15_date:'DES 2026 · 2 MNT', j15_title:'Kembang Api Tahun Baru',
+    j15_excerpt:'Cahayanya hilang dalam hitungan detik, tapi asap, sisa, dan paniknya para hewan tinggal lebih lama dari pestanya.',
     contact_label:'Kontak', contact_title:'Ada yang mau disampaikan?<br/><em>Ngobrol yuk.</em>',
     contact_desc:'Lagi cari peluang sebagai Data Analyst atau Business Analyst. Terbuka buat diskusi, kolaborasi, atau sekadar ngobrol soal data dan teknologi.',
     footer_text:'dirakit di Bekasi, bahan bakar: kopi &amp; polusi'
@@ -1197,6 +1204,8 @@ const T = {
     j13_excerpt:'Our ID cards have been electronic for over a decade, but the service desk still asks for the photocopy.',
     j14_date:'DEC 2026 · 3 MIN', j14_title:'An Entertainment Called Sound Horeg',
     j14_excerpt:'The human ear has its limits, but the bass rolling through the village often ends with a single word, maklum.',
+    j15_date:'DEC 2026 · 3 MIN', j15_title:'New Year Fireworks',
+    j15_excerpt:'The light is gone in seconds, but the smoke, the debris, and the panic of the animals outlast the party.',
     contact_label:'Contact', contact_title:'Something on your mind?<br/><em>Let’s talk.</em>',
     contact_desc:'Currently looking for opportunities as a Data Analyst or Business Analyst. Open to discussions, collaborations, or just a chat about data and tech.',
     footer_text:'assembled in Bekasi, fueled by coffee &amp; air pollution'
@@ -1262,6 +1271,7 @@ window.__onLang = function(){ stmtWords = splitWords(stmt); paintStmt(); tulisPi
 /* ═══ R3. KOTA: panggung pembuka, lensa jurnal, dan malam di kontak ═══ */
 /* nama pin di pembuka + catatan kecil di tiap tempat. catatannya diambil dari isi tulisannya */
 const TEMPAT = {
+  kembangapi:{id:['Lapangan','Langit yang penuh warna','burungnya kabur semua'],     en:['The field','A sky full of color','the birds all fled']},
   horeg:   {id:['Sound horeg','Cuma setahun sekali','kaca bergetar, warga maklum'],        en:['Sound horeg','Only once a year','the windows rattle, we shrug']},
   fotokopi:{id:['Fotokopian','Kertas yang lupa dibuang','jadi bungkus gorengan pas hujan'],  en:['Photocopy kiosk','The forgotten paper','now wrapping fritters in the rain']},
   sawah:   {id:['Sawah','Sisa di piring','habiskan, nanti pak tani nangis'],     en:['Rice field','Leftovers on the plate','finish it, or the farmer will cry']},
